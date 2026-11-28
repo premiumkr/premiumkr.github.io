@@ -324,6 +324,8 @@
   .price{font-size:clamp(25px,3.6vw,31px);font-weight:900;letter-spacing:-.035em;line-height:1;color:#0a1826}
   .price small{font-size:13px;font-weight:800;color:#4b5c70;letter-spacing:0}
   .price .from{display:block;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:#8a6410;margin-bottom:5px}
+  .price-profit{font-size:clamp(31px,3.8vw,37px);color:#0d6b3f;letter-spacing:-.045em;white-space:nowrap}
+  .price-profit .from{color:#0d6b3f;font-size:11px;letter-spacing:.12em;margin-bottom:4px}
   .hint{font-size:12px;font-weight:800;color:#0d6b3f;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .card-calc{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:32px;padding:0 13px;margin-top:2px;border-radius:999px;background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;font-size:12px;font-weight:850;letter-spacing:.01em;text-decoration:none;box-shadow:0 6px 16px rgba(220,157,44,.28);transition:filter .15s ease,transform .15s ease}
   .card-calc:hover{filter:brightness(1.05);transform:translateY(-1px)}
@@ -1898,6 +1900,7 @@
       title:"Korea Department Store Clearance — 600,000 pcs",
       badge:"6 × 40FT HC",
       price:"USD 0.45", unit:"/ pc",
+      profit:"USD 60,000",
       meta:"600,000 pcs available · Seoul stock",
       promo:true, promoKind:"dept-clearance",
       buyLink:"?order=dept-clearance", ctaLabel:"🤝 Promotion &amp; Apply",
@@ -1988,7 +1991,7 @@
     return '<article class="card" '+open+'>'
       + '<div class="card-media">'
       +   (it.hot ? '<span class="hot-flag">Hot deal</span>' : '')
-      +   '<img class="ph" src="'+A+'unified-'+it.id+'.jpg" alt="'+it.title.replace(/&amp;/g,"and")+' — offer sheet with the lowest bulk price" loading="lazy" width="1080" height="1350" decoding="async">'
+      +   '<img class="ph" src="'+A+'unified-'+it.id+'.jpg" alt="'+it.title.replace(/&amp;/g,"and")+(it.profit ? ' — offer sheet with the buyer profit' : ' — offer sheet with the lowest bulk price')+'" loading="lazy" width="1080" height="1350" decoding="async">'
       + '</div>'
       + '<div class="card-body">'
       +   '<span class="card-cat">'+it.cat+'</span>'
@@ -1996,8 +1999,10 @@
       +   '<span class="card-meta">'+it.meta+'</span>'
       +   (it.buyLink ? '<a class="card-calc" href="'+it.buyLink+'" data-buy-link aria-label="'+(it.ctaLabel ? 'Open the buyer promotion and apply for ' : 'Open the Order and Pay calculator for ')+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+'">'+(it.ctaLabel || '🧮 Order &amp; Pay')+'<span class="arw" aria-hidden="true">→</span></a>' : '')
       +   '<div class="card-foot">'
-      +     '<span class="price">'+(priced ? '<em class="from">Lowest bulk price</em>' : '')+it.price+'<small> '+it.unit+'</small></span>'
-      +     '<span class="hint">Details →</span>'
+      +     (it.profit
+              ? '<span class="price price-profit"><em class="from">Your profit</em>'+it.profit+'</span>'
+              : '<span class="price">'+(priced ? '<em class="from">Lowest bulk price</em>' : '')+it.price+'<small> '+it.unit+'</small></span>')
+      +     (it.profit ? '' : '<span class="hint">Details →</span>')
       +   '</div>'
       + '</div>'
       + '</article>';
