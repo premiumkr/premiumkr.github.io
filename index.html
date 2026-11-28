@@ -2860,7 +2860,8 @@
     var quick = st.quote ? [10, 50, 100] : (p.quick || [p.moq || 1]);
     var us = st.quote ? "pcs" : p.unitShort;
     ordTiers.innerHTML = quick.map(function(q){
-      return '<button type="button" data-q="' + q + '">' + q.toLocaleString("en-US") + " " + us + '</button>';
+      var u1 = st.quote ? "pc" : (q === 1 ? p.unit : us);
+      return '<button type="button" data-q="' + q + '">' + q.toLocaleString("en-US") + " " + u1 + '</button>';
     }).join("");
     if(ordShipEl) ordShipEl.textContent = st.quote ? "Price list on WhatsApp" : (p.ship || "");
     if(ordTt) ordTt.hidden = true;
