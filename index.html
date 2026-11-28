@@ -145,6 +145,9 @@
   }
   .hero h1 em{font-style:normal;color:var(--gold)}
   .lede{margin:16px 0 0;max-width:52ch;color:#b8c7d7;font-size:clamp(15px,1.5vw,17px);line-height:1.62}
+  .sec-calc{margin-top:14px}
+  .hero-line{margin:14px 0 0;font-size:clamp(20px,2.7vw,30px);line-height:1.28;font-weight:850;letter-spacing:-.02em;color:#fff;max-width:26ch}
+  .hero-line em{font-style:normal;color:var(--gold)}
   .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
   .chips li{
@@ -812,30 +815,7 @@
             <i>Stocklot &amp; Wholesale · Seoul</i>
           </span>
         </div>
-        <span class="eyebrow">Korea direct · Brand new stock</span>
-        <h1>Premium Korea<br>Export <em>stocklot.</em></h1>
-        <p class="lede">Designer puffer lots, container-ready apparel, branded footwear and sealed smartphones straight out of Korea. Every offer is photographed from the actual stock — tap one and order it on WhatsApp.</p>
-        <div class="hero-actions">
-          <a class="btn btn-wa btn-lg" id="hero-wa" href="https://wa.me/821094697255" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.27 4.86L2 22l5.32-1.4a9.9 9.9 0 0 0 4.72 1.2c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm0 18.13c-1.5 0-2.9-.4-4.12-1.1l-.29-.17-3.06.8.82-2.99-.19-.31a8.16 8.16 0 0 1-1.26-4.4c0-4.5 3.66-8.16 8.16-8.16 4.5 0 8.16 3.66 8.16 8.16s-3.66 8.17-8.22 8.17Zm4.5-6.11c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.15.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.17 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.3Z"/></svg>
-            Chat on WhatsApp
-          </a>
-          <a class="btn btn-outline btn-lg" id="hero-ch" href="https://whatsapp.com/channel/0029Vb8d6IXEawdnFjE8M02m" target="_blank" rel="noopener">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
-            Follow WhatsApp Channel
-          </a>
-          <a class="btn btn-tg btn-lg" id="hero-tg" href="https://t.me/kyent21korea" target="_blank" rel="noopener">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.51l-.38 5.36c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.86c.97.54 1.66.26 1.9-.89L22.7 6.35c.3-1.4-.51-1.95-1.44-1.61L3.5 11.65c-1.37.53-1.35 1.28-.23 1.62l4.54 1.42L18.3 7.5c.5-.32.95-.14.58.18l-8.84 7.83z"/></svg>
-            Join Telegram Channel
-          </a>
-          <button class="btn btn-calc btn-lg" id="hero-calc" type="button">🧮 Order &amp; Pay Calculator</button>
-        </div>
-        <ul class="chips">
-          <li>MOQ from 1 pc</li>
-          <li>Phones · Watch · AirPods · Moncler · TNF · Shoes · Slippers · Jerseys · Polo</li>
-          <li>CIF seaport or DHL Express</li>
-          <li>Photo-verified lots</li>
-        </ul>
+        <h1 class="hero-line">Exporting Worldwide from South Korea Since 1996 · Top-Quality Wholesale Stock</h1>
       </div>
       <div class="hero-visual">
         <div class="trust-panel">
@@ -871,19 +851,11 @@
       <div class="sec-head">
         <span class="eyebrow">Current stock</span>
         <h2>Tap a poster for photos, specs and the order button</h2>
-        <p>Every offer here is photographed from our own Korean stock. Open any poster for the detail photos, the spec sheet and a WhatsApp line with the item already written for you.</p>
+        <button class="btn btn-calc sec-calc" id="calc-open" type="button">🧮 Order &amp; Pay Calculator</button>
       </div>
       <div class="hot-strip" id="hot-strip" hidden>
         <span class="tag">🔥 Today</span>
         <p><b>Today's hot promotion</b> — 100,000 pcs of brand-new apparel at USD 0.45/pc, the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
-      </div>
-      <div class="phone-strip">
-        <div>
-          <span class="tag">📱 Smartphone wholesale</span>
-          <b>iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 1TB</b>
-          <p>Brand new, factory sealed, global unlocked. Tier prices from 1 to 20+ pcs with DHL door delivery included. Price your order in the calculator.</p>
-        </div>
-        <button class="btn btn-calc btn-lg" id="calc-open" type="button">🧮 Order &amp; Pay Calculator</button>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter catalog by category"></div>
       <div class="grid" id="grid"></div>
