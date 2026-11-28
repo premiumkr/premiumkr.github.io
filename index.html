@@ -712,6 +712,7 @@
   .mord-head b::before{content:"🧮";font-size:12px}
   .mord-head span{font-size:12px;color:var(--muted);font-weight:700}
   .mord-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin-bottom:10px}
+  .mord-row[hidden]{display:none}
   .mord-row>label{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#63768b}
   .mord select{width:100%;height:42px;border:1px solid #cfdae7;border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#0a1826;padding:0 10px}
   .mord-stepper{display:inline-flex;align-items:stretch;border:1px solid #cfdae7;border-radius:10px;background:#fff;overflow:hidden}
@@ -1316,9 +1317,6 @@
       <div>
         <div class="m-price"><strong id="m-price"></strong><span id="m-unit"></span></div>
         <p class="m-meta" id="m-meta"></p>
-        <ul class="specs" id="m-specs"></ul>
-        <p class="m-note" id="m-note"></p>
-
         <div class="mord" id="m-ord" hidden>
           <div class="mord-head"><b>Order &amp; Payment</b><span id="m-ord-ship"></span></div>
           <div class="mord-row" id="m-ord-model-row" hidden>
@@ -1359,6 +1357,9 @@
             <p class="calc-note">Payment is 100% in advance in USD. Send the transfer slip on WhatsApp and we issue the invoice and load your order.</p>
           </div>
         </div>
+        <ul class="specs" id="m-specs"></ul>
+        <p class="m-note" id="m-note"></p>
+
         <div class="m-ask"><b>Ask us about</b><span id="m-ask">model mix · size curve · loading photos · shipping to your port</span></div>
       </div>
     </div>
