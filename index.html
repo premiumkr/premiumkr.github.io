@@ -2941,7 +2941,7 @@
     + "I am interested in the Department Store Clearance promotion: 600,000 pcs (6 x 40FT High Cube), MOQ 100,000 pcs (1 x 40FT HC) at USD 0.45/pc, CIF any seaport, immediate shipment from Seoul, Korea.\n\n"
     + "I agree to the terms above and would like to discuss the container allocation and the Special Commission Offer (up to USD 60,000 for all 6 containers, USD 10,000 per container).\n\n"
     + "Please send me the container plan, the current stock list and the next steps.";
-  function promoHTML(){
+  function promoHTML(noBtn){
     var rows = "";
     for(var c = 1; c <= 6; c++){
       rows += '<span><b>' + c + (c === 1 ? ' container' : ' containers') + '</b><i>USD ' + (c * 10000).toLocaleString("en-US") + '</i></span>';
@@ -2962,7 +2962,7 @@
       +   '<p>Across 6 containers that is up to <b>USD 150,000</b>.</p>'
       + '</div>'
       + '<div class="promo-apply">'
-      +   '<a class="btn btn-pay btn-block" href="' + wa(PROMO_MSG) + '" target="_blank" rel="noopener">🤝 Apply &amp; Discuss on WhatsApp</a>'
+      +   (noBtn ? '' : '<a class="btn btn-pay btn-block" href="' + wa(PROMO_MSG) + '" target="_blank" rel="noopener">🤝 Apply &amp; Discuss on WhatsApp</a>')
       +   '<p class="promo-terms">By clicking Apply, you agree to the terms above and connect directly on WhatsApp to discuss container allocation &amp; commission.</p>'
       + '</div>';
   }
@@ -3174,7 +3174,7 @@
     var isPromo = !!(it && it.promo);
     if(mPromo){
       mPromo.hidden = !isPromo;
-      mPromo.innerHTML = isPromo ? promoHTML() : "";
+      mPromo.innerHTML = isPromo ? promoHTML(true) : "";
     }
     if(isPromo){ if(ordPanel) ordPanel.hidden = true; return; }
     if(it && !st.quote){
