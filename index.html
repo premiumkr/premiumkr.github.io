@@ -635,6 +635,14 @@
     .prow-band{order:2;white-space:normal;flex:1 1 100%;max-width:100%;overflow-wrap:anywhere}
     .prow-moq{overflow-wrap:anywhere}
   }
+  @media (max-width:420px){
+    .prow{padding:12px 12px 13px}
+    .prow-band{font-size:10.5px;padding:5px 8px}
+    .prow-sum .unit{font-size:11px}
+    .prow-sum .line{font-size:15px}
+    .stepper.wide .qty{width:58px}
+    .tiers button{padding:0 10px}
+  }
 
   /* ---------- modal ---------- */
   .modal{
@@ -2731,7 +2739,13 @@
   }
   function openCalcSolo(list, itemIdx){
     for(var k = 0; k < PRODS.length; k++){ QTY[k] = 0; }
-    list.forEach(function(i){ var p = PRODS[i]; if(p){ QTY[i] = p.moq > 0 ? p.moq : 1; } });
+    /* one item -> start at its MOQ; several models (smartphones) -> only the first, the buyer picks the rest */
+    list.forEach(function(i, n){
+      var p = PRODS[i];
+      if(!p) return;
+      if(list.length > 1 && n > 0) return;
+      QTY[i] = p.moq > 0 ? p.moq : 1;
+    });
     openCalc(-1);
     setSolo(list, itemIdx);
     calcUpdate();
