@@ -600,6 +600,29 @@
   .dhl-grid textarea.is-missing{border-color:#e2a94f;background:#fffaf1}
   .dhl-grid input.is-missing:focus,.dhl-grid textarea.is-missing:focus{border-color:#dc9d2c}
   .proposal-form{display:grid;gap:12px}
+  .promo{display:grid;gap:9px}
+  .promo-badge{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#8a5a10;background:#fdf1d8;border:1px solid #f0dcb0;border-radius:999px;padding:5px 11px}
+  .promo-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .promo-facts>div{border:1px solid #dbe6f1;border-radius:11px;background:#fbfdff;padding:9px 11px;display:grid;gap:2px;min-width:0}
+  .promo-facts span{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a8b9d}
+  .promo-facts strong{font-size:15px;line-height:1.25;letter-spacing:-.01em;color:#0a1826}
+  .promo-facts em{font-style:normal;font-size:11.5px;line-height:1.4;color:#5b6f83}
+  .promo-block{border:1px solid #dbe6f1;border-radius:12px;background:#fff;padding:11px 12px;display:grid;gap:7px}
+  .promo-block>b{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#17334d}
+  .promo-block p{margin:0;font-size:12.5px;line-height:1.5;color:#33475d}
+  .promo-block p b{color:#0a1826}
+  .promo-table{display:grid;gap:0}
+  .promo-table span{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline;font-size:12.5px;color:#24384d;padding:4px 0;border-bottom:1px dashed #e4ecf4}
+  .promo-table span:last-child{border-bottom:0}
+  .promo-table i{font-style:normal;font-weight:800;color:#0d6b3f;white-space:nowrap}
+  .promo-table span.total{font-weight:800}
+  .promo-table span.total i{font-size:13.5px}
+  .promo-example{background:#fff8ea;border-color:#f0dcb0}
+  .promo-apply{display:grid;gap:7px;margin-top:2px}
+  .promo-apply .btn{height:52px;font-size:15px;text-align:center;line-height:1.2;white-space:normal}
+  .promo-terms{margin:0;font-size:11px;line-height:1.5;color:var(--muted-2)}
+  .promo .calc-note{margin:0}
+  @media (max-width:560px){.promo-facts{grid-template-columns:1fr}}
   .proposal-form .btn{height:50px;font-size:15px;white-space:normal;text-align:center;line-height:1.2}
   .proposal-head-ico{font-size:1.05em;margin-right:4px}
   .btn-pay{height:52px;font-size:16px;background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;box-shadow:0 10px 24px rgba(220,157,44,.3)}
@@ -1360,6 +1383,7 @@
             <p class="calc-note">Payment is 100% in advance in USD. Send the transfer slip on WhatsApp and we issue the invoice and load your order.</p>
           </div>
         </div>
+        <div class="promo" id="m-promo" hidden></div>
         <ul class="specs" id="m-specs"></ul>
         <p class="m-note" id="m-note"></p>
 
@@ -1459,6 +1483,22 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- special buyer promotion: Korea Department Store Clearance -->
+<div class="calc" id="promo" aria-hidden="true">
+  <div class="calc-back" data-promo-close></div>
+  <div class="calc-panel" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+    <div class="calc-head">
+      <div>
+        <span class="kicker" id="promo-kicker">Special buyer promotion · Seoul, Korea</span>
+        <h3 id="promo-title">🏬 Korea Department Store Clearance — 600,000 pcs</h3>
+        <p id="promo-intro">Brand-new department-store clearance apparel from Seoul stock · 6 × 40FT High Cube containers · MOQ 1 container · CIF any seaport · immediate shipment.</p>
+      </div>
+      <button class="calc-x" type="button" data-promo-close aria-label="Close the buyer promotion">✕</button>
+    </div>
+    <div class="calc-body"><div class="promo" id="promo-offer"></div></div>
   </div>
 </div>
 
@@ -1859,8 +1899,8 @@
       badge:"6 × 40FT HC",
       price:"USD 0.45", unit:"/ pc",
       meta:"600,000 pcs available · Seoul stock",
-      calc:true, calcModel:14, calcLabel:"🧮 Order &amp; Pay · Clearance",
-      buyLink:"?order=dept-clearance",
+      promo:true, promoKind:"dept-clearance",
+      buyLink:"?order=dept-clearance", ctaLabel:"🤝 Promotion &amp; Apply",
       poster:A+"poster-dept-clearance.jpg",
       photos:["d-clear-women","d-clear-market","d-clear-warehouse","d-mega-container"],
       specs:[
@@ -1870,10 +1910,10 @@
         ["Value per container","USD 45,000"],
         ["Shipping","CIF any seaport"],
         ["Origin","Department store clearance · Seoul, Korea"],
-        ["Buyer promotion","6-container orders — commission and gift package options on the poster"]
+        ["Buyer promotion","Up to USD 60,000 commission for all 6 containers — USD 10,000 per container"]
       ],
       msg:"Hello, I would like details on your Korea Department Store Clearance stock (600,000 pcs, 6 x 40FT HC) at USD 0.45/pc. Please share the current lot list, photos and the buyer promotion terms.",
-      note:"Buyer promotion terms apply to 6-container orders and are confirmed in writing before the order."
+      note:"Special commission offer: up to USD 60,000 for all 6 containers (USD 10,000 per container). Container allocation and commission terms are confirmed in writing before the order."
     },
 
     {
@@ -1954,7 +1994,7 @@
       +   '<span class="card-cat">'+it.cat+'</span>'
       +   '<h3 class="card-title">'+it.title+'</h3>'
       +   '<span class="card-meta">'+it.meta+'</span>'
-      +   (it.buyLink ? '<a class="card-calc" href="'+it.buyLink+'" data-buy-link aria-label="Open the Order and Pay calculator for '+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+'">🧮 Order &amp; Pay<span class="arw" aria-hidden="true">→</span></a>' : '')
+      +   (it.buyLink ? '<a class="card-calc" href="'+it.buyLink+'" data-buy-link aria-label="'+(it.ctaLabel ? 'Open the buyer promotion and apply for ' : 'Open the Order and Pay calculator for ')+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+'">'+(it.ctaLabel || '🧮 Order &amp; Pay')+'<span class="arw" aria-hidden="true">→</span></a>' : '')
       +   '<div class="card-foot">'
       +     '<span class="price">'+(priced ? '<em class="from">Lowest bulk price</em>' : '')+it.price+'<small> '+it.unit+'</small></span>'
       +     '<span class="hint">Details →</span>'
@@ -2011,6 +2051,7 @@
   var mUnit = document.getElementById("m-unit");
   var mMeta = document.getElementById("m-meta");
   var mSpecs = document.getElementById("m-specs");
+  var mPromo = document.getElementById("m-promo");
   var mNote = document.getElementById("m-note");
   var mAsk = document.getElementById("m-ask");
   var mCount = document.getElementById("m-count");
@@ -2118,6 +2159,7 @@
       var bidx = host ? Number(host.getAttribute("data-i")) : -1;
       var bit = ITEMS[bidx];
       if(bit){
+        if(bit.promo){ if(e.preventDefault) e.preventDefault(); openPromo(); return; }
         var blist = prodListFor(bit);
         if(e.preventDefault) e.preventDefault();
         if(blist.length){ openCalcSolo(blist, bidx); return; }
@@ -2282,6 +2324,7 @@
     if(n === "item") closeModal(true);
     else if(n === "calc") closeCalc(true);
     else if(n === "proposal") closeProposal(true);
+    else if(n === "promo") closePromo(true);
     else if(n === "lightbox") lbClose(true);
   });
   document.addEventListener("keydown", function(e){
@@ -2890,6 +2933,75 @@
     });
   }
 
+  /* ---------- special buyer promotion: Korea Department Store Clearance 600,000 pcs ---------- */
+  var PROMO_MSG = "Business Proposal — Korea Department Store Clearance 600,000 pcs\n\n"
+    + "I am interested in the Department Store Clearance promotion: 600,000 pcs (6 x 40FT High Cube), MOQ 100,000 pcs (1 x 40FT HC) at USD 0.45/pc, CIF any seaport, immediate shipment from Seoul, Korea.\n\n"
+    + "I agree to the terms above and would like to discuss the container allocation and the Special Commission Offer (up to USD 60,000 for all 6 containers, USD 10,000 per container).\n\n"
+    + "Please send me the container plan, the current stock list and the next steps.";
+  function promoHTML(){
+    var rows = "";
+    for(var c = 1; c <= 6; c++){
+      rows += '<span><b>' + c + (c === 1 ? ' container' : ' containers') + '</b><i>USD ' + (c * 10000).toLocaleString("en-US") + '</i></span>';
+    }
+    return '<span class="promo-badge">Special commission offer</span>'
+      + '<div class="promo-facts">'
+      +   '<div><span>Total</span><strong>600,000 pcs</strong><em>6 × 40FT High Cube containers</em></div>'
+      +   '<div><span>MOQ</span><strong>100,000 pcs</strong><em>1 × 40FT HC</em></div>'
+      +   '<div><span>Unit price</span><strong>USD 0.45 / pc</strong><em>USD 45,000 per container</em></div>'
+      +   '<div><span>Terms</span><strong>CIF any seaport</strong><em>Seoul, South Korea · Brand new · Immediate shipment</em></div>'
+      + '</div>'
+      + '<div class="promo-block"><b>Special commission offer</b>'
+      +   '<p>Up to <b>USD 60,000</b> total commission for all 6 containers — <b>USD 10,000 per container</b>.</p>'
+      +   '<div class="promo-table">' + rows + '<span class="total"><b>6 containers · total commission</b><i>USD 60,000</i></span></div>'
+      + '</div>'
+      + '<div class="promo-block promo-example"><b>Partner profit example</b>'
+      +   '<p>A US agent earned <b>USD 50,000</b> from 2 containers — apparel profit USD 30,000 + 10% commission USD 9,000 + smartphone profit USD 11,000.</p>'
+      +   '<p>Across 6 containers that is up to <b>USD 150,000</b>.</p>'
+      + '</div>'
+      + '<div class="promo-apply">'
+      +   '<a class="btn btn-pay btn-block" href="' + wa(PROMO_MSG) + '" target="_blank" rel="noopener">🤝 Apply &amp; Discuss on WhatsApp</a>'
+      +   '<p class="promo-terms">By clicking Apply, you agree to the terms above and connect directly on WhatsApp to discuss container allocation &amp; commission.</p>'
+      + '</div>';
+  }
+  var promoEl = document.getElementById("promo");
+  var promoOffer = document.getElementById("promo-offer");
+  var promoLast = null;
+  var promoBuilt = false;
+  function openPromo(){
+    if(!promoEl) return;
+    if(modal.getAttribute("aria-hidden") === "false"){ closeModal(true); }
+    if(calcEl.getAttribute("aria-hidden") === "false"){ closeCalc(true); }
+    if(proposalEl && proposalEl.getAttribute("aria-hidden") === "false"){ closeProposal(true); }
+    if(!promoBuilt && promoOffer){ promoOffer.innerHTML = promoHTML(); promoBuilt = true; }
+    promoLast = document.activeElement;
+    promoEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    ovOpen("promo");
+    var x = promoEl.querySelector(".calc-x");
+    if(x) x.focus({preventScroll:true});
+  }
+  function closePromo(silent){
+    if(!promoEl || promoEl.getAttribute("aria-hidden") !== "false") return;
+    promoEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if(promoLast && promoLast.focus) promoLast.focus({preventScroll:true});
+    if(!silent) ovShut();
+  }
+  if(promoEl){
+    promoEl.addEventListener("click", function(e){ if(e.target.closest("[data-promo-close]")) closePromo(); });
+    document.addEventListener("keydown", function(e){
+      if(promoEl.getAttribute("aria-hidden") !== "false") return;
+      if(e.key === "Escape"){ closePromo(); }
+      else if(e.key === "Tab"){
+        var f = promoEl.querySelectorAll('a[href],button:not([disabled])');
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
   /* ---------- direct order / pay links: #order, #pay, ?order=1, ?pay=1, ?buy=ip18:1 ---------- */
   var LINK_KEYS = {
     ip18:0, iphone18:0, ip18promax:0, iphone18promax:0, 18:0,
@@ -3000,6 +3112,7 @@
       var oi = itemIndexById(orderId);
       if(oi >= 0){
         var oit = ITEMS[oi];
+        if(oit.promo){ openPromo(); return; }
         var olist = prodListFor(oit);
         if(olist.length){ openCalcSolo(olist, oi); return; }
         openItem(oi);
@@ -3055,6 +3168,12 @@
     st.qty = 0;
     st.quote = !!(it && it.ordQuote);
     st.list = [];
+    var isPromo = !!(it && it.promo);
+    if(mPromo){
+      mPromo.hidden = !isPromo;
+      mPromo.innerHTML = isPromo ? promoHTML() : "";
+    }
+    if(isPromo){ if(ordPanel) ordPanel.hidden = true; return; }
     if(it && !st.quote){
       var ids = it.ordModels ? it.ordModels.slice() : (typeof it.calcModel === "number" ? [it.calcModel] : []);
       st.list = ids.filter(function(i){ return PRODS[i]; });
