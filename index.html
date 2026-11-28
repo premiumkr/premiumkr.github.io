@@ -2988,7 +2988,7 @@
 
   openFromLink();
   var deepItemIdx = itemIdxFromUrl();
-  if(deepItemIdx >= 0 && calcEl.getAttribute("aria-hidden") !== "false"){
+  if(deepItemIdx >= 0 && calcEl.getAttribute("aria-hidden") === "false"){
     deepItemIdx = -1;                       /* ?buy= won: the calculator is already open */
   } else if(deepItemIdx >= 0){
     try { history.replaceState(null, "", location.pathname); } catch(err){}
