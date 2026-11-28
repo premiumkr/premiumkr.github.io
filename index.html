@@ -315,9 +315,9 @@
   .card-title{margin:0;font-size:16.5px;line-height:1.38;font-weight:800;letter-spacing:-.012em;color:#0a1826}
   .card-meta{font-size:13px;line-height:1.45;color:var(--muted);font-weight:600}
   .card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
-  .price{font-size:21px;font-weight:850;letter-spacing:-.025em;line-height:1;color:#0a1826}
-  .price small{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:0}
-  .price .from{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a6410;margin-bottom:4px}
+  .price{font-size:clamp(25px,3.6vw,31px);font-weight:900;letter-spacing:-.035em;line-height:1;color:#0a1826}
+  .price small{font-size:13px;font-weight:800;color:#4b5c70;letter-spacing:0}
+  .price .from{display:block;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:#8a6410;margin-bottom:5px}
   .hint{font-size:12px;font-weight:800;color:#0d6b3f;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .card-calc{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:32px;padding:0 13px;margin-top:2px;border-radius:999px;background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;font-size:12px;font-weight:850;letter-spacing:.01em;text-decoration:none;box-shadow:0 6px 16px rgba(220,157,44,.28);transition:filter .15s ease,transform .15s ease}
   .card-calc:hover{filter:brightness(1.05);transform:translateY(-1px)}
@@ -534,6 +534,13 @@
   .calc-head .kicker{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
   .calc-head h3{margin:6px 0 0;font-size:clamp(18px,2.4vw,23px);letter-spacing:-.02em}
   .calc-head p{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:#a9bccd;max-width:64ch}
+  .calc-head p[hidden]{display:none}
+  .calc-solo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+  .calc-solo[hidden]{display:none}
+  .calc-solo .solo-meta{font-size:12px;font-weight:650;line-height:1.5;color:#bfd0e0}
+  .calc-solo .solo-item{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(233,176,74,.55);background:rgba(233,176,74,.12);color:#f4d79a;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .calc-solo .solo-item[hidden]{display:none}
+  .calc-solo .solo-item:hover{background:rgba(233,176,74,.2)}
   .calc-x{margin-left:auto;flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1}
   .calc-x:hover{background:rgba(255,255,255,.16)}
   .calc-body{padding:14px 16px 16px;overflow:auto;overscroll-behavior:contain;display:grid;gap:12px;align-content:start}
@@ -618,8 +625,12 @@
     .calc-head{padding:14px 15px 12px}
     .calc-body{padding:12px}
     .prow-controls{grid-template-columns:1fr;gap:9px}
-    .prow-sum{display:flex;justify-content:space-between;align-items:baseline;text-align:left}
-    .prow-band{order:2}
+    .prow-top{min-width:0}
+    .prow-top>div{min-width:0}
+    .prow-sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;text-align:left;min-width:0}
+    .prow-sum .line{white-space:nowrap}
+    .prow-band{order:2;white-space:normal;flex:1 1 100%;max-width:100%;overflow-wrap:anywhere}
+    .prow-moq{overflow-wrap:anywhere}
   }
 
   /* ---------- modal ---------- */
@@ -1396,9 +1407,13 @@
   <div class="calc-panel" role="dialog" aria-modal="true" aria-labelledby="calc-title">
     <div class="calc-head">
       <div>
-        <span class="kicker">Smartphone · Watch · AirPods · shoes · slippers · jerseys · polo · Moncler · TNF order</span>
+        <span class="kicker" id="calc-kicker">Smartphone · Watch · AirPods · shoes · slippers · jerseys · polo · Moncler · TNF · branded shoes order</span>
         <h3 id="calc-title">🧮 Order &amp; Pay Calculator</h3>
-        <p>iPhone 18 / 17 / 16 Pro Max and Galaxy S26 / S25 Ultra · 1TB, Apple Watch Ultra 3, Apple AirPods Pro 3, Nike &amp; Adidas shoes, Nike &amp; Adidas slippers, Nike &amp; Adidas football jerseys, Luxury Brand Polo &amp; T-Shirts, Moncler and The North Face winter puffer jackets · brand new. Prices are in USD — phones, watches and AirPods include DHL door delivery, shoes, slippers, jerseys, polo and puffers CIF any seaport.</p>
+        <p id="calc-intro">iPhone 18 / 17 / 16 Pro Max and Galaxy S26 / S25 Ultra · 1TB, Apple Watch Ultra 3, Apple AirPods Pro 3, Nike &amp; Adidas shoes, Nike &amp; Adidas slippers, Nike &amp; Adidas football jerseys, Luxury Brand Polo &amp; T-Shirts, Moncler and The North Face winter puffer jackets, branded dress shoes · brand new. Prices are in USD — phones, watches and AirPods include DHL door delivery, shoes, slippers, jerseys, polo, puffers and branded shoes CIF any seaport.</p>
+        <div class="calc-solo" id="calc-solo" hidden>
+          <span class="solo-meta" id="calc-solo-meta"></span>
+          <button class="solo-item" type="button" id="calc-solo-item">📷 View photos &amp; specs</button>
+        </div>
       </div>
       <button class="calc-x" type="button" data-calc-close aria-label="Close calculator">✕</button>
     </div>
@@ -1466,14 +1481,15 @@
   var A = "assets/";
   var ITEMS = [
     {
-      id:"pricelist",
-      cat:"Smartphone · 1TB price list", cats:["smartphone"],
-      title:"Smartphone 1TB Wholesale Price List — iPhone &amp; Galaxy",
-      badge:"All models",
+      id:"smartphones",
+      cat:"Smartphone · iPhone &amp; Galaxy", cats:["smartphone"],
+      title:"iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 1TB",
+      badge:"5 models",
       price:"From USD 700", unit:"/ pc",
-      meta:"iPhone 18 / 17 / 16 Pro Max · Galaxy S26 / S25 Ultra · tier 1–20+ pcs · DHL included",
+      buyLink:"?order=smartphones",
+      meta:"1TB · brand new, factory sealed, global unlocked · tier 1–20+ pcs · DHL door delivery included",
       poster:A+"poster-smartphone-pricelist2.jpg",
-      photos:["d-phone-01","d-phone-02","d-phone-03","d-phone-04","d-phone-05","d-phone-06"],
+      photos:["d-phone-01","d-phone-02","d-phone-03","d-phone-04","d-phone-05","d-phone-06","d-phone-07","d-phone-08","d-phone-09","d-phone-10","d-phone-11","d-phone-12","d-galaxy-01","d-galaxy-02"],
       videos:[{src:A+"videos/vid-smartphone.mp4", poster:A+"videos/vid-smartphone-poster.jpg", cap:"iPhone 18 Pro &amp; 17 Pro — brand-new sealed boxes, shot in our stock room"}],
       specs:[
         ["iPhone 18 Pro Max","1 pc USD 1,600 · 5 pcs USD 1,400/pc · 10 pcs USD 1,200/pc · 20 pcs USD 1,050/pc"],
@@ -1483,69 +1499,30 @@
         ["Galaxy S25 Ultra","1 pc USD 1,000 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc"],
         ["Storage","All models 1TB · brand new, factory sealed, global unlocked"],
         ["Shipping","DHL Express Worldwide · door delivery included"],
+        ["Bulk","Better prices above 20 pcs — ask on WhatsApp"],
         ["Test order","1 unit available as a test order"],
         ["Payment","100% in advance, USD T/T"]
       ],
       ordModels:[0,1,2,3,4],
       msg:"Hello, I am interested in your 1TB smartphone wholesale price list (iPhone 18 / 17 / 16 Pro Max, Galaxy S26 / S25 Ultra). The model and quantity I need is: . Please confirm the unit price for that tier and the DHL door delivery cost to my country.",
       note:"Every model is 1TB, brand new, factory sealed and global unlocked. Prices are per piece in USD and include DHL Express door delivery. A 1-unit test order is available — use the 🧮 Order &amp; Pay Calculator for a live total.",
-      calc:true, calcModel:0
-    },
-    {
-      id:"iphone",
-      cat:"Smartphone · Apple", cats:["smartphone"],
-      title:"iPhone 18 / 17 / 16 Pro Max 1TB — Global Unlocked",
-      badge:"3 models",
-      price:"From USD 700", unit:"/ pc",
-      meta:"18 / 17 / 16 Pro Max · tier 1–20+ pcs · DHL included",
-      poster:A+"poster-iphone2.jpg",
-      photos:["d-phone-01","d-phone-02","d-phone-03","d-phone-04","d-phone-05","d-phone-06","d-phone-07","d-phone-08","d-phone-09","d-phone-10","d-phone-11","d-phone-12"],
-      videos:[{src:A+"videos/vid-smartphone.mp4", poster:A+"videos/vid-smartphone-poster.jpg", cap:"iPhone 18 Pro &amp; 17 Pro — brand-new sealed boxes, shot in our stock room"}],
-      specs:[
-        ["iPhone 18 Pro Max","1 pc USD 1,600 · 5 pcs USD 1,400/pc · 10 pcs USD 1,200/pc · 20 pcs USD 1,050/pc"],
-        ["iPhone 17 Pro Max","1 pc USD 1,300 · 5 pcs USD 1,100/pc · 10 pcs USD 950/pc · 20 pcs USD 850/pc"],
-        ["iPhone 16 Pro Max","1 pc USD 1,050 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc"],
-        ["Storage","1TB · brand new, factory sealed, global unlocked"],
-        ["Shipping","DHL Express Worldwide · door delivery included"],
-        ["Bulk","Better prices above 20 pcs — ask on WhatsApp"]
-      ],
-      ordModels:[0,1,2],
-      msg:"Hello, I am interested in your iPhone 1TB lineup (18 / 17 / 16 Pro Max, brand new, factory sealed, global unlocked). My quantity is: . Please confirm the unit price for that quantity and the DHL door delivery cost to my country.",
-      note:"Prices are per piece in USD and include DHL door delivery. Use the 🧮 Order &amp; Pay Calculator for a live total.",
-      calc:true, calcModel:0
-    },
-    {
-      id:"galaxy",
-      cat:"Smartphone · Samsung", cats:["smartphone"],
-      title:"Samsung Galaxy S26 &amp; S25 Ultra 1TB — Global Unlocked",
-      badge:"2 models",
-      price:"From USD 700", unit:"/ pc",
-      meta:"S26 / S25 Ultra · tier 1–20+ pcs · DHL included",
-      poster:A+"poster-galaxy2.jpg",
-      photos:["d-galaxy-01","d-galaxy-02"],
-      videos:[{src:A+"videos/vid-smartphone.mp4", poster:A+"videos/vid-smartphone-poster.jpg", cap:"Galaxy S26 Ultra 512GB / 1TB boxes, filmed next to the iPhones in the same stock room"}],
-      specs:[
-        ["Galaxy S26 Ultra","1 pc USD 1,100 · 5 pcs USD 1,000/pc · 10 pcs USD 900/pc · 20 pcs USD 800/pc"],
-        ["Galaxy S25 Ultra","1 pc USD 1,000 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc"],
-        ["Storage","1TB · brand new, factory sealed, global unlocked"],
-        ["Shipping","DHL Express Worldwide · door delivery included"],
-        ["Bulk","Better prices above 20 pcs — ask on WhatsApp"]
-      ],
-      ordModels:[3,4],
-      msg:"Hello, I am interested in your Samsung Galaxy S26 / S25 Ultra 1TB (brand new, factory sealed, global unlocked). My quantity is: . Please confirm the unit price for that quantity and the DHL door delivery cost to my country.",
-      note:"Prices are per piece in USD and include DHL door delivery. Use the 🧮 Order &amp; Pay Calculator for a live total.",
-      calc:true, calcModel:3
-    },
+      calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
+    },,
+
     {
       id:"sneakers",
-      cat:"Nike &amp; Adidas Shoes", cats:["shoes"],
-      title:"Nike &amp; Adidas Shoes — Brand New",
+      cat:"Brand Shoes · Sneakers", cats:["shoes"],
+      title:"Brand Sneakers — Nike, adidas, New Balance, On",
       badge:"MOQ 50 pairs",
       price:"From USD 9", unit:"/ pair",
       meta:"MOQ 50 pairs · 50+ USD 20 · 100+ USD 18 · 200+ USD 16 · 500+ USD 15 · 5,000+ USD 9 /pair · CIF any seaport",
       poster:A+"poster-sneakers2.jpg",
-      photos:["d-shoe-01","d-shoe-02","d-shoe-03","d-shoe-04","d-shoe-05","d-shoe-06","d-shoe-17","d-shoe-18","d-shoe-19","d-shoe-21","d-shoe-22","d-shoe-26","d-shoe-23","d-shoe-20","d-shoe-07","d-shoe-08","d-shoe-09","d-shoe-10","d-shoe-11","d-shoe-12","d-shoe-13","d-shoe-24","d-shoe-14","d-shoe-15","d-shoe-16","d-shoe-25"],
+      photos:["d-shoe-27","d-shoe-31","d-shoe-33","d-shoe-36","d-shoe-39","d-shoe-40","d-shoe-29","d-shoe-28","d-shoe-30","d-shoe-34","d-shoe-32","d-shoe-35","d-shoe-37","d-shoe-38","d-shoe-01","d-shoe-02","d-shoe-03","d-shoe-04","d-shoe-05","d-shoe-06","d-shoe-17","d-shoe-18","d-shoe-19","d-shoe-21","d-shoe-22","d-shoe-26","d-shoe-23","d-shoe-20","d-shoe-07","d-shoe-08","d-shoe-09","d-shoe-10","d-shoe-11","d-shoe-12","d-shoe-13","d-shoe-24","d-shoe-14","d-shoe-15","d-shoe-16","d-shoe-25"],
       videos:[
+        {src:A+"videos/vid-brand-04.mp4", poster:A+"videos/vid-brand-04-poster.jpg", cap:"Nike Air Zoom — white &amp; blue, a fresh pair out of the Nike box"},
+        {src:A+"videos/vid-brand-01.mp4", poster:A+"videos/vid-brand-01-poster.jpg", cap:"Nike Pegasus — black &amp; white, held up next to the Nike box"},
+        {src:A+"videos/vid-brand-02.mp4", poster:A+"videos/vid-brand-02-poster.jpg", cap:"Nike Zoom — cream &amp; gold, laces and tag close up"},
+        {src:A+"videos/vid-brand-03.mp4", poster:A+"videos/vid-brand-03-poster.jpg", cap:"Nike Winflo — black &amp; pink pair standing on the boxes"},
         {src:A+"videos/vid-sneakers.mp4", poster:A+"videos/vid-sneakers-poster.jpg", cap:"Nike sneakers — new pairs taken straight out of the cartons"},
         {src:A+"videos/vid-sneakers-stock.mp4", poster:A+"videos/vid-sneakers-stock-poster.jpg", cap:"Nike boxes stacked on the warehouse floor, ready to load"}
       ],
@@ -1557,24 +1534,26 @@
         ["5,000+ pairs","USD 9 / pair"],
         ["MOQ","50 pairs"],
         ["Sizes","EU 37 – 45, all sizes"],
+        ["Brands","Nike · adidas · New Balance · On Running"],
         ["Shipping","CIF any seaport"],
         ["Condition","Brand new"],
         ["Availability","Ready for immediate shipment"]
       ],
-      msg:"Hello, I am interested in the Nike & Adidas shoe stock (brand new, EU 37–45, CIF any seaport). Your tiers are 50–99 pairs at USD 20/pair, 100–199 at USD 18, 200–499 at USD 16, 500–4,999 at USD 15 and 5,000+ at USD 9. My quantity is: . Please send the model list and size breakdown.",
+      msg:"Hello, I am interested in the brand sneaker stock (Nike, adidas, New Balance, On Running — brand new, EU 37–45, CIF any seaport). Your tiers are 50–99 pairs at USD 20/pair, 100–199 at USD 18, 200–499 at USD 16, 500–4,999 at USD 15 and 5,000+ at USD 9. My quantity is: . Please send the model list and size breakdown.",
       note:"MOQ 50 pairs. Model mix varies with current stock — the latest box photos are shared on request. Use the 🧮 Order &amp; Pay calculator for a live total.",
       calc:true, calcModel:5, calcLabel:"🧮 Order &amp; Pay · Shoes",
-      buyLink:"?buy=shoes:50"
+      buyLink:"?order=sneakers"
     },
+
     {
       id:"slippers",
-      cat:"Nike &amp; Adidas Slippers", cats:["slippers"],
-      title:"Nike &amp; Adidas Slippers — Brand New",
+      cat:"Brand Slippers", cats:["slippers"],
+      title:"Brand Slippers — Nike &amp; adidas, Brand New",
       badge:"MOQ 50 pairs",
       price:"From USD 10", unit:"/ pair · 500+ pairs",
       meta:"MOQ 50 pairs · 50+ USD 17 · 100+ USD 15 · 200+ USD 13 · 500+ USD 10 /pair · CIF any seaport",
       calc:true, calcModel:12, calcLabel:"🧮 Order &amp; Pay · Slippers",
-      buyLink:"?buy=slippers:50",
+      buyLink:"?order=slippers",
       poster:A+"poster-slippers2.jpg",
       photos:["d-slipper-09","d-slipper-10","d-slipper-11","d-slipper-08","d-slipper-07","d-slipper-20","d-slipper-21","d-slipper-22","d-slipper-23","d-slipper-24","d-slipper-25","d-slipper-13","d-slipper-14","d-slipper-15","d-slipper-16","d-slipper-01","d-slipper-02","d-slipper-03","d-slipper-04","d-slipper-05","d-slipper-06","d-slipper-12","d-slipper-17","d-slipper-18","d-slipper-19"],
       videos:[{src:A+"videos/vid-slippers.mp4", poster:A+"videos/vid-slippers-poster.jpg", cap:"Nike Calm slipper worn sole and top — teal pair from the current stock"}],
@@ -1593,6 +1572,7 @@
       msg:"Hello, I am interested in the Nike & Adidas slipper stock (brand new, EU 36–45, CIF any seaport). Your price tiers: MOQ 50 pairs at USD 17/pair (50 pairs = USD 850), 100–199 pairs at USD 15, 200–499 at USD 13 and 500+ at USD 10/pair. My quantity is: . Please send the current styles, colours and the size breakdown.",
       note:"MOQ 50 pairs · CIF any seaport · 5,000 pairs per week supply. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
+
     {
       id:"airpods",
       cat:"Others · Apple audio", cats:["others"],
@@ -1620,8 +1600,9 @@
       msg:"Hello, I am interested in the Apple AirPods Pro 3 (brand new, original Apple, 300 pcs available). Your price tiers: MOQ 10 pcs at USD 200/pc (10 pcs = USD 2,000), 100+ at USD 160, 200+ at USD 140, 300+ at USD 100/pc — retail/release price USD 280/pc, DHL door delivery included. My quantity is: . Please confirm availability and the delivery time to my country.",
       note:"MOQ 10 pcs. Sample order: 10 pcs = USD 2,000 (USD 200/pc). Retail/release price USD 280/pc. DHL door delivery is included. Use the 🧮 Order &amp; Pay calculator for a live total.",
       calc:true, calcModel:6, calcLabel:"🧮 Order &amp; Pay · AirPods",
-      buyLink:"?buy=airpods:10"
+      buyLink:"?order=airpods"
     },
+
     {
       id:"watch-ultra3",
       cat:"Smartphone · Apple Watch", cats:["hot","others"], hot:true,
@@ -1630,7 +1611,7 @@
       price:"From USD 320", unit:"/ pc · 50+ pcs",
       meta:"MOQ 1 pc · 1+ USD 600 · 10+ USD 480 · 50+ USD 320 /pc · DHL included",
       calc:true, calcModel:7, calcLabel:"🧮 Order &amp; Pay · Watch",
-      buyLink:"?buy=watch:1",
+      buyLink:"?order=watch-ultra3",
       poster:A+"poster-watch2.jpg",
       photos:["d-watch-ultra3-01","d-watch-ultra3-02","d-watch-ultra3-03","d-watch-ultra3-04"],
       videos:[
@@ -1651,6 +1632,7 @@
       ask:"photos of the actual units · colours and band sizes · DHL lead time to your country",
       note:"MOQ is 1 pc. DHL 3-day door-to-door delivery is included in the prices above. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
+
     {
       id:"jerseys",
       cat:"Nike &amp; Adidas Football Jersey", cats:["jersey"],
@@ -1659,7 +1641,7 @@
       price:"From USD 5", unit:"/ pc · 5,000+ pcs",
       meta:"MOQ 100 pcs · 100+ USD 12 · 200+ USD 10 · 300+ USD 9 · 400+ USD 8 · 500+ USD 7 · 1,000+ USD 6 · 5,000+ USD 5 /pc · CIF any seaport",
       calc:true, calcModel:8, calcLabel:"🧮 Order &amp; Pay · Jerseys",
-      buyLink:"?buy=jersey:100",
+      buyLink:"?order=jerseys",
       poster:A+"poster-jersey2.jpg",
       photos:["d-jersey-01","d-jersey-02","d-jersey-03","d-jersey-04","d-jersey-05","d-jersey-06","d-jersey-07","d-jersey-08","d-jersey-09","d-jersey-10","d-jersey-grid"],
       videos:[
@@ -1683,28 +1665,56 @@
       msg:"Hello, I am interested in the Nike & Adidas football jerseys (brand new, factory production, 5,000 pcs available). Your price tiers: MOQ 100 pcs at USD 12/pc (100 pcs = USD 1,200), 200+ USD 10, 300+ USD 9, 400+ USD 8, 500+ USD 7, 1,000+ USD 6, 5,000+ USD 5 /pc, CIF any seaport. My quantity is: . Please send the club list, the sizes and the available quantity.",
       note:"MOQ 100 pcs · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
+
+    {
+      id:"branded-shoes",
+      cat:"Luxury Brand · Shoes", cats:["luxury","luxshoes"],
+      title:"Branded Dress Shoes — Men's &amp; Women's High Quality",
+      badge:"MOQ 20 pairs",
+      price:"From USD 30", unit:"/ pair",
+      meta:"MOQ 20 pairs · 20 pairs USD 60 · 30 pairs USD 50 · 50 pairs USD 40 · 100+ pairs USD 30 /pair · CIF any seaport",
+      calc:true, calcModel:16, calcLabel:"🧮 Order &amp; Pay · Branded Shoes",
+      buyLink:"?order=branded-shoes",
+      photos:["d-brands-01","d-brands-02","d-brands-03","d-brands-04","d-brands-05","d-brands-06","d-brands-07","d-brands-08","d-brands-09","d-brands-10","d-brands-11","d-brands-12","d-brands-13","d-brands-14","d-brands-15","d-brands-16","d-brands-17","d-brands-18","d-brands-19","d-brands-20","d-brands-21","d-brands-22","d-brands-23","d-brands-24","d-brands-25","d-brands-26","d-brands-27","d-brands-28"],
+      specs:[
+        ["MOQ · unit price","20 pairs — USD 60 / pair · 20 pairs = USD 1,200"],
+        ["30 pairs","USD 50 / pair — 30 pairs = USD 1,500"],
+        ["50 pairs","USD 40 / pair — 50 pairs = USD 2,000"],
+        ["100+ pairs","USD 30 / pair — 100 pairs = USD 3,000"],
+        ["Price tiers","20+ USD 60 · 30+ USD 50 · 50+ USD 40 · 100+ USD 30 /pair"],
+        ["Styles","Oxfords &amp; derbies · loafers &amp; mules · pumps · ballet flats"],
+        ["Sizes","EU 36 – 46 · men's &amp; women's"],
+        ["Range","Oxfords · derbies · loafers · mules · pumps · ballet flats"],
+        ["Shipping","CIF any seaport"]
+      ],
+      msg:"Hello, I am interested in the branded dress shoes for men and women (high quality, EU 36–46). Your price tiers: MOQ 20 pairs at USD 60/pair (20 pairs = USD 1,200), 30 pairs at USD 50/pair, 50 pairs at USD 40/pair, 100+ pairs at USD 30/pair, CIF any seaport. My quantity is: . Please send the current style list, the size curve and photos of the stock.",
+      note:"MOQ 20 pairs · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total."
+    },
+
     {
       id:"luxury-bags",
-      cat:"Luxury Brand · Bags", cats:["luxury","bags"],
-      title:"Luxury Brand Bags &amp; Wallets — Gucci, Prada, Chanel, LV, Dior",
+      cat:"Brand · Bags", cats:["luxury","bags"],
+      title:"Brand Bags &amp; Wallets — Wholesale Stock",
       badge:"53 photos",
       price:"On request", unit:"price list via WhatsApp",
+      buyLink:"?order=luxury-bags",
       ordQuote:true,
       meta:"Wholesale stock available on request",
       poster:A+"poster-luxury-bags.jpg",
       photos:["d-bag-01","d-bag-02","d-bag-03","d-bag-04","d-bag-05","d-bag-06","d-bag-07","d-bag-08","d-bag-09","d-bag-10","d-bag-11","d-bag-12","d-bag-13","d-bag-14","d-bag-15","d-bag-16","d-bag-17","d-bag-18","d-bag-19","d-bag-20","d-bag-21","d-bag-22","d-bag-23","d-bag-24","d-bag-25","d-bag-26","d-bag-27","d-bag-28","d-bag-29","d-bag-30","d-bag-31","d-bag-32","d-bag-33","d-bag-34","d-bag-35","d-bag-36","d-bag-37","d-bag-38","d-bag-39","d-bag-40","d-bag-41","d-bag-42","d-bag-43","d-bag-44","d-bag-45","d-bag-46","d-bag-47","d-bag-48","d-bag-49","d-bag-50","d-bag-51","d-bag-52","d-bag-53"],
-      videos:[{src:A+"videos/vid-luxury-bags.mp4", poster:A+"videos/vid-luxury-bags-poster.jpg", cap:"Louis Vuitton bag from the current stock — monogram canvas and leather trim"}],
+      videos:[{src:A+"videos/vid-luxury-bags.mp4", poster:A+"videos/vid-luxury-bags-poster.jpg", cap:"Bag from the current stock — monogram canvas and leather trim"}],
       specs:[
-        ["Brands","Gucci · Prada · Chanel · LV · Dior"],
+        ["Range","Bags &amp; wallets — current model list on request"],
         ["Stock","Wholesale stock available on request"],
         ["Photos","53 studio photos of the current bag stock"],
         ["Price list","Sent on WhatsApp with the model list"],
         ["Minimum","Quoted per model — ask for the MOQ"],
         ["Shipping","CIF any seaport or DHL Express"]
       ],
-      msg:"Hello, I am interested in your luxury brand bag and wallet wholesale stock (Gucci, Prada, Chanel, LV, Dior). Please send the current model list, photos and the wholesale price list.",
+      msg:"Hello, I am interested in your brand bag and wallet wholesale stock. Please send the current model list, photos and the wholesale price list.",
       note:"Photos and the price list are shared on WhatsApp — the gallery shows the bags currently in stock."
     },
+
     {
       id:"polo",
       cat:"Luxury Brand · Polo &amp; Tee", cats:["luxury"],
@@ -1713,7 +1723,7 @@
       price:"From USD 9", unit:"/ pc · 1,000 pcs",
       meta:"MOQ 100 pcs · 100+ USD 15 · 500+ USD 12 · 1,000+ USD 9 /pc · CIF any seaport",
       calc:true, calcModel:9, calcLabel:"🧮 Order &amp; Pay · Polo",
-      buyLink:"?buy=polo:100",
+      buyLink:"?order=polo",
       poster:A+"poster-polo2.jpg",
       photos:["d-polo-01","d-polo-02","d-polo-03","d-polo-04","d-polo-05","d-polo-06","d-polo-07","d-polo-08","d-polo-09","d-polo-10","d-polo-11"],
       videos:[{src:A+"videos/vid-luxury-tees.mp4", poster:A+"videos/vid-luxury-tees-poster.jpg", cap:"Gucci · Chanel · Balenciaga · Burberry tees and polos laid out on the stock table"}],
@@ -1730,6 +1740,7 @@
       msg:"Hello, I am interested in the Luxury Brand Polo & T-Shirts (brand new, men's & women's, all sizes, 1,000 pcs available). Your price tiers: MOQ 100 pcs at USD 15/pc (100 pcs = USD 1,500), 500+ at USD 12/pc, 1,000+ at USD 9/pc (1,000 pcs = USD 9,000), CIF any seaport. My quantity is: . Please send the size breakdown and the available designs.",
       note:"MOQ 100 pcs · CIF any seaport · 1,000 pcs available. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
+
     {
       id:"moncler",
       cat:"Winter Puffer · Moncler", cats:["winter"],
@@ -1738,7 +1749,7 @@
       price:"From USD 400", unit:"/ pc · 50 pcs",
       meta:"MOQ 1 pc · 1–9 USD 600 · 10–49 USD 500 · 50 pcs USD 400 /pc · CIF any seaport",
       calc:true, calcModel:10, calcLabel:"🧮 Order &amp; Pay · Moncler",
-      buyLink:"?buy=moncler:1",
+      buyLink:"?order=moncler",
       poster:A+"poster-moncler.jpg",
       photos:["d-moncler-01","d-moncler-02","d-moncler-03","d-moncler-04","d-moncler-05","d-moncler-06","d-moncler-07","d-moncler-08","d-moncler-09"],
       specs:[
@@ -1755,6 +1766,7 @@
       msg:"Hello, I am interested in the Moncler winter puffer jackets (brand new, men's & women's, all sizes, 50 pcs available). Your price tiers: 1–9 pcs at USD 600/pc (1 pc = USD 600), 10–49 pcs at USD 500/pc (10 pcs = USD 5,000), 50 pcs at USD 400/pc (50 pcs = USD 20,000), CIF any seaport — retail USD 2,500/pc. My quantity is: . Please send the model list, the size curve and photos of the current stock.",
       note:"MOQ 1 pc · 50 pcs available · CIF any seaport. Retail reference USD 2,500/pc. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
+
     {
       id:"tnf",
       cat:"Winter Puffer · The North Face", cats:["winter"],
@@ -1763,7 +1775,7 @@
       price:"From USD 60", unit:"/ pc · 100 pcs",
       meta:"MOQ 10 pcs · 10–49 USD 80 · 50–99 USD 70 · 100 pcs USD 60 /pc · CIF any seaport",
       calc:true, calcModel:11, calcLabel:"🧮 Order &amp; Pay · The North Face",
-      buyLink:"?buy=tnf:10",
+      buyLink:"?order=tnf",
       poster:A+"poster-tnf.jpg",
       photos:["d-tnf-01","d-tnf-02","d-tnf-03","d-tnf-04","d-tnf-05","d-tnf-06","d-tnf-07","d-tnf-08","d-tnf-09","d-tnf-10","d-tnf-11","d-tnf-12","d-tnf-13","d-tnf-14"],
       specs:[
@@ -1780,6 +1792,7 @@
       msg:"Hello, I am interested in The North Face winter puffer jackets (brand new, men's & women's, all sizes, 100 pcs available). Your price tiers: MOQ 10 pcs at USD 80/pc (10 pcs = USD 800), 50–99 pcs at USD 70/pc (50 pcs = USD 3,500), 100 pcs at USD 60/pc (100 pcs = USD 6,000), CIF any seaport — retail USD 500/pc. My quantity is: . Please send the colour list, the size curve and photos of the current stock.",
       note:"MOQ 10 pcs · 100 pcs available · CIF any seaport. Retail reference USD 500/pc. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
+
     {
       id:"mega-apparel",
       cat:"Nonbrand Apparel · Hot deal", cats:["hot","nonbrand"], hot:true,
@@ -1788,7 +1801,7 @@
       price:"USD 0.45", unit:"/ pc",
       meta:"100,000 pcs · 1 × 40FT HC · 20FT (50,000 pcs) partial OK",
       calc:true, calcModel:13, calcLabel:"🧮 Order &amp; Pay · Mega Apparel",
-      buyLink:"?buy=mega:100000",
+      buyLink:"?order=mega-apparel",
       poster:A+"poster-mega-apparel.jpg",
       photos:[
         "man-shirts-01","man-shirts-02","man-shirts-03",
@@ -1818,6 +1831,7 @@
       msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal: 100,000 pcs (1 x 40FT HC) at USD 0.45/pc CIF any seaport. Please send me the stock details, photos and the shipping schedule.",
       note:"Partial order OK: 1 × 20FT container (50,000 pcs) also available — message on WhatsApp for pricing. Prices and quantities are confirmed on WhatsApp before any order is placed."
     },
+
     {
       id:"dept-clearance",
       cat:"Nonbrand Apparel · Dept store clearance", cats:["hot","nonbrand"], hot:true,
@@ -1826,7 +1840,7 @@
       price:"USD 0.45", unit:"/ pc",
       meta:"600,000 pcs available · Seoul stock",
       calc:true, calcModel:14, calcLabel:"🧮 Order &amp; Pay · Clearance",
-      buyLink:"?buy=dept:100000",
+      buyLink:"?order=dept-clearance",
       poster:A+"poster-dept-clearance.jpg",
       photos:["d-clear-women","d-clear-market","d-clear-warehouse","d-mega-container"],
       specs:[
@@ -1841,6 +1855,7 @@
       msg:"Hello, I would like details on your Korea Department Store Clearance stock (600,000 pcs, 6 x 40FT HC) at USD 0.45/pc. Please share the current lot list, photos and the buyer promotion terms.",
       note:"Buyer promotion terms apply to 6-container orders and are confirmed in writing before the order."
     },
+
     {
       id:"denim",
       cat:"Jean · Stocklot", cats:["jean"],
@@ -1849,7 +1864,7 @@
       price:"USD 1.50", unit:"/ pc",
       meta:"Mixed styles &amp; sizes · by container",
       calc:true, calcModel:15, calcLabel:"🧮 Order &amp; Pay · Denim",
-      buyLink:"?buy=denim:1000",
+      buyLink:"?order=denim",
       poster:A+"poster-denim.jpg",
       photos:["d-denim-13","d-denim-14","d-denim-15","d-denim-16","d-denim-17","d-denim-18","d-denim-19","d-denim-20","d-denim-21","d-denim-01","d-denim-02","d-denim-03","d-denim-04","d-denim-05","d-denim-06","d-denim-07","d-denim-08","d-denim-09","d-denim-10","d-denim-11","d-denim-12"],
       specs:[
@@ -1863,6 +1878,7 @@
       msg:"Hello, I am interested in your Denim Jeans Stocklot at USD 1.50/pc. Please send the available styles, the size breakdown, quantity per container and the shipping quote.",
       note:"Baled stocklot, men's and women's denim mixed — the current size curve and style mix are confirmed from stock photos on WhatsApp."
     },
+
     {
       id:"sourcing",
       custom:true,
@@ -1940,6 +1956,7 @@
     {key:"jersey", label:"Football / Soccer Jersey"},
     {key:"luxury", label:"Luxury Brand"},
     {key:"bags", label:"Luxury Bags"},
+    {key:"luxshoes", label:"Luxury Brand Shoes"},
     {key:"winter", label:"Winter Puffer · Moncler &amp; TNF"},
     {key:"nonbrand", label:"Nonbrand Apparel"},
     {key:"jean", label:"Jean"}
@@ -2075,7 +2092,20 @@
   }
 
   grid.addEventListener("click", function(e){
-    if(e.target.closest("[data-buy-link]")){ return; }
+    var buy = e.target.closest("[data-buy-link]");
+    if(buy){
+      var host = buy.closest("[data-i]");
+      var bidx = host ? Number(host.getAttribute("data-i")) : -1;
+      var bit = ITEMS[bidx];
+      if(bit){
+        var blist = prodListFor(bit);
+        if(e.preventDefault) e.preventDefault();
+        if(blist.length){ openCalcSolo(blist, bidx); return; }
+        openItem(bidx);
+        return;
+      }
+      return;
+    }
     var card = e.target.closest(".card");
     if(!card) return;
     var idx = Number(card.dataset.i);
@@ -2257,8 +2287,8 @@
   ];
   var SHOES = {
     kind:"shoes",
-    name:"Nike & Adidas Shoes",
-    sub:"Brand new · EU 37–45 · all sizes · CIF any seaport",
+    name:"Brand Sneakers",
+    sub:"Nike · adidas · New Balance · On Running · brand new · EU 37–45 · CIF any seaport",
     moq:50, max:50000, step:50,
     unit:"pair", unitShort:"pairs",
     quick:[50,100,200,500],
@@ -2352,8 +2382,8 @@
   var TNF_IDX = PRODS.length - 1;
   var SLIPPERS = {
     kind:"slippers",
-    name:"Nike & Adidas Slippers",
-    sub:"Brand new · EU 36–45 · all sizes · MOQ 50 pairs · 5,000 pairs per week · CIF any seaport",
+    name:"Brand Slippers",
+    sub:"Nike & adidas · brand new · EU 36–45 · MOQ 50 pairs · 5,000 pairs per week · CIF any seaport",
     moq:50, max:50000, step:50,
     unit:"pair", unitShort:"pairs",
     quick:[50,100,200,500],
@@ -2402,6 +2432,19 @@
   };
   PRODS.push(DENIM);
   var DENIM_IDX = PRODS.length - 1;
+  var BRANDED = {
+    kind:"branded",
+    name:"Branded Dress Shoes",
+    sub:"Men's & women's · high quality · EU 36–46 · MOQ 20 pairs · CIF any seaport",
+    moq:20, max:5000, step:10,
+    unit:"pair", unitShort:"pairs",
+    quick:[20,30,50,100],
+    tiers:[{min:20,p:60},{min:30,p:50},{min:50,p:40},{min:100,p:30}],
+    ladder:"20+ USD 60 · 30+ USD 50 · 50+ USD 40 · 100+ USD 30 /pair",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"branded shoes"
+  };
+  PRODS.push(BRANDED);
+  var BRANDED_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -2667,6 +2710,7 @@
 
   function openCalc(modelIdx){
     if(modal.getAttribute("aria-hidden") === "false"){ closeModal(true); }
+    setSolo(null, -1);
     if(typeof modelIdx === "number" && modelIdx >= 0 && !QTY[modelIdx]){ QTY[modelIdx] = PRODS[modelIdx] && PRODS[modelIdx].moq ? PRODS[modelIdx].moq : 1; }
     calcUpdate();
     calcEl.setAttribute("aria-hidden", "false");
@@ -2676,6 +2720,57 @@
     if(x) x.focus({preventScroll:true});
     if(typeof modelIdx === "number" && modelIdx >= 0){ focusProduct(modelIdx); }
   }
+
+  /* ---------- ?order=<id> : that one item's calculator, nothing else ---------- */
+  var calcKicker = document.getElementById("calc-kicker");
+  var calcTitle = document.getElementById("calc-title");
+  var calcIntro = document.getElementById("calc-intro");
+  var soloBox = document.getElementById("calc-solo");
+  var soloMeta = document.getElementById("calc-solo-meta");
+  var soloBtn = document.getElementById("calc-solo-item");
+  var headHome = {
+    kicker: calcKicker ? calcKicker.innerHTML : "",
+    title: calcTitle ? calcTitle.innerHTML : "",
+    intro: calcIntro ? calcIntro.innerHTML : ""
+  };
+  var soloItems = [];
+  var soloItemIdx = -1;
+  function setSolo(list, itemIdx){
+    var on = !!(list && list.length);
+    soloItems = on ? list.slice() : [];
+    soloItemIdx = on ? itemIdx : -1;
+    [].forEach.call(rowsEl.children, function(row, i){ row.hidden = on && soloItems.indexOf(i) === -1; });
+    if(!calcKicker) return;
+    if(!on){
+      calcKicker.innerHTML = headHome.kicker;
+      calcTitle.innerHTML = headHome.title;
+      calcIntro.innerHTML = headHome.intro;
+      calcIntro.hidden = false;
+      if(soloBox) soloBox.hidden = true;
+      return;
+    }
+    var it = ITEMS[itemIdx] || null;
+    calcKicker.innerHTML = "ORDER NOW \u00b7 " + (it ? it.cat : "DIRECT ORDER");
+    calcTitle.innerHTML = it ? "\ud83e\uddee " + decode(it.title) : headHome.title;
+    calcIntro.hidden = true;
+    if(soloBox) soloBox.hidden = false;
+    if(soloMeta) soloMeta.innerHTML = it ? decode(it.meta) : "";
+    if(soloBtn) soloBtn.hidden = !it;
+  }
+  function openCalcSolo(list, itemIdx){
+    for(var k = 0; k < PRODS.length; k++){ QTY[k] = 0; }
+    list.forEach(function(i){ var p = PRODS[i]; if(p){ QTY[i] = p.moq > 0 ? p.moq : 1; } });
+    openCalc(-1);
+    setSolo(list, itemIdx);
+    calcUpdate();
+    focusProduct(list[0]);
+  }
+  if(soloBtn) soloBtn.addEventListener("click", function(){
+    if(soloItemIdx < 0) return;
+    var k = soloItemIdx;
+    closeCalc(true);
+    openItem(k);
+  });
   function closeCalc(silent){
     calcEl.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -2723,7 +2818,10 @@
     megaapparelorder:MEGA_IDX,
     dept:DEPT_IDX, deptclearance:DEPT_IDX, clearance:DEPT_IDX, deptstore:DEPT_IDX,
     departmentstore:DEPT_IDX, deptorder:DEPT_IDX,
-    denim:DENIM_IDX, jeans:DENIM_IDX, denimjeans:DENIM_IDX, denimorder:DENIM_IDX
+    denim:DENIM_IDX, jeans:DENIM_IDX, denimjeans:DENIM_IDX, denimorder:DENIM_IDX,
+    branded:BRANDED_IDX, brandedshoes:BRANDED_IDX, brandedshoesorder:BRANDED_IDX,
+    dressshoes:BRANDED_IDX, luxuryshoes:BRANDED_IDX, luxurybrandshoes:BRANDED_IDX,
+    oxford:BRANDED_IDX, oxfords:BRANDED_IDX, derby:BRANDED_IDX, loafers:BRANDED_IDX, loafer:BRANDED_IDX
   };
   function keyOf(s){ return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
   var lastHitIdx = -1;
@@ -2792,6 +2890,18 @@
     function flag(v){ return v !== null && v !== undefined && !/^(0|false|no|off)$/i.test(String(v).trim()); }
     var orderFlag = qs ? qs.get("order") : null;
     var payFlag   = qs ? qs.get("pay") : null;
+    var orderId   = qs ? String(qs.get("order") || "").trim() : "";
+    /* ?order=<item id> opens ONLY that item's calculator (Order now direct link) */
+    if(orderId && orderId.indexOf(":") === -1 && !/^(1|true|yes|on|order|calc|checkout)$/i.test(orderId)){
+      var oi = itemIndexById(orderId);
+      if(oi >= 0){
+        var oit = ITEMS[oi];
+        var olist = prodListFor(oit);
+        if(olist.length){ openCalcSolo(olist, oi); return; }
+        openItem(oi);
+        return;
+      }
+    }
     var buySpec   = (qs && qs.get("buy")) || "";
     if(!buySpec && orderFlag && /[:=x]/i.test(orderFlag)) buySpec = orderFlag;
     if(!buySpec && payFlag && /[:=x]/i.test(payFlag)) buySpec = payFlag;
@@ -2981,12 +3091,24 @@
   });
 
   /* ---------- ?item=<id> / #item=<id> opens that item's modal ---------- */
+  var ITEM_ALIAS = { pricelist:"smartphones", iphone:"smartphones", galaxy:"smartphones", smartphone:"smartphones", phones:"smartphones" };
+  function itemIndexById(id){
+    var want = String(id == null ? "" : id).trim().toLowerCase();
+    if(!want) return -1;
+    if(ITEM_ALIAS[want]) want = ITEM_ALIAS[want];
+    for(var i = 0; i < ITEMS.length; i++){ if(ITEMS[i].id === want) return i; }
+    return -1;
+  }
+  function prodListFor(it){
+    if(!it) return [];
+    if(it.ordModels && it.ordModels.length) return it.ordModels.slice();
+    if(typeof it.calcModel === "number") return [it.calcModel];
+    return [];
+  }
   function itemIdxFromUrl(){
     var m = (location.search || "").match(/[?&]item=([A-Za-z0-9_-]+)/) || (location.hash || "").match(/[#&]item=([A-Za-z0-9_-]+)/);
     if(!m) return -1;
-    var want = m[1].toLowerCase();
-    for(var i = 0; i < ITEMS.length; i++){ if(ITEMS[i].id === want) return i; }
-    return -1;
+    return itemIndexById(m[1]);
   }
 
   openFromLink();
