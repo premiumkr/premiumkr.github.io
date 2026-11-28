@@ -2127,8 +2127,11 @@
     }
 
     setSlide(0);
-    mWa.href = wa(it.msg);
     ordRender(it);
+    if(mWa){
+      if(it.promo){ mWa.innerHTML = "🤝 Apply &amp; Discuss on WhatsApp"; mWa.href = wa(PROMO_MSG); }
+      else { mWa.innerHTML = "💬 Inquire / Order on WhatsApp"; mWa.href = wa(it.msg); }
+    }
     if(mCalc){ mCalc.hidden = !it.calc; mCalc.innerHTML = it.calcLabel || "🧮 Order &amp; Pay Calculator"; }
 
     modal.setAttribute("aria-hidden","false");
