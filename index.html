@@ -2549,12 +2549,12 @@
   function basePrice(p){ return isLot(p) ? p.tiers[0].p : p.t[0]; }
   function shipNote(dhl, cif){
     if(cif && !dhl) return "CIF any seaport — ocean freight to your nearest port";
-    if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo & puffers CIF any seaport";
+    if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo, bags & puffers CIF any seaport";
     return "Inc. DHL door delivery";
   }
   function shipNoteText(dhl, cif){
     if(cif && !dhl) return "CIF any seaport";
-    if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo & puffers CIF any seaport";
+    if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo, bags & puffers CIF any seaport";
     return "Inc. DHL door delivery";
   }
 
@@ -2643,8 +2643,8 @@
     if(addrNote){
       addrNote.textContent = (pairs + cifPcs)
         ? (dhl
-            ? "Enter your delivery address for the Proforma Invoice — DHL door delivery for phones, watches and AirPods; shoes, slippers, jerseys, polo and puffers CIF to your nearest seaport."
-            : "Enter your delivery address for the Proforma Invoice — shoes, slippers, jerseys, polo and puffers ship CIF to your nearest seaport.")
+            ? "Enter your delivery address for the Proforma Invoice — DHL door delivery for phones, watches and AirPods; shoes, slippers, jerseys, polo, bags and puffers CIF to your nearest seaport."
+            : "Enter your delivery address for the Proforma Invoice — shoes, slippers, jerseys, polo, bags and puffers ship CIF to your nearest seaport.")
         : "Enter your delivery address for Proforma Invoice & shipment.";
     }
     payBtn.disabled = total <= 0;
