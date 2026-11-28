@@ -2825,7 +2825,8 @@
 
   function ordMoney(n){
     var v = Math.round(Number(n) * 100) / 100;
-    return "USD " + v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    var dec = Math.abs(v - Math.round(v)) < 0.005 ? 0 : 2;
+    return "USD " + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
   }
   function ordProd(){ return ordState.quote ? null : PRODS[ordState.list[ordState.idx]]; }
   function ordSteps(p){
