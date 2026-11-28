@@ -274,6 +274,9 @@
   .card.sourcing .card-foot{justify-content:stretch}
   .wa-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;height:38px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,var(--wa-2),#0c7a43);box-shadow:0 8px 18px rgba(12,122,67,.26);white-space:nowrap}
   .card.sourcing:hover .wa-cta{box-shadow:0 10px 24px rgba(12,122,67,.36)}
+  .card.sourcing.proposal .wa-cta{background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;box-shadow:0 8px 18px rgba(220,157,44,.28)}
+  .card.sourcing.proposal:hover .wa-cta{box-shadow:0 10px 24px rgba(220,157,44,.4)}
+  .card.sourcing:focus-visible{outline:3px solid #dc9d2c;outline-offset:2px}
   .card{
     position:relative;display:flex;flex-direction:column;text-align:left;
     background:#fff;border:1px solid var(--line);border-radius:var(--radius);
@@ -590,6 +593,15 @@
   .dhl-hint{margin:0;font-size:11.5px;line-height:1.45;color:#8a5a10;background:#fdf5e3;border:1px solid #f1e0b8;border-radius:8px;padding:7px 9px}
   .dhl-hint[hidden]{display:none}
   @media (max-width:560px){.dhl-grid{grid-template-columns:1fr}}
+  .dhl-grid label.span2{grid-column:1 / -1}
+  .dhl-grid textarea{width:100%;min-height:104px;border:1px solid #d7dfe9;border-radius:9px;background:#fff;padding:9px 11px;font-family:inherit;font-size:13.5px;line-height:1.5;color:#0a1826;resize:vertical;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+  .dhl-grid textarea::placeholder{color:#a8b6c5}
+  .dhl-grid textarea:focus{outline:none;border-color:#dc9d2c;box-shadow:0 0 0 3px rgba(233,176,74,.22)}
+  .dhl-grid textarea.is-missing{border-color:#e2a94f;background:#fffaf1}
+  .dhl-grid input.is-missing:focus,.dhl-grid textarea.is-missing:focus{border-color:#dc9d2c}
+  .proposal-form{display:grid;gap:12px}
+  .proposal-form .btn{height:50px;font-size:15px;white-space:normal;text-align:center;line-height:1.2}
+  .proposal-head-ico{font-size:1.05em;margin-right:4px}
   .btn-pay{height:52px;font-size:16px;background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;box-shadow:0 10px 24px rgba(220,157,44,.3)}
   .btn-pay:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
   .calc-tt{border:1px dashed #c6d4e3;border-radius:12px;background:#f2f7fc;padding:13px 14px;display:grid;gap:9px}
@@ -1450,6 +1462,35 @@
   </div>
 </div>
 
+<!-- business proposal form -->
+<div class="calc" id="proposal" aria-hidden="true">
+  <div class="calc-back" data-proposal-close></div>
+  <div class="calc-panel" role="dialog" aria-modal="true" aria-labelledby="proposal-title">
+    <div class="calc-head">
+      <div>
+        <span class="kicker">Partners · Buyers · Investors</span>
+        <h3 id="proposal-title"><span class="proposal-head-ico" aria-hidden="true">🤝</span>Business Proposal</h3>
+        <p>Import &amp; Export Business Proposals · Partnerships · Investment — Let's discuss opportunities together. Write your proposal below and it opens in WhatsApp ready to send.</p>
+      </div>
+      <button class="calc-x" type="button" data-proposal-close aria-label="Close business proposal form">✕</button>
+    </div>
+    <div class="calc-body">
+      <form class="proposal-form" id="proposal-form" novalidate>
+        <div class="dhl-grid">
+          <label><span>Country *</span><input type="text" name="country" data-label="Country" data-req="1" placeholder="United Arab Emirates" autocomplete="country-name" maxlength="60"></label>
+          <label><span>WhatsApp No *</span><input type="tel" name="whatsapp" data-label="WhatsApp No" data-req="1" placeholder="+971 50 123 4567" autocomplete="tel" inputmode="tel" maxlength="30"></label>
+          <label class="span2"><span>Address</span><input type="text" name="address" data-label="Address" data-req="0" placeholder="Company, street, city" autocomplete="street-address" maxlength="140"></label>
+          <label class="span2"><span>Name *</span><input type="text" name="name" data-label="Name" data-req="1" placeholder="Your name / company" autocomplete="name" maxlength="80"></label>
+          <label class="span2"><span>Detail *</span><textarea name="detail" data-label="Detail" data-req="1" rows="5" maxlength="1500" placeholder="Tell me about your business proposal — the product, volume, market and what you are looking for."></textarea></label>
+        </div>
+        <p class="dhl-hint" id="proposal-hint" hidden></p>
+        <button class="btn btn-pay btn-block" type="submit">💬 Send Proposal on WhatsApp</button>
+        <p class="calc-note">Your details open in WhatsApp on +82 10-9469-7255 — press Send there and we will reply with the next step.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1859,19 +1900,19 @@
     },
 
     {
-      id:"sourcing",
-      custom:true,
-      cat:"Others · Custom sourcing", cats:[],
-      title:"Sourcing from China &amp; Korea",
-      badge:"On request",
+      id:"business-proposal",
+      custom:true, proposal:true,
+      cat:"Business · Proposal", cats:[],
+      title:"Business Proposal",
+      badge:"Open to partners",
       price:"", unit:"",
-      meta:"Need product sourcing from China or South Korea? Contact us anytime for anything you are looking for.",
+      meta:"Import &amp; Export Business Proposals · Partnerships · Investment — Let's discuss opportunities together.",
       art:{
-        icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>',
-        title:"What Are You Looking For?",
-        sub:"Automobiles · Used Home Appliances · Solar Panels · Factory Overstock · Daily Goods &amp; General Merchandise"
+        icon:'<path d="M20.5 14.5V6.2a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2v11.6a2 2 0 0 0 2 2h6.3"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h3.5"/><path d="M17.6 14.4v6.4M14.4 17.6h6.4"/>',
+        title:"Business Proposal",
+        sub:"Import &amp; Export Business Proposals · Partnerships · Investment — Let's discuss opportunities together."
       },
-      msg:"Hi! I am looking for product sourcing from China / Korea (Automobiles / Used Appliances / Solar Panels / Factory Overstock / General Goods)."
+      msg:"Business Proposal"
     }
   ];
 
@@ -1881,10 +1922,10 @@
   var cardHTML = ITEMS.map(function(it,i){
     var n = it.photos ? it.photos.length : 0;
     var cats = it.cats.join(" ");
-    var open = 'role="button" tabindex="0" data-i="'+i+'" data-cat="'+cats+'" aria-label="'+it.title.replace(/&amp;/g,"and")+(it.custom ? ' — ask on WhatsApp' : ' — view photos and order')+'"';
+    var open = 'role="button" tabindex="0" data-i="'+i+'" data-cat="'+cats+'" aria-label="'+it.title.replace(/&amp;/g,"and")+(it.custom ? ' — open the business proposal form' : ' — view photos and order')+'"';
     if(it.custom){
       var art = it.art || {};
-      return '<a class="card sourcing" href="'+wa(it.msg)+'" target="_blank" rel="noopener" data-i="'+i+'" data-cat="'+cats+'" aria-label="'+it.title.replace(/&amp;/g,"and")+' — inquire on WhatsApp">'
+      return '<article class="card sourcing'+(it.proposal ? ' proposal' : '')+'" '+open+'>'
         + '<div class="card-media">'
         +   '<span class="card-badge">'+it.badge+'</span>'
         +   '<div class="src-art">'
@@ -1898,10 +1939,10 @@
         +   '<h3 class="card-title">'+it.title+'</h3>'
         +   '<span class="card-meta">'+it.meta+'</span>'
         +   '<div class="card-foot">'
-        +     '<span class="wa-cta">Inquire on WhatsApp <span aria-hidden="true">→</span></span>'
+        +     '<span class="wa-cta">'+(it.proposal ? 'Write a proposal <span aria-hidden="true">→</span>' : 'Inquire on WhatsApp <span aria-hidden="true">→</span>')+'</span>'
         +   '</div>'
         + '</div>'
-        + '</a>';
+        + '</article>';
     }
     var priced = /USD/.test(it.price);
     return '<article class="card" '+open+'>'
@@ -2088,7 +2129,7 @@
     var card = e.target.closest(".card");
     if(!card) return;
     var idx = Number(card.dataset.i);
-    if(ITEMS[idx].custom){ return; }
+    if(ITEMS[idx].custom){ if(ITEMS[idx].proposal){ openProposal(); } return; }
     openItem(idx);
   });
   grid.addEventListener("keydown", function(e){
@@ -2098,7 +2139,7 @@
       if(card){
         e.preventDefault();
         var idx = Number(card.dataset.i);
-        if(ITEMS[idx].custom){ window.open(wa(ITEMS[idx].msg), "_blank", "noopener"); return; }
+        if(ITEMS[idx].custom){ if(ITEMS[idx].proposal){ openProposal(); } else { window.open(wa(ITEMS[idx].msg), "_blank", "noopener"); } return; }
         openItem(idx);
       }
     }
@@ -2240,6 +2281,7 @@
     ovName = null;
     if(n === "item") closeModal(true);
     else if(n === "calc") closeCalc(true);
+    else if(n === "proposal") closeProposal(true);
     else if(n === "lightbox") lbClose(true);
   });
   document.addEventListener("keydown", function(e){
@@ -2770,6 +2812,83 @@
     openCalc(it && typeof it.calcModel === "number" ? it.calcModel : -1);
   });
   calcEl.addEventListener("click", function(e){ if(e.target.closest("[data-calc-close]")) closeCalc(); });
+
+  /* ---------- business proposal form ---------- */
+  var proposalEl = document.getElementById("proposal");
+  var proposalForm = document.getElementById("proposal-form");
+  var proposalHint = document.getElementById("proposal-hint");
+  var proposalLast = null;
+  function openProposal(){
+    if(modal.getAttribute("aria-hidden") === "false"){ closeModal(true); }
+    if(calcEl.getAttribute("aria-hidden") === "false"){ closeCalc(true); }
+    proposalLast = document.activeElement;
+    proposalEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    ovOpen("proposal");
+    var head = proposalEl.querySelector(".calc-x");
+    if(head) head.focus({preventScroll:true});
+  }
+  function closeProposal(silent){
+    if(!proposalEl || proposalEl.getAttribute("aria-hidden") !== "false") return;
+    proposalEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if(proposalLast && proposalLast.focus) proposalLast.focus({preventScroll:true});
+    if(!silent) ovShut();
+  }
+  function proposalMessage(){
+    var f = proposalForm;
+    function field(n){ var el = f.elements[n]; return el ? String(el.value || "").replace(/[\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim() : ""; }
+    function block(n){ var el = f.elements[n]; return el ? String(el.value || "").replace(/\r\n/g, "\n").trim() : ""; }
+    return "Business Proposal\n\n"
+      + "Country: " + field("country") + "\n"
+      + "WhatsApp No: " + field("whatsapp") + "\n"
+      + "Address: " + (field("address") || "-") + "\n"
+      + "Name: " + field("name") + "\n"
+      + "Detail: " + block("detail");
+  }
+  if(proposalForm){
+    proposalForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var req = proposalForm.querySelectorAll("[data-req='1']");
+      var missing = [];
+      for(var i = 0; i < req.length; i++){
+        var ok = String(req[i].value || "").trim().length > 0;
+        req[i].classList.toggle("is-missing", !ok);
+        if(!ok) missing.push(req[i].getAttribute("data-label") || req[i].name);
+      }
+      if(missing.length){
+        if(proposalHint){ proposalHint.textContent = "Please fill in: " + missing.join(", "); proposalHint.hidden = false; }
+        if(req.length){
+          for(var k = 0; k < req.length; k++){ if(req[k].classList.contains("is-missing")){ req[k].focus({preventScroll:true}); break; } }
+        }
+        return;
+      }
+      if(proposalHint) proposalHint.hidden = true;
+      window.open(wa(proposalMessage()), "_blank", "noopener");
+      closeProposal();
+    });
+    proposalForm.addEventListener("input", function(e){
+      var el = e.target;
+      if(el && el.classList && el.classList.contains("is-missing") && String(el.value || "").trim()){
+        el.classList.remove("is-missing");
+        if(proposalHint && !proposalForm.querySelector(".is-missing")) proposalHint.hidden = true;
+      }
+    });
+  }
+  if(proposalEl){
+    proposalEl.addEventListener("click", function(e){ if(e.target.closest("[data-proposal-close]")) closeProposal(); });
+    document.addEventListener("keydown", function(e){
+      if(proposalEl.getAttribute("aria-hidden") !== "false") return;
+      if(e.key === "Escape"){ closeProposal(); }
+      else if(e.key === "Tab"){
+        var f = proposalEl.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled])');
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+  }
 
   /* ---------- direct order / pay links: #order, #pay, ?order=1, ?pay=1, ?buy=ip18:1 ---------- */
   var LINK_KEYS = {
