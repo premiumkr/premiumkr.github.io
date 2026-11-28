@@ -262,7 +262,7 @@
   .hot-strip .tag{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#c03d13;background:#ffe9dd;border-radius:6px;padding:4px 8px}
   .hot-strip p{margin:0;font-size:13.5px;line-height:1.55;color:#5a3b2c}
   .hot-strip b{color:#1c2b3a}
-  .card.sourcing .card-media{background:linear-gradient(155deg,#0c1f31,#173a56 70%,#0e2637);border-bottom:0}
+  .card.sourcing .card-media{background:linear-gradient(155deg,#0c1f31,#173a56 70%,#0e2637);border-bottom:0;display:grid;place-items:center}
   a.card.sourcing{text-decoration:none;color:inherit}
   .src-art{display:grid;justify-items:center;gap:9px;text-align:center;padding:18px;color:#e8f0f8}
   .src-art svg{width:52px;height:52px;color:var(--gold);opacity:.95}
@@ -281,18 +281,21 @@
   .card:hover .card-media img{transform:scale(1.015)}
   .card-media{
     position:relative;overflow:hidden;
-    aspect-ratio:4/5;display:grid;place-items:center;padding:12px;
-    background:linear-gradient(170deg,#f4f6f9,#e8edf3);
+    aspect-ratio:4/5;background:#eef1f6;
     border-bottom:1px solid var(--line);
   }
+  .card-media .ph{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:center top;
+    transition:transform .45s ease;
+  }
+  .card:hover .card-media .ph{transform:scale(1.025)}
   .card-media .bgimg{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     filter:blur(22px) saturate(1.15);transform:scale(1.18);opacity:.55;border-radius:0;box-shadow:none;
   }
   .card-media .fgimg{position:absolute;inset:12px;z-index:1;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;border-radius:0;box-shadow:none}
   .card-media img{
-    max-width:100%;max-height:100%;width:auto;height:auto;
-    border-radius:7px;box-shadow:0 10px 24px rgba(10,24,38,.14);
+    max-width:100%;
     transition:transform .35s ease;
   }
   .card-badge{
@@ -307,13 +310,14 @@
     background:rgba(9,23,37,.84);color:#fff;font-size:11px;font-weight:700;
     padding:5px 9px;border-radius:7px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   }
-  .card-body{display:flex;flex-direction:column;gap:6px;padding:14px 15px 15px;flex:1 1 auto}
-  .card-cat{font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted-2)}
-  .card-title{margin:0;font-size:15.5px;line-height:1.34;font-weight:750;letter-spacing:-.01em}
-  .card-meta{font-size:12.5px;color:var(--muted);font-weight:600}
-  .card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:10px;padding-top:11px;border-top:1px solid var(--line)}
-  .price{font-size:19px;font-weight:850;letter-spacing:-.02em;line-height:1}
-  .price small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .card-body{display:flex;flex-direction:column;gap:7px;padding:15px 16px 16px;flex:1 1 auto}
+  .card-cat{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7c90}
+  .card-title{margin:0;font-size:16.5px;line-height:1.38;font-weight:800;letter-spacing:-.012em;color:#0a1826}
+  .card-meta{font-size:13px;line-height:1.45;color:var(--muted);font-weight:600}
+  .card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
+  .price{font-size:21px;font-weight:850;letter-spacing:-.025em;line-height:1;color:#0a1826}
+  .price small{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .price .from{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a6410;margin-bottom:4px}
   .hint{font-size:12px;font-weight:800;color:#0d6b3f;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .card-calc{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:32px;padding:0 13px;margin-top:2px;border-radius:999px;background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;font-size:12px;font-weight:850;letter-spacing:.01em;text-decoration:none;box-shadow:0 6px 16px rgba(220,157,44,.28);transition:filter .15s ease,transform .15s ease}
   .card-calc:hover{filter:brightness(1.05);transform:translateY(-1px)}
@@ -699,6 +703,37 @@
   .m-ask{margin:16px 0 0;background:#f4f7fa;border:1px solid #e6ecf3;border-radius:12px;padding:12px 14px;display:grid;gap:4px}
   .m-ask b{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2)}
   .m-ask span{font-size:12.5px;color:#33475d;line-height:1.5}
+
+  /* ---------- per-item order & payment (inside every item modal) ---------- */
+  .mord{margin:16px 0 0;border:1px solid #dbe4ef;border-radius:16px;background:linear-gradient(180deg,#fbfcfe,#f2f7fc);padding:14px}
+  .mord[hidden]{display:none}
+  .mord-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .mord-head b{font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#0a1826;display:inline-flex;align-items:center;gap:6px}
+  .mord-head b::before{content:"🧮";font-size:12px}
+  .mord-head span{font-size:12px;color:var(--muted);font-weight:700}
+  .mord-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin-bottom:10px}
+  .mord-row>label{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#63768b}
+  .mord select{width:100%;height:42px;border:1px solid #cfdae7;border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#0a1826;padding:0 10px}
+  .mord-stepper{display:inline-flex;align-items:stretch;border:1px solid #cfdae7;border-radius:10px;background:#fff;overflow:hidden}
+  .mord-stepper button{width:42px;height:42px;border:0;background:#f6f9fc;cursor:pointer;font-size:19px;font-weight:800;line-height:1;color:#17334d}
+  .mord-stepper button:hover{background:#e9f1f9}
+  .mord-stepper input{width:100%;min-width:0;height:42px;border:0;border-inline:1px solid #e4ebf4;text-align:center;font:inherit;font-size:16px;font-weight:850;color:#0a1826;-moz-appearance:textfield}
+  .mord-stepper input::-webkit-outer-spin-button,.mord-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .mord-tiers{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+  .mord-tiers button{height:32px;padding:0 11px;border-radius:999px;border:1px solid #d3deea;background:#fff;font-size:12px;font-weight:800;color:#33475d;cursor:pointer}
+  .mord-tiers button:hover{border-color:#a9bccf;background:#f8fbfe}
+  .mord-tiers button[aria-pressed="true"]{background:#0a1826;border-color:#0a1826;color:#fff}
+  .mord-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mord-sum>div{background:#fff;border:1px solid #e2eaf3;border-radius:11px;padding:9px 11px 10px}
+  .mord-sum span{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#63768b}
+  .mord-sum strong{display:block;margin-top:3px;font-size:19px;font-weight:850;letter-spacing:-.025em;color:#0a1826;line-height:1.1}
+  .mord-sum strong em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .mord-note{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:#5a6d82;font-weight:600}
+  .mord-note[hidden]{display:none}
+  .mord-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:11px}
+  .mord-actions .btn{height:46px;font-size:13.5px;padding:0 12px}
+  .mord .calc-tt{margin-top:11px}
+  @media (max-width:420px){.mord-actions{grid-template-columns:1fr}.mord-sum strong{font-size:17px}}
   .panel-actions{
     display:grid;grid-template-columns:1.25fr 1fr;gap:10px;
     padding:14px 18px 16px;border-top:1px solid var(--line);background:#fff;
@@ -1283,6 +1318,47 @@
         <p class="m-meta" id="m-meta"></p>
         <ul class="specs" id="m-specs"></ul>
         <p class="m-note" id="m-note"></p>
+
+        <div class="mord" id="m-ord" hidden>
+          <div class="mord-head"><b>Order &amp; Payment</b><span id="m-ord-ship"></span></div>
+          <div class="mord-row" id="m-ord-model-row" hidden>
+            <label for="m-ord-model">Model</label>
+            <select id="m-ord-model"></select>
+          </div>
+          <div class="mord-row">
+            <label for="m-ord-qty">Quantity</label>
+            <div class="mord-stepper">
+              <button type="button" data-ord="dec" aria-label="Decrease quantity">−</button>
+              <input id="m-ord-qty" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity">
+              <button type="button" data-ord="inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="mord-tiers" id="m-ord-tiers" role="group" aria-label="Quick quantity"></div>
+          <div class="mord-sum">
+            <div><span>Unit price</span><strong id="m-ord-unit">—</strong></div>
+            <div><span>Total (USD)</span><strong id="m-ord-total">USD 0</strong></div>
+          </div>
+          <p class="mord-note" id="m-ord-note" hidden></p>
+          <div class="mord-actions">
+            <button class="btn btn-pay" id="m-ord-pay" type="button">💳 Pay</button>
+            <a class="btn btn-wa" id="m-ord-wa" href="#" target="_blank" rel="noopener">💬 Order via WhatsApp</a>
+          </div>
+          <div class="calc-tt" id="m-ord-tt" hidden>
+            <b>T/T bank transfer details</b>
+            <p class="tt-lines">
+              <span><i>Bank</i>HANA BANK — Mokdong Nam Branch</span>
+              <span><i>Account name</i>KY INTERNATIONAL</span>
+              <span><i>Account no.</i>245-910002-44138</span>
+              <span><i>SWIFT code</i>KOEXKRSE</span>
+              <span><i>Bank address</i>381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea</span>
+              <span><i>Bank tel</i>+82 2 2648 0235</span>
+            </p>
+            <div class="calc-tt-actions">
+              <button class="btn btn-copy" id="m-ord-copy" type="button">📋 Copy Bank Details</button>
+            </div>
+            <p class="calc-note">Payment is 100% in advance in USD. Send the transfer slip on WhatsApp and we issue the invoice and load your order.</p>
+          </div>
+        </div>
         <div class="m-ask"><b>Ask us about</b><span id="m-ask">model mix · size curve · loading photos · shipping to your port</span></div>
       </div>
     </div>
@@ -1409,6 +1485,7 @@
         ["Test order","1 unit available as a test order"],
         ["Payment","100% in advance, USD T/T"]
       ],
+      ordModels:[0,1,2,3,4],
       msg:"Hello, I am interested in your 1TB smartphone wholesale price list (iPhone 18 / 17 / 16 Pro Max, Galaxy S26 / S25 Ultra). The model and quantity I need is: . Please confirm the unit price for that tier and the DHL door delivery cost to my country.",
       note:"Every model is 1TB, brand new, factory sealed and global unlocked. Prices are per piece in USD and include DHL Express door delivery. A 1-unit test order is available — use the 🧮 Order &amp; Pay Calculator for a live total.",
       calc:true, calcModel:0
@@ -1431,6 +1508,7 @@
         ["Shipping","DHL Express Worldwide · door delivery included"],
         ["Bulk","Better prices above 20 pcs — ask on WhatsApp"]
       ],
+      ordModels:[0,1,2],
       msg:"Hello, I am interested in your iPhone 1TB lineup (18 / 17 / 16 Pro Max, brand new, factory sealed, global unlocked). My quantity is: . Please confirm the unit price for that quantity and the DHL door delivery cost to my country.",
       note:"Prices are per piece in USD and include DHL door delivery. Use the 🧮 Order &amp; Pay Calculator for a live total.",
       calc:true, calcModel:0
@@ -1452,6 +1530,7 @@
         ["Shipping","DHL Express Worldwide · door delivery included"],
         ["Bulk","Better prices above 20 pcs — ask on WhatsApp"]
       ],
+      ordModels:[3,4],
       msg:"Hello, I am interested in your Samsung Galaxy S26 / S25 Ultra 1TB (brand new, factory sealed, global unlocked). My quantity is: . Please confirm the unit price for that quantity and the DHL door delivery cost to my country.",
       note:"Prices are per piece in USD and include DHL door delivery. Use the 🧮 Order &amp; Pay Calculator for a live total.",
       calc:true, calcModel:3
@@ -1491,7 +1570,7 @@
       cat:"Nike &amp; Adidas Slippers", cats:["slippers"],
       title:"Nike &amp; Adidas Slippers — Brand New",
       badge:"MOQ 50 pairs",
-      price:"USD 17", unit:"/ pair · 50 pairs = USD 850",
+      price:"From USD 10", unit:"/ pair · 500+ pairs",
       meta:"MOQ 50 pairs · 50+ USD 17 · 100+ USD 15 · 200+ USD 13 · 500+ USD 10 /pair · CIF any seaport",
       calc:true, calcModel:12, calcLabel:"🧮 Order &amp; Pay · Slippers",
       buyLink:"?buy=slippers:50",
@@ -1518,7 +1597,7 @@
       cat:"Others · Apple audio", cats:["others"],
       title:"Apple AirPods Pro 3 — Final Clearance",
       badge:"MOQ 10 pcs",
-      price:"USD 200", unit:"/ pc · 10 pcs = USD 2,000",
+      price:"From USD 100", unit:"/ pc · 300+ pcs",
       meta:"MOQ 10 pcs · sample order 10 pcs = USD 2,000 · 10+ USD 200 · 100+ USD 160 · 200+ USD 140 · 300+ USD 100 /pc · retail USD 280/pc · DHL included",
       poster:A+"poster-airpods3.jpg",
       photos:["d-airpods-01","d-airpods-02","d-airpods-03","d-airpods-04"],
@@ -1547,7 +1626,7 @@
       cat:"Smartphone · Apple Watch", cats:["hot","others"], hot:true,
       title:"Apple Watch Ultra 3 — Brand New Sealed",
       badge:"MOQ 1 pc",
-      price:"USD 600", unit:"/ pc · 1 pc = USD 600",
+      price:"From USD 320", unit:"/ pc · 50+ pcs",
       meta:"MOQ 1 pc · 1+ USD 600 · 10+ USD 480 · 50+ USD 320 /pc · DHL included",
       calc:true, calcModel:7, calcLabel:"🧮 Order &amp; Pay · Watch",
       buyLink:"?buy=watch:1",
@@ -1576,7 +1655,7 @@
       cat:"Nike &amp; Adidas Football Jersey", cats:["jersey"],
       title:"Nike &amp; Adidas Football Jerseys",
       badge:"MOQ 100 pcs",
-      price:"USD 12", unit:"/ pc · 100 pcs = USD 1,200",
+      price:"From USD 5", unit:"/ pc · 5,000+ pcs",
       meta:"MOQ 100 pcs · 100+ USD 12 · 200+ USD 10 · 300+ USD 9 · 400+ USD 8 · 500+ USD 7 · 1,000+ USD 6 · 5,000+ USD 5 /pc · CIF any seaport",
       calc:true, calcModel:8, calcLabel:"🧮 Order &amp; Pay · Jerseys",
       buyLink:"?buy=jersey:100",
@@ -1609,6 +1688,7 @@
       title:"Luxury Brand Bags &amp; Wallets — Gucci, Prada, Chanel, LV, Dior",
       badge:"53 photos",
       price:"On request", unit:"price list via WhatsApp",
+      ordQuote:true,
       meta:"Wholesale stock available on request",
       poster:A+"poster-luxury-bags.jpg",
       photos:["d-bag-01","d-bag-02","d-bag-03","d-bag-04","d-bag-05","d-bag-06","d-bag-07","d-bag-08","d-bag-09","d-bag-10","d-bag-11","d-bag-12","d-bag-13","d-bag-14","d-bag-15","d-bag-16","d-bag-17","d-bag-18","d-bag-19","d-bag-20","d-bag-21","d-bag-22","d-bag-23","d-bag-24","d-bag-25","d-bag-26","d-bag-27","d-bag-28","d-bag-29","d-bag-30","d-bag-31","d-bag-32","d-bag-33","d-bag-34","d-bag-35","d-bag-36","d-bag-37","d-bag-38","d-bag-39","d-bag-40","d-bag-41","d-bag-42","d-bag-43","d-bag-44","d-bag-45","d-bag-46","d-bag-47","d-bag-48","d-bag-49","d-bag-50","d-bag-51","d-bag-52","d-bag-53"],
@@ -1629,7 +1709,7 @@
       cat:"Luxury Brand · Polo &amp; Tee", cats:["luxury"],
       title:"Luxury Brand Polo &amp; T-Shirts — 1,000 pcs",
       badge:"MOQ 100 pcs",
-      price:"USD 15", unit:"/ pc · 100 pcs = USD 1,500",
+      price:"From USD 9", unit:"/ pc · 1,000 pcs",
       meta:"MOQ 100 pcs · 100+ USD 15 · 500+ USD 12 · 1,000+ USD 9 /pc · CIF any seaport",
       calc:true, calcModel:9, calcLabel:"🧮 Order &amp; Pay · Polo",
       buyLink:"?buy=polo:100",
@@ -1654,7 +1734,7 @@
       cat:"Winter Puffer · Moncler", cats:["winter"],
       title:"Moncler Winter Puffer Jackets — 50 pcs",
       badge:"MOQ 1 pc",
-      price:"USD 600", unit:"/ pc · 1 pc = USD 600",
+      price:"From USD 400", unit:"/ pc · 50 pcs",
       meta:"MOQ 1 pc · 1–9 USD 600 · 10–49 USD 500 · 50 pcs USD 400 /pc · CIF any seaport",
       calc:true, calcModel:10, calcLabel:"🧮 Order &amp; Pay · Moncler",
       buyLink:"?buy=moncler:1",
@@ -1679,7 +1759,7 @@
       cat:"Winter Puffer · The North Face", cats:["winter"],
       title:"The North Face Winter Puffer Jackets — 100 pcs",
       badge:"MOQ 10 pcs",
-      price:"USD 80", unit:"/ pc · 10 pcs = USD 800",
+      price:"From USD 60", unit:"/ pc · 100 pcs",
       meta:"MOQ 10 pcs · 10–49 USD 80 · 50–99 USD 70 · 100 pcs USD 60 /pc · CIF any seaport",
       calc:true, calcModel:11, calcLabel:"🧮 Order &amp; Pay · The North Face",
       buyLink:"?buy=tnf:10",
@@ -1706,6 +1786,8 @@
       badge:"Ready to ship",
       price:"USD 0.45", unit:"/ pc",
       meta:"100,000 pcs · 1 × 40FT HC · 20FT (50,000 pcs) partial OK",
+      calc:true, calcModel:13, calcLabel:"🧮 Order &amp; Pay · Mega Apparel",
+      buyLink:"?buy=mega:100000",
       poster:A+"poster-mega-apparel.jpg",
       photos:[
         "man-shirts-01","man-shirts-02","man-shirts-03",
@@ -1742,6 +1824,8 @@
       badge:"6 × 40FT HC",
       price:"USD 0.45", unit:"/ pc",
       meta:"600,000 pcs available · Seoul stock",
+      calc:true, calcModel:14, calcLabel:"🧮 Order &amp; Pay · Clearance",
+      buyLink:"?buy=dept:100000",
       poster:A+"poster-dept-clearance.jpg",
       photos:["d-clear-women","d-clear-market","d-clear-warehouse","d-mega-container"],
       specs:[
@@ -1763,8 +1847,10 @@
       badge:"Stocklot",
       price:"USD 1.50", unit:"/ pc",
       meta:"Mixed styles &amp; sizes · by container",
+      calc:true, calcModel:15, calcLabel:"🧮 Order &amp; Pay · Denim",
+      buyLink:"?buy=denim:1000",
       poster:A+"poster-denim.jpg",
-      photos:["d-denim-01","d-denim-02","d-denim-03","d-denim-04","d-denim-05","d-denim-06","d-denim-07","d-denim-08","d-denim-09","d-denim-10","d-denim-11","d-denim-12"],
+      photos:["d-denim-13","d-denim-14","d-denim-15","d-denim-16","d-denim-17","d-denim-18","d-denim-19","d-denim-20","d-denim-21","d-denim-01","d-denim-02","d-denim-03","d-denim-04","d-denim-05","d-denim-06","d-denim-07","d-denim-08","d-denim-09","d-denim-10","d-denim-11","d-denim-12"],
       specs:[
         ["Unit price","USD 1.50 / pc"],
         ["Condition","Brand new stocklot"],
@@ -1821,14 +1907,11 @@
         + '</div>'
         + '</a>';
     }
+    var priced = /USD/.test(it.price);
     return '<article class="card" '+open+'>'
       + '<div class="card-media">'
-      +   '<span class="card-badge">'+it.badge+'</span>'
       +   (it.hot ? '<span class="hot-flag">Hot deal</span>' : '')
-      +   (n ? '<span class="card-count">📷 '+n+'</span>' : '')
-      +   (it.videos ? '<span class="card-vid"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0 10 6 0 12Z"/></svg>Video</span>' : '')
-      +   '<img class="bgimg" src="'+it.poster.replace('.jpg','-card.jpg')+'" alt="" aria-hidden="true" loading="lazy">'
-      +   '<img class="fgimg" src="'+it.poster.replace('.jpg','-card.jpg')+'" alt="'+it.title.replace(/&amp;/g,"and")+' — offer poster" loading="lazy" width="520" height="780">'
+      +   '<img class="ph" src="'+A+'unified-'+it.id+'.jpg" alt="'+it.title.replace(/&amp;/g,"and")+' — offer sheet with the lowest bulk price" loading="lazy" width="1080" height="1350" decoding="async">'
       + '</div>'
       + '<div class="card-body">'
       +   '<span class="card-cat">'+it.cat+'</span>'
@@ -1836,7 +1919,7 @@
       +   '<span class="card-meta">'+it.meta+'</span>'
       +   (it.buyLink ? '<a class="card-calc" href="'+it.buyLink+'" data-buy-link aria-label="Open the Order and Pay calculator for '+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+'">🧮 Order &amp; Pay<span class="arw" aria-hidden="true">→</span></a>' : '')
       +   '<div class="card-foot">'
-      +     '<span class="price">'+it.price+'<small> '+it.unit+'</small></span>'
+      +     '<span class="price">'+(priced ? '<em class="from">Lowest bulk price</em>' : '')+it.price+'<small> '+it.unit+'</small></span>'
       +     '<span class="hint">Details →</span>'
       +   '</div>'
       + '</div>'
@@ -1930,7 +2013,7 @@
     mNote.innerHTML = it.note || "";
     mAsk.textContent = it.ask || "model mix · size curve · loading photos · shipping to your port";
 
-    gallery = [{src:it.poster, thumb:it.poster.replace(".jpg","-thumb.jpg"), label:"Offer poster — "+decode(it.title)}]
+    gallery = [{src:A+"unified-"+it.id+".jpg", thumb:A+"unified-"+it.id+"-thumb.jpg", label:"Offer sheet — "+decode(it.title)}]
       .concat(it.photos.map(function(p,k){
         return {src:A+p+".jpg", thumb:A+p+"-thumb.jpg", label:"Stock photo "+(k+1)+" — "+decode(it.title)};
       }));
@@ -1941,8 +2024,8 @@
     }).join("");
 
     mCount.textContent = gallery.length > 1
-      ? (gallery.length - 1) + " detail photos + poster"
-      : "Offer poster";
+      ? (gallery.length - 1) + " detail photos + offer sheet"
+      : "Offer sheet";
 
     // product videos
     if(it.videos && it.videos.length){
@@ -1966,12 +2049,13 @@
 
     setSlide(0);
     mWa.href = wa(it.msg);
+    ordRender(it);
     if(mCalc){ mCalc.hidden = !it.calc; mCalc.innerHTML = it.calcLabel || "🧮 Order &amp; Pay Calculator"; }
 
     modal.setAttribute("aria-hidden","false");
     document.body.classList.add("no-scroll");
     document.body.style.overflow = "hidden";
-    ovOpen("item");
+    ovOpen("item", "?item=" + encodeURIComponent(it.id));
     if(mPanel){ mPanel.classList.toggle("has-vids", !!(it.videos && it.videos.length)); }
     var x = modal.querySelector(".panel-x");
     if(x) x.focus({preventScroll:true});
@@ -2120,11 +2204,11 @@
 
   /* ---------- overlay history: phone / browser Back closes the overlay ---------- */
   var ovName = null, ovDepth = 0, ovSelfClose = false;
-  function ovOpen(name){
+  function ovOpen(name, url){
     ovName = name;
     try {
-      if(ovDepth === 0){ history.pushState({ pkOverlay: name }, ""); ovDepth = 1; }
-      else { history.replaceState({ pkOverlay: name }, ""); }
+      if(ovDepth === 0){ history.pushState({ pkOverlay: name }, "", url || undefined); ovDepth = 1; }
+      else { history.replaceState({ pkOverlay: name }, "", url || undefined); }
     } catch(err){}
   }
   function ovShut(){
@@ -2278,6 +2362,45 @@
   };
   PRODS.push(SLIPPERS);
   var SLIPPERS_IDX = PRODS.length - 1;
+  var MEGA = {
+    kind:"mega",
+    name:"Mega Apparel Deal",
+    sub:"Brand new non-brand stocklot · 100,000 pcs per 40FT HC · CIF any seaport",
+    moq:100000, max:600000, step:50000,
+    unit:"pc", unitShort:"pcs",
+    quick:[100000,200000,400000,600000],
+    tiers:[{min:100000,p:0.45}],
+    ladder:"100,000 pcs (1 × 40FT HC) USD 0.45 /pc · 20FT 50,000 pcs partial order quoted on WhatsApp",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"apparel"
+  };
+  PRODS.push(MEGA);
+  var MEGA_IDX = PRODS.length - 1;
+  var DEPT = {
+    kind:"dept",
+    name:"Department Store Clearance",
+    sub:"600,000 pcs Seoul stock · 1 × 40FT HC minimum · CIF any seaport",
+    moq:100000, max:600000, step:50000,
+    unit:"pc", unitShort:"pcs",
+    quick:[100000,200000,600000],
+    tiers:[{min:100000,p:0.45}],
+    ladder:"100,000 pcs (1 × 40FT HC) USD 0.45 /pc · 6-container buyer promotion",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"clearance apparel"
+  };
+  PRODS.push(DEPT);
+  var DEPT_IDX = PRODS.length - 1;
+  var DENIM = {
+    kind:"denim",
+    name:"Denim Jeans Stocklot",
+    sub:"Brand new stocklot · men's & women's · mixed sizes · baled · by container",
+    moq:1000, max:500000, step:1000,
+    unit:"pc", unitShort:"pcs",
+    quick:[1000,5000,10000,20000],
+    tiers:[{min:1000,p:1.5}],
+    ladder:"USD 1.50 /pc · CIF any seaport · shipping quoted per port",
+    ship:"CIF any seaport · quoted per port", shipMode:"cif", cifLabel:"denim"
+  };
+  PRODS.push(DENIM);
+  var DENIM_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -2594,7 +2717,12 @@
     thenorthfacepuffer:TNF_IDX, tnforder:TNF_IDX,
     slippers:SLIPPERS_IDX, slipper:SLIPPERS_IDX, slides:SLIPPERS_IDX,
     nikeslippers:SLIPPERS_IDX, nikeslides:SLIPPERS_IDX, adidasslippers:SLIPPERS_IDX,
-    slipperorder:SLIPPERS_IDX, slidesorder:SLIPPERS_IDX
+    slipperorder:SLIPPERS_IDX, slidesorder:SLIPPERS_IDX,
+    mega:MEGA_IDX, megaapparel:MEGA_IDX, apparel:MEGA_IDX, stocklot:MEGA_IDX,
+    megaapparelorder:MEGA_IDX,
+    dept:DEPT_IDX, deptclearance:DEPT_IDX, clearance:DEPT_IDX, deptstore:DEPT_IDX,
+    departmentstore:DEPT_IDX, deptorder:DEPT_IDX,
+    denim:DENIM_IDX, jeans:DENIM_IDX, denimjeans:DENIM_IDX, denimorder:DENIM_IDX
   };
   function keyOf(s){ return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
   var lastHitIdx = -1;
@@ -2678,7 +2806,194 @@
     if(hits > 0 && lastHitIdx >= 0){ calcUpdate(); focusProduct(lastHitIdx); }
     if(wantPay || hits > 0){ showPayPanel(!flag(payFlag) && hits > 0); }
   }
+  /* ---------- per-item order & payment block, inside every item modal ---------- */
+  var ordPanel = document.getElementById("m-ord");
+  var ordModelRow = document.getElementById("m-ord-model-row");
+  var ordSelect = document.getElementById("m-ord-model");
+  var ordQty = document.getElementById("m-ord-qty");
+  var ordTiers = document.getElementById("m-ord-tiers");
+  var ordUnitEl = document.getElementById("m-ord-unit");
+  var ordTotalEl = document.getElementById("m-ord-total");
+  var ordNoteEl = document.getElementById("m-ord-note");
+  var ordShipEl = document.getElementById("m-ord-ship");
+  var ordPay = document.getElementById("m-ord-pay");
+  var ordWa = document.getElementById("m-ord-wa");
+  var ordTt = document.getElementById("m-ord-tt");
+  var ordCopy = document.getElementById("m-ord-copy");
+  var ordState = { it: null, list: [], idx: 0, qty: 0, quote: false };
+
+  function ordMoney(n){
+    var v = Math.round(Number(n) * 100) / 100;
+    return "USD " + v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+  function ordProd(){ return ordState.quote ? null : PRODS[ordState.list[ordState.idx]]; }
+  function ordSteps(p){
+    /* phones keep a 4-step ladder in p.t; lot products carry explicit tiers */
+    if(p.tiers) return p.tiers;
+    return [{min:1,p:p.t[0]},{min:5,p:p.t[1]},{min:10,p:p.t[2]},{min:20,p:p.t[3]}];
+  }
+  function ordRender(it){
+    var st = ordState;
+    st.it = it || null;
+    st.idx = 0;
+    st.qty = 0;
+    st.quote = !!(it && it.ordQuote);
+    st.list = [];
+    if(it && !st.quote){
+      var ids = it.ordModels ? it.ordModels.slice() : (typeof it.calcModel === "number" ? [it.calcModel] : []);
+      st.list = ids.filter(function(i){ return PRODS[i]; });
+    }
+    if(!it || (!st.quote && !st.list.length)){ if(ordPanel) ordPanel.hidden = true; return; }
+    if(ordPanel) ordPanel.hidden = false;
+
+    if(st.list.length > 1){
+      ordModelRow.hidden = false;
+      ordSelect.innerHTML = st.list.map(function(pi, k){ return '<option value="' + k + '">' + PRODS[pi].name + '</option>'; }).join("");
+      ordSelect.value = "0";
+    } else {
+      ordModelRow.hidden = true;
+      ordSelect.innerHTML = "";
+    }
+    var p = ordProd();
+    var quick = st.quote ? [10, 50, 100] : (p.quick || [p.moq || 1]);
+    var us = st.quote ? "pcs" : p.unitShort;
+    ordTiers.innerHTML = quick.map(function(q){
+      return '<button type="button" data-q="' + q + '">' + q.toLocaleString("en-US") + " " + us + '</button>';
+    }).join("");
+    if(ordShipEl) ordShipEl.textContent = st.quote ? "Price list on WhatsApp" : (p.ship || "");
+    if(ordTt) ordTt.hidden = true;
+    st.qty = quick[0];
+    ordUpdate();
+  }
+  function ordUpdate(){
+    var st = ordState, p = ordProd();
+    if(!st.it || (!st.quote && !p)) return;
+    var max = st.quote ? 1000000 : p.max;
+    var q = Math.max(0, Math.min(max, parseInt(st.qty, 10) || 0));
+    st.qty = q;
+    if(ordQty.value !== String(q)) ordQty.value = q;
+    var us = st.quote ? "pcs" : p.unitShort;
+
+    if(st.quote){
+      ordUnitEl.innerHTML = "On request";
+      ordTotalEl.innerHTML = q ? (q.toLocaleString("en-US") + ' <em>' + us + '</em>') : "—";
+      ordNoteEl.hidden = false;
+      ordNoteEl.textContent = "Send the quantity you need \u2014 we reply with the current model list and the wholesale price list.";
+    } else {
+      var u = unitFor(p, q);
+      ordUnitEl.innerHTML = ordMoney(u) + ' <em>/ ' + p.unit + '</em>';
+      ordTotalEl.innerHTML = q ? ordMoney(q * u) : "USD 0";
+      var parts = [];
+      if(p.moq > 0 && q > 0 && q < p.moq) parts.push("MOQ is " + p.moq.toLocaleString("en-US") + " " + us);
+      var steps = ordSteps(p), next = null;
+      for(var i = 0; i < steps.length; i++){ if(q < steps[i].min){ next = steps[i]; break; } }
+      if(next && q) parts.push("at " + next.min.toLocaleString("en-US") + " " + us + " the unit price is " + money(next.p) + " /" + p.unit);
+      if(p.ship) parts.push(p.ship);
+      ordNoteEl.hidden = !parts.length;
+      ordNoteEl.textContent = parts.join(" · ");
+    }
+    var btns = ordTiers.querySelectorAll("button");
+    for(var b = 0; b < btns.length; b++){
+      btns[b].setAttribute("aria-pressed", Number(btns[b].getAttribute("data-q")) === q ? "true" : "false");
+    }
+    if(ordPay) ordPay.disabled = !(q > 0);
+    if(ordWa) ordWa.href = wa(ordMessage());
+  }
+  function ordMessage(){
+    var st = ordState, q = st.qty, L = [];
+    var link = "https://premiumkr.github.io/?item=" + st.it.id;
+    if(st.quote){
+      L.push("• " + st.it.title.replace(/&amp;/g, "&") + " — " + q.toLocaleString("en-US") + " pcs (please quote)");
+      L.push("Please send the current model list, photos and the wholesale price for this quantity.");
+    } else {
+      var p = ordProd(), u = unitFor(p, q);
+      L.push("• " + p.name + " — " + q.toLocaleString("en-US") + " " + p.unitShort + " × " + money(u) + "/" + p.unit + " = " + ordMoney(q * u) + (p.ship ? " · " + p.ship : ""));
+      L.push("Total: " + ordMoney(q * u) + (p.ship ? " (" + p.ship + ")" : ""));
+    }
+    L.push("");
+    L.push("Item: " + link);
+    L.push("I am sending the T/T payment slip in this chat. Please confirm the order and send the invoice.");
+    return "Hello, I would like to order:\n" + L.join("\n");
+  }
+  if(ordTiers) ordTiers.addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if(!b) return;
+    var q = Number(b.getAttribute("data-q"));
+    ordState.qty = (ordState.qty === q) ? 0 : q;
+    ordUpdate();
+  });
+  if(ordSelect) ordSelect.addEventListener("change", function(){
+    ordState.idx = Number(ordSelect.value) || 0;
+    ordUpdate();
+  });
+  [].forEach.call(document.querySelectorAll("#m-ord [data-ord]"), function(b){
+    b.addEventListener("click", function(){
+      var st = ordState, p = ordProd();
+      if(!st.it || (!st.quote && !p)) return;
+      var step = st.quote ? 1 : (p.step || 1);
+      var q = (parseInt(st.qty, 10) || 0) + (b.getAttribute("data-ord") === "inc" ? step : -step);
+      st.qty = Math.max(0, q);
+      ordUpdate();
+    });
+  });
+  if(ordQty){
+    ordQty.addEventListener("input", function(){
+      var v = String(ordQty.value).replace(/[^0-9]/g, "").slice(0, 7);
+      ordState.qty = v === "" ? 0 : parseInt(v, 10);
+      ordUpdate();
+    });
+    ordQty.addEventListener("blur", function(){ ordUpdate(); });
+  }
+  if(ordPay) ordPay.addEventListener("click", function(){
+    if(!ordState.qty) return;
+    ordTt.hidden = false;
+    ordUpdate();
+    if(ordTt.scrollIntoView){ try { ordTt.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch(err){ ordTt.scrollIntoView(); } }
+    setTimeout(function(){ if(ordCopy) ordCopy.focus({ preventScroll: true }); }, 240);
+  });
+  if(ordCopy) ordCopy.addEventListener("click", function(){
+    var btn = ordCopy;
+    function done(ok){
+      btn.textContent = ok ? "✓ Bank details copied" : "Copy failed — select the text above";
+      btn.classList.toggle("is-copied", ok);
+      setTimeout(function(){ btn.textContent = "📋 Copy Bank Details"; btn.classList.remove("is-copied"); }, 2400);
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = BANK_TEXT;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(err){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(BANK_TEXT).then(function(){ done(true); }, fallback);
+    } else { fallback(); }
+  });
+
+  /* ---------- ?item=<id> / #item=<id> opens that item's modal ---------- */
+  function itemIdxFromUrl(){
+    var m = (location.search || "").match(/[?&]item=([A-Za-z0-9_-]+)/) || (location.hash || "").match(/[#&]item=([A-Za-z0-9_-]+)/);
+    if(!m) return -1;
+    var want = m[1].toLowerCase();
+    for(var i = 0; i < ITEMS.length; i++){ if(ITEMS[i].id === want) return i; }
+    return -1;
+  }
+
   openFromLink();
+  var deepItemIdx = itemIdxFromUrl();
+  if(deepItemIdx >= 0 && calcEl.getAttribute("aria-hidden") !== "false"){
+    deepItemIdx = -1;                       /* ?buy= won: the calculator is already open */
+  } else if(deepItemIdx >= 0){
+    try { history.replaceState(null, "", location.pathname); } catch(err){}
+    openItem(deepItemIdx);
+  }
   window.addEventListener("hashchange", function(){
     if(calcEl.getAttribute("aria-hidden") === "false") return;
     openFromLink();
