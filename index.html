@@ -1757,24 +1757,26 @@
       id:"luxury-bags",
       cat:"Brand · Bags", cats:["luxury","bags"],
       title:"Brand Bags &amp; Wallets — Wholesale Stock",
-      badge:"53 photos",
-      price:"On request", unit:"price list via WhatsApp",
+      badge:"500 pcs available",
+      price:"From USD 100", unit:"/ pc · 500 pcs",
+      meta:"500 pcs available · CIF any seaport · 10 pcs USD 200 · 50 pcs USD 150 · 100+ pcs USD 100 /pc",
+      calc:true, calcModel:17, calcLabel:"🧮 Order &amp; Pay · Brand Bags",
       buyLink:"?order=luxury-bags",
-      ordQuote:true,
-      meta:"Wholesale stock available on request",
       poster:A+"poster-luxury-bags.jpg",
       photos:["d-bag-01","d-bag-02","d-bag-03","d-bag-04","d-bag-05","d-bag-06","d-bag-07","d-bag-08","d-bag-09","d-bag-10","d-bag-11","d-bag-12","d-bag-13","d-bag-14","d-bag-15","d-bag-16","d-bag-17","d-bag-18","d-bag-19","d-bag-20","d-bag-21","d-bag-22","d-bag-23","d-bag-24","d-bag-25","d-bag-26","d-bag-27","d-bag-28","d-bag-29","d-bag-30","d-bag-31","d-bag-32","d-bag-33","d-bag-34","d-bag-35","d-bag-36","d-bag-37","d-bag-38","d-bag-39","d-bag-40","d-bag-41","d-bag-42","d-bag-43","d-bag-44","d-bag-45","d-bag-46","d-bag-47","d-bag-48","d-bag-49","d-bag-50","d-bag-51","d-bag-52","d-bag-53"],
       videos:[{src:A+"videos/vid-luxury-bags.mp4", poster:A+"videos/vid-luxury-bags-poster.jpg", cap:"Bag from the current stock — monogram canvas and leather trim"}],
       specs:[
-        ["Range","Bags &amp; wallets — current model list on request"],
-        ["Stock","Wholesale stock available on request"],
-        ["Photos","53 studio photos of the current bag stock"],
-        ["Price list","Sent on WhatsApp with the model list"],
-        ["Minimum","Quoted per model — ask for the MOQ"],
-        ["Shipping","CIF any seaport or DHL Express"]
+        ["MOQ · unit price","10 pcs — USD 200 / pc · 10 pcs = USD 2,000"],
+        ["50–99 pcs","USD 150 / pc — 50 pcs = USD 7,500"],
+        ["100+ pcs","USD 100 / pc — 100 pcs = USD 10,000"],
+        ["Price tiers","10+ USD 200 · 50+ USD 150 · 100+ USD 100 /pc"],
+        ["Available stock","500 pcs"],
+        ["Range","Bags &amp; wallets — current stock, 53 studio photos"],
+        ["Shipping","CIF any seaport — ocean freight to your nearest port"],
+        ["Condition","Brand new"]
       ],
-      msg:"Hello, I am interested in your brand bag and wallet wholesale stock. Please send the current model list, photos and the wholesale price list.",
-      note:"Photos and the price list are shared on WhatsApp — the gallery shows the bags currently in stock."
+      msg:"Hello, I am interested in your brand bag and wallet wholesale stock (500 pcs available, CIF any seaport). Your price tiers: MOQ 10 pcs at USD 200/pc (10 pcs = USD 2,000), 50 pcs at USD 150/pc (50 pcs = USD 7,500), 100+ pcs at USD 100/pc (100 pcs = USD 10,000). My quantity is: . Please confirm the available models and the delivery time to my country.",
+      note:"MOQ 10 pcs · 500 pcs available · CIF any seaport. 10 pcs USD 200 · 50 pcs USD 150 · 100+ pcs USD 100 /pc. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
@@ -2517,6 +2519,19 @@
   };
   PRODS.push(BRANDED);
   var BRANDED_IDX = PRODS.length - 1;
+  var BAGS = {
+    kind:"bags",
+    name:"Brand Bags & Wallets",
+    sub:"Brand new · bags & wallets · MOQ 10 pcs · 500 pcs available · CIF any seaport",
+    moq:10, max:500, step:10,
+    unit:"pc", unitShort:"pcs",
+    quick:[10,50,100],
+    tiers:[{min:10,p:200},{min:50,p:150},{min:100,p:100}],
+    ladder:"10–49 USD 200 · 50–99 USD 150 · 100+ USD 100 /pc",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"brand bags"
+  };
+  PRODS.push(BAGS);
+  var BAGS_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -3045,7 +3060,9 @@
     denim:DENIM_IDX, jeans:DENIM_IDX, denimjeans:DENIM_IDX, denimorder:DENIM_IDX,
     branded:BRANDED_IDX, brandedshoes:BRANDED_IDX, brandedshoesorder:BRANDED_IDX,
     dressshoes:BRANDED_IDX, luxuryshoes:BRANDED_IDX, luxurybrandshoes:BRANDED_IDX,
-    oxford:BRANDED_IDX, oxfords:BRANDED_IDX, derby:BRANDED_IDX, loafers:BRANDED_IDX, loafer:BRANDED_IDX
+    oxford:BRANDED_IDX, oxfords:BRANDED_IDX, derby:BRANDED_IDX, loafers:BRANDED_IDX, loafer:BRANDED_IDX,
+    bags:BAGS_IDX, bag:BAGS_IDX, brandbags:BAGS_IDX, luxurybags:BAGS_IDX, luxurybag:BAGS_IDX,
+    handbags:BAGS_IDX, handbag:BAGS_IDX, wallets:BAGS_IDX, bagorder:BAGS_IDX
   };
   function keyOf(s){ return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
   var lastHitIdx = -1;
