@@ -1757,26 +1757,28 @@
       id:"luxury-bags",
       cat:"Brand · Bags", cats:["luxury","bags"],
       title:"Brand Bags &amp; Wallets — Wholesale Stock",
-      badge:"500 pcs available",
+      badge:"MOQ 1 pc",
       price:"From USD 100", unit:"/ pc · 500 pcs",
-      meta:"500 pcs available · CIF any seaport · 10 pcs USD 200 · 50 pcs USD 150 · 100+ pcs USD 100 /pc",
+      meta:"MOQ 1 pc · 1 pc USD 300 · 5 pcs USD 250 · 10 pcs USD 200 · 50 pcs USD 150 · 100+ pcs USD 100 /pc · CIF any seaport",
       calc:true, calcModel:17, calcLabel:"🧮 Order &amp; Pay · Brand Bags",
       buyLink:"?order=luxury-bags",
       poster:A+"poster-luxury-bags.jpg",
       photos:["d-bag-01","d-bag-02","d-bag-03","d-bag-04","d-bag-05","d-bag-06","d-bag-07","d-bag-08","d-bag-09","d-bag-10","d-bag-11","d-bag-12","d-bag-13","d-bag-14","d-bag-15","d-bag-16","d-bag-17","d-bag-18","d-bag-19","d-bag-20","d-bag-21","d-bag-22","d-bag-23","d-bag-24","d-bag-25","d-bag-26","d-bag-27","d-bag-28","d-bag-29","d-bag-30","d-bag-31","d-bag-32","d-bag-33","d-bag-34","d-bag-35","d-bag-36","d-bag-37","d-bag-38","d-bag-39","d-bag-40","d-bag-41","d-bag-42","d-bag-43","d-bag-44","d-bag-45","d-bag-46","d-bag-47","d-bag-48","d-bag-49","d-bag-50","d-bag-51","d-bag-52","d-bag-53"],
       videos:[{src:A+"videos/vid-luxury-bags.mp4", poster:A+"videos/vid-luxury-bags-poster.jpg", cap:"Bag from the current stock — monogram canvas and leather trim"}],
       specs:[
-        ["MOQ · unit price","10 pcs — USD 200 / pc · 10 pcs = USD 2,000"],
-        ["50–99 pcs","USD 150 / pc — 50 pcs = USD 7,500"],
+        ["MOQ · unit price","1 pc — USD 300 / pc"],
+        ["5 pcs","USD 250 / pc — 5 pcs = USD 1,250"],
+        ["10 pcs","USD 200 / pc — 10 pcs = USD 2,000"],
+        ["50 pcs","USD 150 / pc — 50 pcs = USD 7,500"],
         ["100+ pcs","USD 100 / pc — 100 pcs = USD 10,000"],
-        ["Price tiers","10+ USD 200 · 50+ USD 150 · 100+ USD 100 /pc"],
+        ["Price tiers","1 pc USD 300 · 5 pcs USD 250 · 10 pcs USD 200 · 50 pcs USD 150 · 100+ pcs USD 100 /pc"],
         ["Available stock","500 pcs"],
         ["Range","Bags &amp; wallets — current stock, 53 studio photos"],
         ["Shipping","CIF any seaport — ocean freight to your nearest port"],
         ["Condition","Brand new"]
       ],
-      msg:"Hello, I am interested in your brand bag and wallet wholesale stock (500 pcs available, CIF any seaport). Your price tiers: MOQ 10 pcs at USD 200/pc (10 pcs = USD 2,000), 50 pcs at USD 150/pc (50 pcs = USD 7,500), 100+ pcs at USD 100/pc (100 pcs = USD 10,000). My quantity is: . Please confirm the available models and the delivery time to my country.",
-      note:"MOQ 10 pcs · 500 pcs available · CIF any seaport. 10 pcs USD 200 · 50 pcs USD 150 · 100+ pcs USD 100 /pc. Use the 🧮 Order &amp; Pay calculator for a live total."
+      msg:"Hello, I am interested in your brand bag and wallet wholesale stock (500 pcs available, CIF any seaport). Your price tiers: 1 pc at USD 300/pc, 5 pcs at USD 250/pc (5 pcs = USD 1,250), 10 pcs at USD 200/pc (10 pcs = USD 2,000), 50 pcs at USD 150/pc (50 pcs = USD 7,500), 100+ pcs at USD 100/pc (100 pcs = USD 10,000). My quantity is: . Please confirm the available models and the delivery time to my country.",
+      note:"MOQ 1 pc · 500 pcs available · CIF any seaport. 1 pc USD 300 · 5 pcs USD 250 · 10 pcs USD 200 · 50 pcs USD 150 · 100+ pcs USD 100 /pc. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
@@ -2583,12 +2585,12 @@
   var BAGS = {
     kind:"bags",
     name:"Brand Bags & Wallets",
-    sub:"Brand new · bags & wallets · MOQ 10 pcs · 500 pcs available · CIF any seaport",
-    moq:10, max:500, step:10,
+    sub:"Brand new · bags & wallets · MOQ 1 pc · 500 pcs available · CIF any seaport",
+    moq:1, max:500, step:1,
     unit:"pc", unitShort:"pcs",
-    quick:[10,50,100],
-    tiers:[{min:10,p:200},{min:50,p:150},{min:100,p:100}],
-    ladder:"10–49 USD 200 · 50–99 USD 150 · 100+ USD 100 /pc",
+    quick:[1,5,10,50,100],
+    tiers:[{min:1,p:300},{min:5,p:250},{min:10,p:200},{min:50,p:150},{min:100,p:100}],
+    ladder:"1 pc USD 300 · 5 pcs USD 250 · 10 pcs USD 200 · 50 pcs USD 150 · 100+ USD 100 /pc",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"brand bags"
   };
   PRODS.push(BAGS);
