@@ -2636,16 +2636,16 @@
   function basePrice(p){ return isLot(p) ? p.tiers[0].p : p.t[0]; }
   function shipNote(dhl, cif, intl){
     if(intl && !dhl && !cif) return "International shipping included";
-    if(intl) return "International shipping included for watches · DHL door delivery for phones and AirPods · CIF any seaport for shoes, slippers, jerseys, polo, bags & puffers";
+    if(intl) return "International shipping included for watches · DHL door delivery for phones and AirPods · CIF any seaport for shoes, slippers, jerseys, polo, bags, puffers & underwear";
     if(cif && !dhl) return "CIF any seaport — ocean freight to your nearest port";
-    if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo, bags & puffers CIF any seaport";
+    if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo, bags, puffers & underwear CIF any seaport";
     return "Inc. DHL door delivery";
   }
   function shipNoteText(dhl, cif, intl){
     if(intl && !dhl && !cif) return "International shipping included";
     if(intl) return "International shipping included for watches · DHL for phones & AirPods · CIF any seaport for the rest";
     if(cif && !dhl) return "CIF any seaport";
-    if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo, bags & puffers CIF any seaport";
+    if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo, bags, puffers & underwear CIF any seaport";
     return "Inc. DHL door delivery";
   }
 
@@ -2736,8 +2736,8 @@
         ? ((intl && !dhl && !pairs && !cifPcs)
             ? "Enter your delivery address for the Proforma Invoice — international shipping is included."
             : (dhl
-            ? "Enter your delivery address for the Proforma Invoice — DHL door delivery for phones, watches and AirPods; shoes, slippers, jerseys, polo, bags and puffers CIF to your nearest seaport."
-            : "Enter your delivery address for the Proforma Invoice — shoes, slippers, jerseys, polo, bags and puffers ship CIF to your nearest seaport."))
+            ? "Enter your delivery address for the Proforma Invoice — DHL door delivery for phones, watches and AirPods; shoes, slippers, jerseys, polo, bags, puffers and underwear CIF to your nearest seaport."
+            : "Enter your delivery address for the Proforma Invoice — shoes, slippers, jerseys, polo, bags, puffers and underwear ship CIF to your nearest seaport."))
         : "Enter your delivery address for Proforma Invoice & shipment.";
     }
     payBtn.disabled = total <= 0;
