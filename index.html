@@ -1780,6 +1780,37 @@
     },
 
     {
+      id:"brand-watches",
+      cat:"Brand · Watches", cats:["luxury","watches"],
+      title:"Brand Watches — Automatic, Boxed with Papers",
+      badge:"MOQ 1 pc",
+      price:"From USD 170", unit:"/ pc · 10+ pcs",
+      meta:"MOQ 1 pc · 1 pc USD 280 · 3 pcs USD 240 · 5 pcs USD 220 · 10+ pcs USD 170 /pc · International shipping included",
+      calc:true, calcModel:18, calcLabel:"🧮 Order &amp; Pay · Brand Watches",
+      buyLink:"?order=brand-watches",
+      poster:A+"d-watch-br-01.jpg",
+      photos:["d-watch-br-01","d-watch-br-02","d-watch-br-03","d-watch-br-04","d-watch-br-05","d-watch-br-06","d-watch-br-07","d-watch-br-08","d-watch-br-09","d-watch-br-10","d-watch-br-11","d-watch-br-12","d-watch-br-13","d-watch-br-14","d-watch-br-15","d-watch-br-16"],
+      specs:[
+        ["MOQ · unit price","1 pc — USD 280 / pc"],
+        ["2 pcs","USD 250 / pc — 2 pcs = USD 500"],
+        ["3 pcs","USD 240 / pc — 3 pcs = USD 720"],
+        ["4 pcs","USD 230 / pc — 4 pcs = USD 920"],
+        ["5 pcs","USD 220 / pc — 5 pcs = USD 1,100"],
+        ["6 pcs","USD 210 / pc — 6 pcs = USD 1,260"],
+        ["7 pcs","USD 200 / pc — 7 pcs = USD 1,400"],
+        ["8 pcs","USD 190 / pc — 8 pcs = USD 1,520"],
+        ["9 pcs","USD 180 / pc — 9 pcs = USD 1,620"],
+        ["10+ pcs","USD 170 / pc — 10 pcs = USD 1,700"],
+        ["Price tiers","1 pc USD 280 · 2 pcs USD 250 · 3 pcs USD 240 · 4 pcs USD 230 · 5 pcs USD 220 · 6 pcs USD 210 · 7 pcs USD 200 · 8 pcs USD 190 · 9 pcs USD 180 · 10+ pcs USD 170 /pc"],
+        ["Range","Automatic sport &amp; dress watches · boxed with papers"],
+        ["Shipping","International shipping included"],
+        ["Condition","Brand new · ready stock"]
+      ],
+      msg:"Hello, I am interested in the brand watches (automatic, boxed with papers, ready stock). Your price tiers: 1 pc at USD 280/pc, 2 pcs at USD 250/pc (2 pcs = USD 500), 3 pcs at USD 240/pc (3 pcs = USD 720), 5 pcs at USD 220/pc (5 pcs = USD 1,100) and 10+ pcs at USD 170/pc (10 pcs = USD 1,700) — international shipping included. My quantity is: . Please send the current model list, photos and the delivery time to my country.",
+      note:"MOQ 1 pc · International shipping included. The unit price drops with every piece: 1 pc USD 280 → 10+ pcs USD 170. Use the 🧮 Order &amp; Pay calculator for a live total."
+    },
+
+    {
       id:"polo",
       cat:"Luxury Brand · Polo &amp; Tee", cats:["luxury"],
       title:"Luxury Brand Polo &amp; T-Shirts — 1,000 pcs",
@@ -2023,6 +2054,7 @@
     {key:"jersey", label:"Football / Soccer Jersey"},
     {key:"luxury", label:"Luxury Brand"},
     {key:"bags", label:"Luxury Bags"},
+    {key:"watches", label:"Brand Watches"},
     {key:"luxshoes", label:"Luxury Brand Shoes"},
     {key:"winter", label:"Winter Puffer · Moncler &amp; TNF"},
     {key:"nonbrand", label:"Nonbrand Apparel"},
@@ -2532,6 +2564,19 @@
   };
   PRODS.push(BAGS);
   var BAGS_IDX = PRODS.length - 1;
+  var WATCHES = {
+    kind:"watches",
+    name:"Brand Watches",
+    sub:"Automatic · boxed with papers · brand new · MOQ 1 pc · international shipping included",
+    moq:1, max:500, step:1,
+    unit:"pc", unitShort:"pcs",
+    quick:[1,3,5,10],
+    tiers:[{min:1,p:280},{min:2,p:250},{min:3,p:240},{min:4,p:230},{min:5,p:220},{min:6,p:210},{min:7,p:200},{min:8,p:190},{min:9,p:180},{min:10,p:170}],
+    ladder:"1 pc USD 280 · 2 pcs USD 250 · 3 pcs USD 240 · 4 pcs USD 230 · 5 pcs USD 220 · 6 pcs USD 210 · 7 pcs USD 200 · 8 pcs USD 190 · 9 pcs USD 180 · 10+ pcs USD 170 /pc",
+    ship:"International shipping included", shipMode:"intl", cifLabel:"watches"
+  };
+  PRODS.push(WATCHES);
+  var WATCHES_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -2547,12 +2592,16 @@
     return q >= 20 ? p.t[3] : q >= 10 ? p.t[2] : q >= 5 ? p.t[1] : p.t[0];
   }
   function basePrice(p){ return isLot(p) ? p.tiers[0].p : p.t[0]; }
-  function shipNote(dhl, cif){
+  function shipNote(dhl, cif, intl){
+    if(intl && !dhl && !cif) return "International shipping included";
+    if(intl) return "International shipping included for watches · DHL door delivery for phones and AirPods · CIF any seaport for shoes, slippers, jerseys, polo, bags & puffers";
     if(cif && !dhl) return "CIF any seaport — ocean freight to your nearest port";
     if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo, bags & puffers CIF any seaport";
     return "Inc. DHL door delivery";
   }
-  function shipNoteText(dhl, cif){
+  function shipNoteText(dhl, cif, intl){
+    if(intl && !dhl && !cif) return "International shipping included";
+    if(intl) return "International shipping included for watches · DHL for phones & AirPods · CIF any seaport for the rest";
     if(cif && !dhl) return "CIF any seaport";
     if(cif && dhl) return "DHL door delivery included · shoes, slippers, jerseys, polo, bags & puffers CIF any seaport";
     return "Inc. DHL door delivery";
@@ -2603,7 +2652,7 @@
   var rowEls = [].slice.call(rowsEl.querySelectorAll(".prow"));
 
   function calcUpdate(){
-    var total = 0, dhl = 0, pairs = 0, cifPcs = 0, lines = [], cifBits = [];
+    var total = 0, dhl = 0, pairs = 0, cifPcs = 0, intl = 0, lines = [], cifBits = [];
     rowEls.forEach(function(row, i){
       var p = PRODS[i];
       var q = Math.max(0, Math.min(p.max, parseInt(QTY[i] || 0, 10) || 0));
@@ -2628,27 +2677,29 @@
       if(q > 0 && !belowMoq){
         total += line;
         lines.push("• " + p.name + (isLot(p) ? "" : " 1TB") + " — " + q.toLocaleString("en-US") + " " + p.unitShort + " × " + money(u) + "/" + p.unit + " = " + money(line) + (p.ship ? " · " + p.ship : ""));
-        if(p.shipMode === "cif"){ if(p.unitShort === "pairs"){ pairs += q; } else { cifPcs += q; cifBits.push((p.cifLabel || (p.kind === "polo" ? "polo" : "jersey")) + " " + q.toLocaleString("en-US") + (q === 1 ? " pc" : " pcs")); } } else { dhl += q; }
+        if(p.shipMode === "cif"){ if(p.unitShort === "pairs"){ pairs += q; } else { cifPcs += q; cifBits.push((p.cifLabel || (p.kind === "polo" ? "polo" : "jersey")) + " " + q.toLocaleString("en-US") + (q === 1 ? " pc" : " pcs")); } } else if(p.shipMode === "intl"){ intl += q; } else { dhl += q; }
       }
     });
     totalEl.textContent = money(total);
     var bits = [];
-    if(dhl) bits.push(dhl.toLocaleString("en-US") + " pcs");
+    if(dhl + intl) bits.push((dhl + intl).toLocaleString("en-US") + " pcs");
     if(pairs) bits.push(pairs.toLocaleString("en-US") + " pairs");
     if(cifBits.length) bits.push(cifBits.join(" + "));
     countEl.textContent = bits.length
       ? bits.join(" + ") + " · " + lines.length + " item" + (lines.length > 1 ? "s" : "")
       : "Choose a product and a quantity";
-    if(shipEl) shipEl.textContent = shipNote(dhl, pairs + cifPcs);
+    if(shipEl) shipEl.textContent = shipNote(dhl, pairs + cifPcs, intl);
     if(addrNote){
-      addrNote.textContent = (pairs + cifPcs)
-        ? (dhl
+      addrNote.textContent = (pairs + cifPcs + intl)
+        ? ((intl && !dhl && !pairs && !cifPcs)
+            ? "Enter your delivery address for the Proforma Invoice — international shipping is included."
+            : (dhl
             ? "Enter your delivery address for the Proforma Invoice — DHL door delivery for phones, watches and AirPods; shoes, slippers, jerseys, polo, bags and puffers CIF to your nearest seaport."
-            : "Enter your delivery address for the Proforma Invoice — shoes, slippers, jerseys, polo, bags and puffers ship CIF to your nearest seaport.")
+            : "Enter your delivery address for the Proforma Invoice — shoes, slippers, jerseys, polo, bags and puffers ship CIF to your nearest seaport."))
         : "Enter your delivery address for Proforma Invoice & shipment.";
     }
     payBtn.disabled = total <= 0;
-    lastOrder = {total: total, lines: lines, count: dhl, pairs: pairs, cif: cifPcs};
+    lastOrder = {total: total, lines: lines, count: dhl, pairs: pairs, cif: cifPcs, intl: intl};
     if(total <= 0){ ttEl.hidden = true; }
     else if(ttWanted){ ttEl.hidden = false; }
     if(!ttEl.hidden){ setOrderLink(); }
@@ -2676,7 +2727,7 @@
   function setOrderLink(){
     var block = addrBlock();
     var msg = "Hello, I would like to order:\n" + lastOrder.lines.join("\n")
-      + "\nTotal: " + money(lastOrder.total) + " (" + shipNoteText(lastOrder.count, (lastOrder.pairs || 0) + (lastOrder.cif || 0)) + ")"
+      + "\nTotal: " + money(lastOrder.total) + " (" + shipNoteText(lastOrder.count, (lastOrder.pairs || 0) + (lastOrder.cif || 0), lastOrder.intl || 0) + ")"
       + (block ? "\n\n" + block : "")
       + "\n\nI am sending the T/T payment slip in this chat. Please confirm the order and send the invoice.";
     waBtn.href = wa(msg);
