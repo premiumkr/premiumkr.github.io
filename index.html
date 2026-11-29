@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Premium Korea Export — Apparel, Footwear &amp; Smartphone Stocklot</title>
-<meta name="description" content="Brand-new Korea stocklot for wholesale buyers: apparel, denim, branded polo, Moncler &amp; The North Face puffer jackets, Nike &amp; Adidas sneakers, jerseys and slippers, iPhone 18 / 17 / 16 Pro Max, Samsung Galaxy S26 &amp; S25 Ultra, Apple Watch Ultra 3 and AirPods. Tap any offer to see photos and order on WhatsApp.">
+<meta name="description" content="Brand-new Korea stocklot for wholesale buyers: apparel, denim, branded polo, Moncler &amp; The North Face puffer jackets, Nike &amp; Adidas sneakers, jerseys and slippers, iPhone 18 / 17 / 16 Pro Max, Samsung Galaxy S26 &amp; S25 Ultra, Apple Watch Ultra 3 and AirPods. Tap any offer to see photos and order on WhatsApp. Or introduce a buyer and earn up to USD 60,000 + 10% agent commission.">
 <meta name="theme-color" content="#0a1826">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://premiumkr.github.io/">
@@ -107,7 +107,7 @@
   .head-nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
   .head-cta{display:flex;gap:9px;align-items:center}
   .head-cta .btn{height:40px;padding:0 15px;font-size:13px}
-  @media (max-width:1080px){.head-nav{display:none}}
+  @media (max-width:1240px){.head-nav{display:none}}
   @media (max-width:720px){
     .brand-txt small{display:none}
     .head-cta .btn-ghost{display:none}
@@ -210,6 +210,62 @@
     .hero-wordmark i{font-size:9px;letter-spacing:.14em}
     .trust-grid{grid-template-columns:1fr 1fr;gap:8px}
   }
+
+  /* ---------- broker commission band + section ---------- */
+  .cm-hero{
+    position:relative;overflow:hidden;color:#241703;
+    background:linear-gradient(112deg,#f9e0ad 0%,#eebb62 42%,#dd9f31 78%,#cc8a1c 100%);
+    border-bottom:1px solid rgba(0,0,0,.16);
+  }
+  .cm-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 250px at 82% -40%,rgba(255,255,255,.55),transparent 72%)}
+  .cm-hero-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,40px);padding:clamp(15px,2.1vw,24px) 0;flex-wrap:wrap}
+  .cm-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:#5d3d05}
+  .cm-hero h2{margin:6px 0 0;font-size:clamp(20px,2.8vw,31px);line-height:1.1;letter-spacing:-.03em;font-weight:850}
+  .cm-hero h2 b{font-weight:900;white-space:nowrap}
+  .cm-hero h2 b.hl{background:#241703;color:#f8d18a;border-radius:9px;padding:.04em .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .cm-hero p{margin:8px 0 0;max-width:68ch;font-size:clamp(12.4px,1.28vw,14px);line-height:1.5;color:#43300a;font-weight:600}
+  .cm-hero-cta{display:grid;gap:9px;justify-items:start}
+  .cm-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:999px;background:#0a1826;color:#fff;font-size:14.5px;font-weight:850;letter-spacing:.005em;text-decoration:none;white-space:nowrap;box-shadow:0 12px 26px rgba(10,24,38,.3);transition:transform .15s ease,box-shadow .15s ease}
+  .cm-btn:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(10,24,38,.38)}
+  .cm-btn:active{transform:none}
+  .cm-jump{font-size:12.5px;font-weight:800;color:#4a3208;text-decoration:none;border-bottom:1px solid rgba(74,50,8,.45);padding-bottom:1px}
+  .cm-jump:hover{color:#241703;border-bottom-color:#241703}
+  @media (max-width:760px){
+    .cm-hero-cta{width:100%;justify-items:stretch}
+    .cm-btn{width:100%;height:48px;font-size:14px}
+    .cm-jump{text-align:center}
+  }
+
+  .cm-sec{background:linear-gradient(180deg,#f7f9fc 0%,#edf2f8 100%);border-top:1px solid var(--line)}
+  .cm-sec .sec-head{max-width:780px}
+  .cm-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .cm-opt{position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.3vw,28px);overflow:hidden;box-shadow:0 10px 26px rgba(10,24,38,.05)}
+  .cm-opt-a{border-color:#eccd92;box-shadow:0 18px 40px rgba(220,157,44,.16)}
+  .cm-opt-a::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#f5cd84,#dc9d2c)}
+  .cm-tag{align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#8a6410;background:#fdf1d8;border:1px solid #f0dcb0;border-radius:999px;padding:5px 11px}
+  .cm-opt-b .cm-tag{color:#0d5d6b;background:#e8f6f8;border-color:#c8e7ec}
+  .cm-opt h3{margin:0;font-size:clamp(17px,1.9vw,20px);line-height:1.28;letter-spacing:-.015em;font-weight:820}
+  .cm-amount{margin:0;font-size:clamp(40px,5vw,54px);line-height:.98;letter-spacing:-.045em;font-weight:900;color:#0a1826}
+  .cm-opt-a .cm-amount{color:#a86f0d}
+  .cm-sub{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);font-weight:700}
+  .cm-list{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+  .cm-list li{position:relative;padding-left:23px;font-size:13px;line-height:1.5;color:#33465a}
+  .cm-list li::before{content:"\2713";position:absolute;left:0;top:0;color:#0f8a4c;font-weight:900;font-size:12px}
+  .cm-list b{color:#0a1826}
+  .cm-opt .btn{margin-top:auto}
+  .cm-opt-link{font-size:12px;font-weight:750;color:#8a6410;text-decoration:none}
+  .cm-opt-link:hover{text-decoration:underline}
+  .cm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 0;padding:0;list-style:none}
+  .cm-steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 17px}
+  .cm-steps .n{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#0a1826;color:var(--gold);font-size:13px;font-weight:850;margin-bottom:11px}
+  .cm-steps h4{margin:0 0 5px;font-size:14.5px;letter-spacing:-.01em}
+  .cm-steps p{margin:0;font-size:12.8px;line-height:1.55;color:var(--muted)}
+  .cm-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px;padding:20px clamp(18px,2.2vw,26px);border-radius:18px;background:#0a1826;color:#fff}
+  .cm-foot b{font-size:15px;letter-spacing:-.01em}
+  .cm-foot p{margin:5px 0 0;font-size:12.8px;line-height:1.55;color:#a9bccd}
+  .cm-foot a:not(.btn){color:var(--gold-soft)}
+  .cm-note{margin:16px 0 0;font-size:12px;line-height:1.6;color:var(--muted-2)}
+  @media (max-width:860px){.cm-row{grid-template-columns:1fr}.cm-steps{grid-template-columns:1fr}}
 
   /* ---------- stat strip ---------- */
   .strip{background:#fff;border-bottom:1px solid var(--line)}
@@ -613,6 +669,8 @@
   .promo-block>b{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#17334d}
   .promo-block p{margin:0;font-size:12.5px;line-height:1.5;color:#33475d}
   .promo-block p b{color:#0a1826}
+  .promo-block .promo-more{font-size:11.5px;line-height:1.5;color:#5a6f84;border-top:1px solid #e8eef5;padding-top:7px;margin-top:2px}
+  .promo-block .promo-more a{color:#8a5a10;font-weight:800;text-decoration:underline}
   .promo-table{display:grid;gap:0}
   .promo-table span{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline;font-size:12.5px;color:#24384d;padding:4px 0;border-bottom:1px dashed #e4ecf4}
   .promo-table span:last-child{border-bottom:0}
@@ -835,6 +893,7 @@
     </a>
     <nav class="head-nav" aria-label="Sections">
       <a href="#catalog">Catalog</a>
+      <a href="#commission">Commission</a>
       <a href="#warehouse">Warehouse &amp; Shipping</a>
       <a href="#shipments">Verified shipments</a>
       <a href="#how">How to order</a>
@@ -849,6 +908,20 @@
 </header>
 
 <main id="top">
+
+  <section class="cm-hero" aria-labelledby="cm-hero-title">
+    <div class="wrap cm-hero-in">
+      <div>
+        <span class="cm-kicker">🤝 Broker &amp; Introducer Program · Worldwide</span>
+        <h2 id="cm-hero-title">Earn up to <b class="hl">USD 60,000</b> + <b>10% agent commission</b></h2>
+        <p>Introduce a serious buyer for our 600,000-pc department store clearance — USD 10,000 of buyer benefit per 40FT HC container, up to USD 60,000 across 6 containers. Or take 10% on any confirmed stocklot order: apparel, denim, underwear, sneakers, watches, bags and smartphones.</p>
+      </div>
+      <div class="cm-hero-cta">
+        <a class="cm-btn" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20for%20the%206%20x%2040FT%20HC%20department%20store%20clearance%20%28600%2C000%20pcs%29%20and%20claim%20the%20broker%20commission%20%E2%80%94%20USD%204%2C500%20cash%20%2B%20USD%205%2C500%20gift%20per%20container%2C%20up%20to%20USD%2060%2C000%20for%20all%206%20containers.%0A%0AMy%20buyer%3A%20company%2C%20country%2C%20port%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">💬 Claim commission on WhatsApp</a>
+        <a class="cm-jump" href="#commission">See the full commission breakdown ↓</a>
+      </div>
+    </div>
+  </section>
 
   <section class="hero">
     <div class="wrap hero-grid">
@@ -890,6 +963,59 @@
       <div class="stat"><b>KR → 🌍</b><span>Seaport or DHL</span></div>
     </div>
   </div>
+
+  <section class="section cm-sec" id="commission">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Broker · Introducer commission</span>
+        <h2>Introduce a buyer — earn up to USD 60,000, or 10% of any order</h2>
+        <p>We pay for buyers, not for clicks. Bring a buyer who orders and the commission is confirmed in writing before the order, then paid in USD when the buyer's T/T payment arrives. No sign-up and no cost to you.</p>
+      </div>
+      <div class="cm-row">
+        <article class="cm-opt cm-opt-a">
+          <span class="cm-tag">Option A · Up to USD 60,000</span>
+          <h3>6 × 40FT HC Department Store Clearance</h3>
+          <p class="cm-amount">USD 60,000</p>
+          <p class="cm-sub">USD 10,000 of buyer benefit per container × 6 containers on the full 600,000 pcs</p>
+          <ul class="cm-list">
+            <li><b>USD 4,500 cash</b> commission to you per 40FT HC — 10% of the USD 45,000 container value</li>
+            <li><b>Up to USD 5,500 gift package</b> for your buyer — 2 smartphones, or 10 brand bags, or 20 luxury apparel, or 50 Nike &amp; adidas tees</li>
+            <li>100,000 pcs per container at <b>USD 0.45/pc</b> · CIF any seaport · brand-new Seoul stock</li>
+            <li>All 6 containers: <b>USD 27,000 cash + USD 33,000 gifts</b></li>
+          </ul>
+          <a class="btn btn-gold btn-block btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20for%20the%206%20x%2040FT%20HC%20department%20store%20clearance%20%28600%2C000%20pcs%29%20and%20claim%20the%20broker%20commission%20%E2%80%94%20USD%204%2C500%20cash%20%2B%20USD%205%2C500%20gift%20per%20container%2C%20up%20to%20USD%2060%2C000%20for%20all%206%20containers.%0A%0AMy%20buyer%3A%20company%2C%20country%2C%20port%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">🤝 Claim Option A on WhatsApp</a>
+          <a class="cm-opt-link" href="order/dept-clearance/">See the 600,000 pcs offer and photos →</a>
+        </article>
+        <article class="cm-opt cm-opt-b">
+          <span class="cm-tag">Option B · Any product</span>
+          <h3>10% Introducer Commission</h3>
+          <p class="cm-amount">10%</p>
+          <p class="cm-sub">of the confirmed order value, on any of our 16 stocklot offers</p>
+          <ul class="cm-list">
+            <li>Underwear, denim, sneakers, slippers, jerseys, polo, Moncler, The North Face, brand bags, brand watches, dress shoes, AirPods, Apple Watch, smartphones and mega apparel</li>
+            <li>5,000 pairs of sneakers at USD 9 = USD 45,000 → <b>USD 4,500 to you</b></li>
+            <li>150,000 pcs underwear at USD 0.20 = USD 30,000 → <b>USD 3,000 to you</b></li>
+            <li>20 smartphones at USD 700 = USD 14,000 → <b>USD 1,400 to you</b></li>
+          </ul>
+          <a class="btn btn-wa btn-block btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%2010%25%20introducer%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">💬 Introduce a buyer on WhatsApp</a>
+          <a class="cm-opt-link" href="#catalog">Browse the 16 offers below →</a>
+        </article>
+      </div>
+      <ol class="cm-steps">
+        <li><span class="n">1</span><h4>Share our catalog</h4><p>Send your buyer the full catalog at premiumkr.github.io, or the shareable agent page premiumkr.github.io/commission.</p></li>
+        <li><span class="n">2</span><h4>Put us in touch</h4><p>Message John on WhatsApp (+82 10-9469-7255) with your name, the buyer's company and country, and what they want to buy.</p></li>
+        <li><span class="n">3</span><h4>Get paid on their T/T</h4><p>We confirm the commission in writing before the order, and pay it in USD once the buyer's T/T payment is received.</p></li>
+      </ol>
+      <div class="cm-foot">
+        <div>
+          <b>One link for your buyer and agent groups</b>
+          <p>Send <a href="commission/">premiumkr.github.io/commission</a> — it explains both options and links every offer with photos and prices.</p>
+        </div>
+        <a class="btn btn-gold btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20found%20you%20through%20your%20broker%20commission%20page.%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">🤝 Start an introduction</a>
+      </div>
+      <p class="cm-note">Commission rates, the per-container split (USD 4,500 cash + up to USD 5,500 gift package) and the payment timing are confirmed in writing between us before the order. Gifts travel with the buyer's own container.</p>
+    </div>
+  </section>
 
   <section class="section" id="catalog">
     <div class="wrap">
@@ -1305,6 +1431,7 @@
       </a>
       <nav class="foot-nav" aria-label="Footer">
         <a href="#catalog">Catalog</a>
+        <a href="#commission">Commission</a>
         <a href="#warehouse">Warehouse &amp; Shipping</a>
         <a href="#shipments">Verified shipments</a>
         <a href="#how">How to order</a>
@@ -3071,6 +3198,7 @@
       + '<div class="promo-block"><b>Special commission offer</b>'
       +   '<p>Up to <b>USD 60,000</b> total commission for all 6 containers — <b>USD 10,000 per container</b>.</p>'
       +   '<div class="promo-table">' + rows + '</div>'
+      +   '<p class="promo-more">Agent or broker? The full program is on <a href="/commission/">premiumkr.github.io/commission</a> — USD 4,500 cash + up to USD 5,500 gift per container, or 10% on any stocklot order.</p>'
       + '</div>'
       + '<div class="promo-block promo-example"><b>Partner profit example</b>'
       +   '<p>A US agent earned <b>USD 50,000</b> from 2 containers — apparel profit USD 30,000 + 10% commission USD 9,000 + smartphone profit USD 11,000.</p>'
