@@ -2682,7 +2682,7 @@
     });
     totalEl.textContent = money(total);
     var bits = [];
-    if(dhl + intl) bits.push((dhl + intl).toLocaleString("en-US") + " pcs");
+    if(dhl + intl) bits.push((dhl + intl).toLocaleString("en-US") + ((dhl + intl) === 1 ? " pc" : " pcs"));
     if(pairs) bits.push(pairs.toLocaleString("en-US") + " pairs");
     if(cifBits.length) bits.push(cifBits.join(" + "));
     countEl.textContent = bits.length
