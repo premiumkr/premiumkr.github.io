@@ -1425,9 +1425,9 @@
   <div class="calc-panel" role="dialog" aria-modal="true" aria-labelledby="calc-title">
     <div class="calc-head">
       <div>
-        <span class="kicker" id="calc-kicker">Smartphone · Watch · AirPods · shoes · slippers · jerseys · polo · Moncler · TNF · branded shoes · bags · brand watches</span>
+        <span class="kicker" id="calc-kicker">Smartphone · Watch · AirPods · shoes · slippers · jerseys · polo · Moncler · TNF · branded shoes · bags · brand watches · underwear</span>
         <h3 id="calc-title">🧮 Order &amp; Pay Calculator</h3>
-        <p id="calc-intro">iPhone 18 / 17 / 16 Pro Max and Galaxy S26 / S25 Ultra · 1TB, Apple Watch Ultra 3, Apple AirPods Pro 3, Nike &amp; Adidas shoes, Nike &amp; Adidas slippers, Nike &amp; Adidas football jerseys, Luxury Brand Polo &amp; T-Shirts, Moncler and The North Face winter puffer jackets, branded dress shoes, brand bags &amp; wallets and brand watches · brand new. Prices are in USD — phones, Apple Watch and AirPods include DHL door delivery, brand watches include international shipping, shoes, slippers, jerseys, polo, puffers, branded shoes and bags CIF any seaport.</p>
+        <p id="calc-intro">iPhone 18 / 17 / 16 Pro Max and Galaxy S26 / S25 Ultra · 1TB, Apple Watch Ultra 3, Apple AirPods Pro 3, Nike &amp; Adidas shoes, Nike &amp; Adidas slippers, Nike &amp; Adidas football jerseys, Luxury Brand Polo &amp; T-Shirts, Moncler and The North Face winter puffer jackets, branded dress shoes, brand bags &amp; wallets, brand watches and the Korean underwear stocklot · brand new. Prices are in USD — phones, Apple Watch and AirPods include DHL door delivery, brand watches include international shipping, shoes, slippers, jerseys, polo, puffers, branded shoes, bags and underwear CIF any seaport.</p>
         <div class="calc-solo" id="calc-solo" hidden>
           <span class="solo-meta" id="calc-solo-meta"></span>
           <button class="solo-item" type="button" id="calc-solo-item">📷 View photos &amp; specs</button>
@@ -1925,6 +1925,35 @@
       ],
       msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal: 100,000 pcs (1 x 40FT HC) at USD 0.45/pc CIF any seaport. Please send me the stock details, photos and the shipping schedule.",
       note:"Partial order OK: 1 × 20FT container (50,000 pcs) also available — message on WhatsApp for pricing. Prices and quantities are confirmed on WhatsApp before any order is placed."
+    },
+
+    {
+      id:"underwear",
+      cat:"Nonbrand Apparel · Underwear stocklot", cats:["nonbrand"],
+      title:"Korean Underwear Stocklot — Women's, Men's &amp; Kids'",
+      badge:"300,000 pcs",
+      price:"From USD 0.20", unit:"/ pc",
+      meta:"300,000 pcs · 2 × 20FT containers · 5,000 pcs USD 0.60 · 10,000 pcs USD 0.50 · 50,000 pcs USD 0.30 · 150,000+ pcs USD 0.20 /pc · CIF any seaport",
+      calc:true, calcModel:19, calcLabel:"🧮 Order &amp; Pay · Underwear",
+      buyLink:"?order=underwear",
+      poster:A+"unified-underwear.jpg",
+      photos:["d-uw-01","d-uw-02","d-uw-03","d-uw-04","d-uw-05","d-uw-06","d-uw-07","d-uw-08","d-uw-09","d-uw-10","d-uw-11","d-uw-12","d-uw-13","d-uw-14","d-uw-15","d-uw-16","d-uw-17","d-uw-18","d-uw-19"],
+      specs:[
+        ["Quantity","300,000 pcs total — 2 × 20FT containers (150,000 pcs each)"],
+        ["MOQ","5,000 pcs"],
+        ["5,000 pcs (MOQ)","USD 0.60 / pc — USD 3,000"],
+        ["10,000 pcs","USD 0.50 / pc — USD 5,000"],
+        ["50,000 pcs","USD 0.30 / pc — USD 15,000"],
+        ["150,000 pcs (1 × 20FT)","USD 0.20 / pc — USD 30,000"],
+        ["300,000 pcs (2 × 20FT)","USD 0.20 / pc — USD 60,000"],
+        ["Style mix","Women's, men's &amp; kids' — mixed styles and sizes, current stock"],
+        ["Packing","Poly-bagged, packed in export cartons"],
+        ["Shipping","CIF any seaport"],
+        ["Condition","Brand new stock · Korea"],
+        ["Origin","Ready to ship from Korea"]
+      ],
+      msg:"Hello, I am interested in your Korean Underwear Stocklot — 300,000 pcs (2 x 20FT containers), women's, men's and kids', CIF any seaport. Your tiers are 5,000 pcs at USD 0.60/pc, 10,000 pcs at USD 0.50, 50,000 pcs at USD 0.30 and 150,000+ pcs at USD 0.20. My quantity is: . Please send the style and size breakdown.",
+      note:"MOQ 5,000 pcs. 300,000 pcs in total across two 20FT containers (150,000 pcs each) — one container starts at the 150,000+ tier. Mixed styles and sizes; the current breakdown is confirmed from stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
@@ -2577,6 +2606,19 @@
   };
   PRODS.push(WATCHES);
   var WATCHES_IDX = PRODS.length - 1;
+  var UNDERWEAR = {
+    kind:"underwear",
+    name:"Korean Underwear Stocklot",
+    sub:"Women's, men's & kids' · 300,000 pcs · 2 × 20FT containers · MOQ 5,000 pcs · CIF any seaport",
+    moq:5000, max:300000, step:5000,
+    unit:"pc", unitShort:"pcs",
+    quick:[5000,10000,50000,150000],
+    tiers:[{min:5000,p:0.6},{min:10000,p:0.5},{min:50000,p:0.3},{min:150000,p:0.2}],
+    ladder:"5,000+ USD 0.60 · 10,000+ USD 0.50 · 50,000+ USD 0.30 · 150,000+ USD 0.20 /pc",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"underwear"
+  };
+  PRODS.push(UNDERWEAR);
+  var UNDERWEAR_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -3116,7 +3158,10 @@
     handbags:BAGS_IDX, handbag:BAGS_IDX, wallets:BAGS_IDX, bagorder:BAGS_IDX,
     watches:WATCHES_IDX, brandwatch:WATCHES_IDX, brandwatches:WATCHES_IDX,
     luxurywatch:WATCHES_IDX, luxurywatches:WATCHES_IDX, watchbrand:WATCHES_IDX,
-    watchbrands:WATCHES_IDX, watchesorder:WATCHES_IDX
+    watchbrands:WATCHES_IDX, watchesorder:WATCHES_IDX,
+    underwear:UNDERWEAR_IDX, underwears:UNDERWEAR_IDX, underwearstocklot:UNDERWEAR_IDX,
+    underwearorder:UNDERWEAR_IDX, lingerie:UNDERWEAR_IDX, panties:UNDERWEAR_IDX,
+    bras:UNDERWEAR_IDX, bra:UNDERWEAR_IDX
   };
   function keyOf(s){ return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
   var lastHitIdx = -1;
