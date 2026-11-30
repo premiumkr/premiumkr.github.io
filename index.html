@@ -113,6 +113,9 @@
     .head-cta .btn-ghost{display:none}
     .head-in{gap:10px}
     .head-cta{margin-left:auto}
+    .brand{flex:1 1 auto;min-width:0}
+    .brand-txt{overflow:hidden}
+    .brand-txt strong{display:block;overflow:hidden;text-overflow:ellipsis}
   }
   @media (max-width:420px){.brand-txt strong{font-size:12.5px;letter-spacing:.02em}}
   /* desktop header: keep brand, nav and CTAs on one line without overlap */
@@ -261,7 +264,8 @@
     .hotnews-pill .hn-teaser{font-size:12px}
     .hotnews-pill .hn-t-long{display:none}
     .hotnews-pill .hn-t-short{display:inline}
-    .hotnews-pill .hn-more{font-size:11px;padding-left:9px}
+    .hotnews-pill .hn-more{padding-left:9px}
+    .hotnews-pill #hotnews-more-txt{display:none}
   }
 
   .cm-sec{background:linear-gradient(180deg,#f7f9fc 0%,#edf2f8 100%);border-top:1px solid var(--line);scroll-margin-top:80px}
@@ -989,7 +993,7 @@
         <span class="hn-dot" aria-hidden="true"></span>
         <span class="hn-fire" aria-hidden="true">🔥</span>
         <span class="hn-label">HOT NEWS</span>
-        <span class="hn-teaser"><span class="hn-t hn-t-long">Broker Commission: up to USD 60,000 or 10%</span><span class="hn-t hn-t-short">Broker: USD 60,000 or 10%</span></span>
+        <span class="hn-teaser"><span class="hn-t hn-t-long">Broker Commission: up to USD 60,000 or 10%</span><span class="hn-t hn-t-short">Up to USD 60,000 or 10%</span></span>
         <span class="hn-more"><span id="hotnews-more-txt">Click for details</span><span class="hn-caret" aria-hidden="true">▾</span></span>
       </button>
     </div>
