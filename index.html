@@ -211,32 +211,54 @@
     .trust-grid{grid-template-columns:1fr 1fr;gap:8px}
   }
 
-  /* ---------- broker commission band + section ---------- */
-  .cm-hero{
-    position:relative;overflow:hidden;color:#241703;
-    background:linear-gradient(112deg,#f9e0ad 0%,#eebb62 42%,#dd9f31 78%,#cc8a1c 100%);
-    border-bottom:1px solid rgba(0,0,0,.16);
+  /* ---------- hot news trigger + broker commission section ---------- */
+  .hotnews{background:linear-gradient(180deg,#ffffff 0%,#eff4fa 100%);border-bottom:1px solid var(--line);padding:10px 0}
+  .hotnews-in{display:flex;align-items:center;justify-content:flex-end;gap:16px}
+  .hotnews-note{margin:0 auto 0 0;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .hotnews-pill{
+    position:relative;display:inline-flex;align-items:center;gap:10px;height:42px;max-width:100%;
+    padding:0 16px;border-radius:999px;cursor:pointer;
+    border:1px solid #f0d7a4;background:linear-gradient(180deg,#0d2537,#0a1826);color:#fff;
+    font-size:13px;font-weight:800;letter-spacing:.005em;
+    box-shadow:0 8px 20px rgba(10,24,38,.18);
+    animation:hnGlow 2.8s ease-in-out infinite;
+    transition:transform .16s ease,background .16s ease,border-color .16s ease;
   }
-  .cm-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 250px at 82% -40%,rgba(255,255,255,.55),transparent 72%)}
-  .cm-hero-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,40px);padding:clamp(15px,2.1vw,24px) 0;flex-wrap:wrap}
-  .cm-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:#5d3d05}
-  .cm-hero h2{margin:6px 0 0;font-size:clamp(20px,2.8vw,31px);line-height:1.1;letter-spacing:-.03em;font-weight:850}
-  .cm-hero h2 b{font-weight:900;white-space:nowrap}
-  .cm-hero h2 b.hl{background:#241703;color:#f8d18a;border-radius:9px;padding:.04em .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  .cm-hero p{margin:8px 0 0;max-width:68ch;font-size:clamp(12.4px,1.28vw,14px);line-height:1.5;color:#43300a;font-weight:600}
-  .cm-hero-cta{display:grid;gap:9px;justify-items:start}
-  .cm-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:999px;background:#0a1826;color:#fff;font-size:14.5px;font-weight:850;letter-spacing:.005em;text-decoration:none;white-space:nowrap;box-shadow:0 12px 26px rgba(10,24,38,.3);transition:transform .15s ease,box-shadow .15s ease}
-  .cm-btn:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(10,24,38,.38)}
-  .cm-btn:active{transform:none}
-  .cm-jump{font-size:12.5px;font-weight:800;color:#4a3208;text-decoration:none;border-bottom:1px solid rgba(74,50,8,.45);padding-bottom:1px}
-  .cm-jump:hover{color:#241703;border-bottom-color:#241703}
+  .hotnews-pill:hover{transform:translateY(-1px)}
+  .hotnews-pill:active{transform:none}
+  .hotnews-pill .hn-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#ff5a3c;animation:hnBlink 1.5s ease-in-out infinite}
+  .hotnews-pill .hn-fire{font-size:14px;line-height:1}
+  .hotnews-pill .hn-label{font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#ffcf7a;white-space:nowrap}
+  .hotnews-pill .hn-teaser{font-size:13px;font-weight:750;color:#e6eef7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .hotnews-pill .hn-t-short{display:none}
+  .hotnews-pill .hn-more{display:inline-flex;align-items:center;gap:6px;padding-left:11px;border-left:1px solid rgba(255,255,255,.18);font-size:11.5px;font-weight:850;color:#ffcf7a;white-space:nowrap}
+  .hotnews-pill .hn-caret{display:inline-block;font-size:10px;transition:transform .2s ease}
+  .hotnews-pill[aria-expanded="true"]{background:linear-gradient(180deg,#f2c272,#dc9d2c);border-color:#c9912a;box-shadow:0 8px 22px rgba(220,157,44,.32)}
+  .hotnews-pill[aria-expanded="true"] .hn-label,
+  .hotnews-pill[aria-expanded="true"] .hn-more{color:#5d3d05}
+  .hotnews-pill[aria-expanded="true"] .hn-teaser{color:#3a2a06}
+  .hotnews-pill[aria-expanded="true"] .hn-more{border-left-color:rgba(0,0,0,.18)}
+  .hotnews-pill[aria-expanded="true"] .hn-caret{transform:rotate(180deg)}
+  @keyframes hnBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.75)}}
+  @keyframes hnGlow{
+    0%,100%{box-shadow:0 8px 20px rgba(10,24,38,.18)}
+    50%{box-shadow:0 10px 30px rgba(233,176,74,.55)}
+  }
   @media (max-width:760px){
-    .cm-hero-cta{width:100%;justify-items:stretch}
-    .cm-btn{width:100%;height:48px;font-size:14px}
-    .cm-jump{text-align:center}
+    .hotnews{padding:8px 0}
+    .hotnews-note{display:none}
+    .hotnews-in{justify-content:stretch}
+    .hotnews-pill{width:100%;justify-content:center;height:auto;min-height:42px;padding:7px 14px;gap:8px}
+    .hotnews-pill .hn-teaser{font-size:12px}
+    .hotnews-pill .hn-t-long{display:none}
+    .hotnews-pill .hn-t-short{display:inline}
+    .hotnews-pill .hn-more{font-size:11px;padding-left:9px}
   }
 
-  .cm-sec{background:linear-gradient(180deg,#f7f9fc 0%,#edf2f8 100%);border-top:1px solid var(--line)}
+  .cm-sec{background:linear-gradient(180deg,#f7f9fc 0%,#edf2f8 100%);border-top:1px solid var(--line);scroll-margin-top:80px}
+  .cm-sec[hidden]{display:none}
+  .cm-sec.cm-open{animation:cmIn .3s ease both}
+  @keyframes cmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .cm-sec .sec-head{max-width:780px}
   .cm-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .cm-opt{position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.3vw,28px);overflow:hidden;box-shadow:0 10px 26px rgba(10,24,38,.05)}
@@ -909,19 +931,6 @@
 
 <main id="top">
 
-  <section class="cm-hero" aria-labelledby="cm-hero-title">
-    <div class="wrap cm-hero-in">
-      <div>
-        <span class="cm-kicker">🤝 Broker &amp; Introducer Program · Worldwide</span>
-        <h2 id="cm-hero-title">Earn up to <b class="hl">USD 60,000</b> + <b>10% agent commission</b></h2>
-        <p>Introduce a serious buyer for our 600,000-pc department store clearance — USD 10,000 of buyer benefit per 40FT HC container, up to USD 60,000 across 6 containers. Or take 10% on any confirmed stocklot order: apparel, denim, underwear, sneakers, watches, bags and smartphones.</p>
-      </div>
-      <div class="cm-hero-cta">
-        <a class="cm-btn" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20for%20the%206%20x%2040FT%20HC%20department%20store%20clearance%20%28600%2C000%20pcs%29%20and%20claim%20the%20broker%20commission%20%E2%80%94%20USD%204%2C500%20cash%20%2B%20USD%205%2C500%20gift%20per%20container%2C%20up%20to%20USD%2060%2C000%20for%20all%206%20containers.%0A%0AMy%20buyer%3A%20company%2C%20country%2C%20port%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">💬 Claim commission on WhatsApp</a>
-        <a class="cm-jump" href="#commission">See the full commission breakdown ↓</a>
-      </div>
-    </div>
-  </section>
 
   <section class="hero">
     <div class="wrap hero-grid">
@@ -964,7 +973,20 @@
     </div>
   </div>
 
-  <section class="section cm-sec" id="commission">
+  <div class="hotnews" id="hotnews">
+    <div class="wrap hotnews-in">
+      <p class="hotnews-note">Stocklot &amp; wholesale · photos &amp; prices below</p>
+      <button class="hotnews-pill" id="hotnews-toggle" type="button" aria-expanded="false" aria-controls="commission">
+        <span class="hn-dot" aria-hidden="true"></span>
+        <span class="hn-fire" aria-hidden="true">🔥</span>
+        <span class="hn-label">HOT NEWS</span>
+        <span class="hn-teaser"><span class="hn-t hn-t-long">Broker Commission: up to USD 60,000 or 10%</span><span class="hn-t hn-t-short">Broker: USD 60,000 or 10%</span></span>
+        <span class="hn-more"><span id="hotnews-more-txt">Click for details</span><span class="hn-caret" aria-hidden="true">▾</span></span>
+      </button>
+    </div>
+  </div>
+
+  <section class="section cm-sec" id="commission" hidden>
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Broker · Introducer commission</span>
@@ -3612,6 +3634,47 @@
     }
   });
   calcUpdate();
+})();
+
+/* ---------- HOT NEWS: compact blinking trigger -> collapsible commission block ---------- */
+(function(){
+  var sec = document.getElementById("commission");
+  var btn = document.getElementById("hotnews-toggle");
+  var moreTxt = document.getElementById("hotnews-more-txt");
+  if(!sec || !btn) return;
+  function setOpen(open, scroll){
+    sec.hidden = !open;
+    if(open){
+      sec.classList.remove("cm-open");
+      /* restart the entrance animation */
+      void sec.offsetWidth;
+      sec.classList.add("cm-open");
+      btn.setAttribute("aria-expanded","true");
+      if(moreTxt) moreTxt.textContent = "Hide details";
+    } else {
+      sec.classList.remove("cm-open");
+      btn.setAttribute("aria-expanded","false");
+      if(moreTxt) moreTxt.textContent = "Click for details";
+    }
+    if(open && scroll){
+      setTimeout(function(){
+        try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(err){ sec.scrollIntoView(); }
+      }, 80);
+    }
+  }
+  btn.addEventListener("click", function(){
+    setOpen(btn.getAttribute("aria-expanded") !== "true", true);
+  });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href="#commission"]') : null;
+    if(!a) return;
+    if(btn.getAttribute("aria-expanded") === "true") return;
+    e.preventDefault();
+    setOpen(true, true);
+    try { history.replaceState(null, "", "#commission"); } catch(err){}
+  });
+  if(String(location.hash || "") === "#commission") setOpen(true, false);
+  window.__openCommission = function(){ setOpen(true, true); };
 })();
 </script>
 </body>
