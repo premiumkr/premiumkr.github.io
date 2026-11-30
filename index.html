@@ -3134,6 +3134,7 @@
   var addrHint = document.getElementById("calc-addr-hint");
   var addrNote = document.getElementById("calc-addr-note");
   var shipEl = document.getElementById("calc-ship");
+  var calcPiBtn = document.getElementById("calc-pi");
   var waNudged = false;
   var ttWanted = false;
 
@@ -3755,6 +3756,7 @@
   var ordWa = document.getElementById("m-ord-wa");
   var ordTt = document.getElementById("m-ord-tt");
   var ordCopy = document.getElementById("m-ord-copy");
+  var mOrdPi = document.getElementById("m-ord-pi");
   var ordState = { it: null, list: [], idx: 0, qty: 0, quote: false };
 
   function ordMoney(n){
@@ -3971,8 +3973,6 @@
      Every order flow (item modal + Order & Pay calculator) can turn the chosen
      item & quantity into a printable PROFORMA INVOICE with the buyer's details,
      our bank information, and Send via WhatsApp / Email. */
-  var calcPiBtn = document.getElementById("calc-pi");
-  var mOrdPi = document.getElementById("m-ord-pi");
   var piEl = document.getElementById("pi");
   var piForm = document.getElementById("pi-form");
   var piSheet = document.getElementById("pi-sheet");
