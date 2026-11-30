@@ -3058,6 +3058,7 @@
     moq:100, max:200, step:100,
     unit:"pair", unitShort:"pairs",
     quick:[100,200],
+    quickLabels:["100 pairs · $35/pair","200 pairs · $30/pair"],
     tiers:[{min:100,p:35},{min:200,p:30}],
     ladder:"100 pairs USD 35 · 200 pairs (full lot) USD 30 /pair · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif",
@@ -3072,6 +3073,7 @@
     moq:30, max:30, step:1,
     unit:"bale", unitShort:"bales",
     quick:[30],
+    quickLabels:["30 bales · USD 12,000 full lot"],
     tiers:[{min:30,p:400}],
     ladder:"30 bales × 50 kg = 1,500 kg · USD 400 / bale · USD 12,000 total · full lot only",
     ship:"CIF any seaport", shipMode:"cif",
@@ -3141,7 +3143,7 @@
       +     '<button type="button" data-act="inc" aria-label="Increase ' + esc(p.name) + ' quantity">+</button>'
       +   '</div>'
       +   '<div class="tiers" role="group" aria-label="Quick quantity for ' + esc(p.name) + '">'
-      +     p.quick.map(function(q){ return '<button type="button" data-q="' + q + '">' + q.toLocaleString("en-US") + '</button>'; }).join("")
+      +     p.quick.map(function(q, qi){ return '<button type="button" data-q="' + q + '">' + ((p.quickLabels && p.quickLabels[qi]) || q.toLocaleString("en-US")) + '</button>'; }).join("")
       +   '</div>'
       +   '<div class="prow-sum"><span class="unit" data-unit>From ' + money(basePrice(p)) + ' / ' + p.unit + '</span><strong class="line" data-line>USD 0</strong></div>'
       + '</div>'
@@ -3786,9 +3788,10 @@
     var p = ordProd();
     var quick = st.quote ? [10, 50, 100] : (p.quick || [p.moq || 1]);
     var us = st.quote ? "pcs" : p.unitShort;
-    ordTiers.innerHTML = quick.map(function(q){
+    ordTiers.innerHTML = quick.map(function(q, qi){
       var u1 = st.quote ? "pc" : (q === 1 ? p.unit : us);
-      return '<button type="button" data-q="' + q + '">' + q.toLocaleString("en-US") + " " + u1 + '</button>';
+      var lab = (!st.quote && p.quickLabels && p.quickLabels[qi]) ? p.quickLabels[qi] : (q.toLocaleString("en-US") + " " + u1);
+      return '<button type="button" data-q="' + q + '">' + lab + '</button>';
     }).join("");
     if(ordShipEl) ordShipEl.textContent = st.quote ? "Price list on WhatsApp" : (p.ship || "");
     if(ordTt) ordTt.hidden = true;
