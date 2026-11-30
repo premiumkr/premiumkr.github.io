@@ -221,7 +221,7 @@
   }
 
   /* ---------- hot news trigger + broker commission section ---------- */
-  .hotnews{background:linear-gradient(180deg,#ffffff 0%,#eff4fa 100%);border-bottom:1px solid var(--line);padding:10px 0}
+  .hotnews{background:linear-gradient(180deg,#ffffff 0%,#eff4fa 100%);border-bottom:1px solid var(--line);padding:10px 0;scroll-margin-top:74px}
   .hotnews-in{display:flex;align-items:center;justify-content:flex-end;gap:16px}
   .hotnews-note{margin:0 auto 0 0;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
   .hotnews-pill{
@@ -3666,9 +3666,10 @@
       if(moreTxt) moreTxt.textContent = "Click for details";
     }
     if(open && scroll){
+      var bar = document.getElementById("hotnews") || sec;
       setTimeout(function(){
-        try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(err){ sec.scrollIntoView(); }
-      }, 80);
+        try { bar.scrollIntoView({behavior:"smooth", block:"start"}); } catch(err){ bar.scrollIntoView(); }
+      }, 60);
     }
   }
   btn.addEventListener("click", function(){
