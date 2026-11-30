@@ -941,6 +941,51 @@
   .newgrid .price small{font-size:12px;white-space:nowrap}
   @media (max-width:520px){.newgrid .price{font-size:clamp(22px,6vw,28px)}}
 
+  /* ---------- PINNED #1 FLAGSHIP (Smartphones) — always above NEW ARRIVALS ---------- */
+  .flag-sec{padding:24px 0 0}
+  .flag-wrap{
+    position:relative;display:grid;grid-template-columns:minmax(230px,330px) 1fr;
+    gap:clamp(16px,2.4vw,30px);align-items:stretch;padding:clamp(15px,2vw,20px);
+    border-radius:22px;border:1px solid #2b4c6a;color:#fff;overflow:hidden;
+    background:linear-gradient(140deg,#0a1826,#14304a 58%,#0a1826);
+    box-shadow:0 24px 52px rgba(10,24,38,.24);
+  }
+  .flag-wrap::after{
+    content:"";position:absolute;inset:-34% -12% auto auto;width:360px;height:360px;border-radius:50%;
+    background:radial-gradient(circle,rgba(233,176,74,.20),transparent 68%);pointer-events:none;
+  }
+  .flag-media{
+    position:relative;z-index:1;display:block;border-radius:16px;overflow:hidden;
+    background:#0c1f31;border:1px solid rgba(255,255,255,.13);
+  }
+  .flag-media img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform .4s ease}
+  .flag-media:hover img{transform:scale(1.02)}
+  .flag-pin{
+    position:absolute;top:11px;left:11px;z-index:2;display:inline-flex;align-items:center;gap:6px;
+    background:linear-gradient(180deg,#f6d79b,#e9b04a);color:#2a1b02;font-size:10px;font-weight:900;
+    letter-spacing:.11em;text-transform:uppercase;padding:6px 11px;border-radius:999px;
+    box-shadow:0 8px 18px rgba(233,176,74,.42);
+  }
+  .flag-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:9px;padding:3px 2px 1px}
+  .flag-body h2{margin:7px 0 0;font-size:clamp(21px,2.8vw,30px);line-height:1.14;letter-spacing:-.02em;color:#fff;font-weight:850}
+  .flag-sub{margin:0;font-size:13px;line-height:1.55;color:#a9bccd}
+  .flag-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 0}
+  .flag-price em{font-style:normal;flex:0 0 100%;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-soft)}
+  .flag-price b{font-size:clamp(27px,3.4vw,36px);font-weight:900;letter-spacing:-.04em;line-height:1;color:#fff}
+  .flag-price span{font-size:12.5px;font-weight:800;color:#c8d6e4}
+  .flag-models{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px}
+  .flag-models li{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;line-height:1.45;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+  .flag-models li b{font-weight:800;color:#fff;flex:0 0 auto}
+  .flag-models li span{color:#b9c9d9;text-align:right}
+  .flag-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+  .flag-actions .btn{flex:1 1 200px}
+  @media (max-width:760px){
+    .flag-wrap{grid-template-columns:1fr;gap:14px}
+    .flag-media img{max-height:400px}
+    .flag-models li{flex-direction:column;gap:3px}
+    .flag-models li span{text-align:left}
+  }
+
   /* NEW badge — subtle blink on the new-arrival cards */
   .new-flag{
     position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;
@@ -1186,6 +1231,35 @@
         <a class="btn btn-gold btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20found%20you%20through%20your%20broker%20commission%20page.%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">🤝 Start an introduction</a>
       </div>
       <p class="cm-note">Commission rates, the per-container split (USD 4,500 cash + up to USD 5,500 gift package) and the payment timing are confirmed in writing between us before the order. Gifts travel with the buyer's own container.</p>
+    </div>
+  </section>
+
+  <!-- PINNED #1 FLAGSHIP: Smartphones — always the first offer on the page, above NEW ARRIVALS -->
+  <section class="section flag-sec" id="flagship" aria-labelledby="flag-title">
+    <div class="wrap">
+      <div class="flag-wrap" id="flag-wrap">
+        <a class="flag-media" id="flag-media" href="?item=smartphones" aria-label="Smartphones — see the photos, specs and video for iPhone 18 / 17 / 16 Pro Max and Galaxy S26 / S25 Ultra">
+          <span class="flag-pin">📌 Pinned · #1 offer</span>
+          <img id="flag-img" src="assets/og-smartphones.jpg" alt="iPhone 18 / 17 / 16 Pro Max and Samsung Galaxy S26 / S25 Ultra boxes laid out in our Korea stock room" width="1200" height="900" fetchpriority="high" decoding="async">
+        </a>
+        <div class="flag-body">
+          <span class="new-eyebrow">Flagship · always first on this page</span>
+          <h2 id="flag-title">iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 1TB</h2>
+          <p class="flag-sub" id="flag-sub">1TB · brand new, factory sealed, global unlocked · tier 1–20+ pcs · DHL door delivery included</p>
+          <div class="flag-price"><em id="flag-from">Lowest bulk price</em><b id="flag-price">From USD 700</b><span id="flag-unit">/ pc · 20+ pcs</span></div>
+          <ul class="flag-models" id="flag-models">
+            <li><b>iPhone 18 Pro Max</b><span>1 pc USD 1,600 · 5 pcs USD 1,400/pc · 10 pcs USD 1,200/pc · 20 pcs USD 1,050/pc</span></li>
+            <li><b>iPhone 17 Pro Max</b><span>1 pc USD 1,300 · 5 pcs USD 1,100/pc · 10 pcs USD 950/pc · 20 pcs USD 850/pc</span></li>
+            <li><b>iPhone 16 Pro Max</b><span>1 pc USD 1,050 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc</span></li>
+            <li><b>Galaxy S26 Ultra</b><span>1 pc USD 1,100 · 5 pcs USD 1,000/pc · 10 pcs USD 900/pc · 20 pcs USD 800/pc</span></li>
+            <li><b>Galaxy S25 Ultra</b><span>1 pc USD 1,000 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc</span></li>
+          </ul>
+          <div class="flag-actions">
+            <a class="btn btn-gold btn-lg" href="?order=smartphones" data-buy-link>🧮 Order &amp; Pay · Smartphones</a>
+            <button class="btn btn-ghost btn-lg" type="button" id="flag-detail">📷 Photos, specs &amp; video</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1906,6 +1980,38 @@
   var A = "assets/";
   var ITEMS = [
     {
+      id:"smartphones",
+      cat:"Smartphone · iPhone &amp; Galaxy", cats:["smartphone"],
+      title:"iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 1TB",
+      badge:"5 models",
+      price:"From USD 700", unit:"/ pc",
+      buyLink:"?order=smartphones",
+      meta:"1TB · brand new, factory sealed, global unlocked · tier 1–20+ pcs · DHL door delivery included",
+      poster:A+"poster-smartphone-pricelist2.jpg",
+      photos:["d-phone-01","d-phone-02","d-phone-03","d-phone-04","d-phone-05","d-phone-06","d-phone-07","d-phone-08","d-phone-09","d-phone-10","d-phone-11","d-phone-12","d-phone-13","d-phone-14","d-phone-15","d-phone-16","d-phone-17","d-phone-18","d-galaxy-01","d-galaxy-02"],
+      videos:[
+        {src:A+"videos/vid-smartphone.mp4", poster:A+"videos/vid-smartphone-poster.jpg", cap:"iPhone 18 Pro &amp; 17 Pro — brand-new sealed boxes, shot in our stock room"},
+        {src:A+"videos/vid-smartphone-02.mp4", poster:A+"videos/vid-smartphone-02-poster.jpg", cap:"Galaxy S25 Ultra — brand-new sealed boxes laid out in our stock room"},
+        {src:A+"videos/vid-smartphone-03.mp4", poster:A+"videos/vid-smartphone-03-poster.jpg", cap:"iPhone 18 Pro Max — sealed boxes stacked for packing, filmed on our stock floor"}
+      ],
+      specs:[
+        ["iPhone 18 Pro Max","1 pc USD 1,600 · 5 pcs USD 1,400/pc · 10 pcs USD 1,200/pc · 20 pcs USD 1,050/pc"],
+        ["iPhone 17 Pro Max","1 pc USD 1,300 · 5 pcs USD 1,100/pc · 10 pcs USD 950/pc · 20 pcs USD 850/pc"],
+        ["iPhone 16 Pro Max","1 pc USD 1,050 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc"],
+        ["Galaxy S26 Ultra","1 pc USD 1,100 · 5 pcs USD 1,000/pc · 10 pcs USD 900/pc · 20 pcs USD 800/pc"],
+        ["Galaxy S25 Ultra","1 pc USD 1,000 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc"],
+        ["Storage","All models 1TB · brand new, factory sealed, global unlocked"],
+        ["Shipping","DHL Express Worldwide · door delivery included"],
+        ["Bulk","Better prices above 20 pcs — ask on WhatsApp"],
+        ["Test order","1 unit available as a test order"],
+        ["Payment","100% in advance, USD T/T"]
+      ],
+      ordModels:[0,1,2,3,4],
+      msg:"Hello, I am interested in your 1TB smartphone wholesale price list (iPhone 18 / 17 / 16 Pro Max, Galaxy S26 / S25 Ultra). The model and quantity I need is: . Please confirm the unit price for that tier and the DHL door delivery cost to my country.",
+      note:"Every model is 1TB, brand new, factory sealed and global unlocked. Prices are per piece in USD and include DHL Express door delivery. A 1-unit test order is available — use the 🧮 Order &amp; Pay Calculator for a live total.",
+      calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
+    },
+    {
       id:"football-shoes",
       cat:"Football boots · Nike &amp; Adidas", cats:["football"], isNew:true,
       title:"Nike &amp; Adidas Football Shoes — 1,000 pairs",
@@ -2022,34 +2128,6 @@
       ],
       msg:"Hello, I am interested in the Korean sanitary pads (Made in Korea — Secretday, Yejimiin Organit, SOFY, Rael). Your offer: 150,000 pcs in 30 bales × 50 kg = 1,500 kg, USD 0.08/pc (USD 400 per 50 kg bale), USD 12,000 total, CIF any seaport, full lot only. Please confirm the current brand mix and the shipment schedule.",
       note:"Full lot only (no split) · 30 bales × 50 kg = 1,500 kg · USD 12,000 total CIF any seaport. Issue a Proforma Invoice from the order panel for the full bank details."
-    },
-    {
-      id:"smartphones",
-      cat:"Smartphone · iPhone &amp; Galaxy", cats:["smartphone"],
-      title:"iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 1TB",
-      badge:"5 models",
-      price:"From USD 700", unit:"/ pc",
-      buyLink:"?order=smartphones",
-      meta:"1TB · brand new, factory sealed, global unlocked · tier 1–20+ pcs · DHL door delivery included",
-      poster:A+"poster-smartphone-pricelist2.jpg",
-      photos:["d-phone-01","d-phone-02","d-phone-03","d-phone-04","d-phone-05","d-phone-06","d-phone-07","d-phone-08","d-phone-09","d-phone-10","d-phone-11","d-phone-12","d-galaxy-01","d-galaxy-02"],
-      videos:[{src:A+"videos/vid-smartphone.mp4", poster:A+"videos/vid-smartphone-poster.jpg", cap:"iPhone 18 Pro &amp; 17 Pro — brand-new sealed boxes, shot in our stock room"}],
-      specs:[
-        ["iPhone 18 Pro Max","1 pc USD 1,600 · 5 pcs USD 1,400/pc · 10 pcs USD 1,200/pc · 20 pcs USD 1,050/pc"],
-        ["iPhone 17 Pro Max","1 pc USD 1,300 · 5 pcs USD 1,100/pc · 10 pcs USD 950/pc · 20 pcs USD 850/pc"],
-        ["iPhone 16 Pro Max","1 pc USD 1,050 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc"],
-        ["Galaxy S26 Ultra","1 pc USD 1,100 · 5 pcs USD 1,000/pc · 10 pcs USD 900/pc · 20 pcs USD 800/pc"],
-        ["Galaxy S25 Ultra","1 pc USD 1,000 · 5 pcs USD 900/pc · 10 pcs USD 800/pc · 20 pcs USD 700/pc"],
-        ["Storage","All models 1TB · brand new, factory sealed, global unlocked"],
-        ["Shipping","DHL Express Worldwide · door delivery included"],
-        ["Bulk","Better prices above 20 pcs — ask on WhatsApp"],
-        ["Test order","1 unit available as a test order"],
-        ["Payment","100% in advance, USD T/T"]
-      ],
-      ordModels:[0,1,2,3,4],
-      msg:"Hello, I am interested in your 1TB smartphone wholesale price list (iPhone 18 / 17 / 16 Pro Max, Galaxy S26 / S25 Ultra). The model and quantity I need is: . Please confirm the unit price for that tier and the DHL door delivery cost to my country.",
-      note:"Every model is 1TB, brand new, factory sealed and global unlocked. Prices are per piece in USD and include DHL Express door delivery. A 1-unit test order is available — use the 🧮 Order &amp; Pay Calculator for a live total.",
-      calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
     },
 
     {
@@ -2249,7 +2327,7 @@
       calc:true, calcModel:18, calcLabel:"🧮 Order &amp; Pay · Brand Watches",
       buyLink:"?order=brand-watches",
       poster:A+"d-watch-br-01.jpg",
-      photos:["d-watch-br-01","d-watch-br-02","d-watch-br-03","d-watch-br-04","d-watch-br-05","d-watch-br-06","d-watch-br-07","d-watch-br-08","d-watch-br-09","d-watch-br-10","d-watch-br-11","d-watch-br-12","d-watch-br-13","d-watch-br-14","d-watch-br-15","d-watch-br-16"],
+      photos:["d-watch-br-01","d-watch-br-02","d-watch-br-03","d-watch-br-04","d-watch-br-05","d-watch-br-06","d-watch-br-07","d-watch-br-08","d-watch-br-09","d-watch-br-10","d-watch-br-11","d-watch-br-12","d-watch-br-13","d-watch-br-14","d-watch-br-15","d-watch-br-16","d-watch-br-17","d-watch-br-18","d-watch-br-19","d-watch-br-20"],
       specs:[
         ["MOQ · unit price","1 pc — USD 280 / pc"],
         ["2 pcs","USD 250 / pc — 2 pcs = USD 500"],
@@ -2304,7 +2382,7 @@
       calc:true, calcModel:9, calcLabel:"🧮 Order &amp; Pay · Polo",
       buyLink:"?order=polo",
       poster:A+"poster-polo2.jpg",
-      photos:["d-polo-01","d-polo-02","d-polo-03","d-polo-04","d-polo-05","d-polo-06","d-polo-07","d-polo-08","d-polo-09","d-polo-10","d-polo-11","d-polo-12","d-polo-13","d-polo-14","d-polo-15","d-polo-16","d-polo-17","d-polo-18"],
+      photos:["d-polo-01","d-polo-02","d-polo-03","d-polo-04","d-polo-05","d-polo-06","d-polo-07","d-polo-08","d-polo-09","d-polo-10","d-polo-11","d-polo-12","d-polo-13","d-polo-14","d-polo-15","d-polo-16","d-polo-17","d-polo-18","d-polo-19","d-polo-20","d-polo-21","d-polo-22","d-polo-23","d-polo-24","d-polo-25","d-polo-26","d-polo-27","d-polo-28","d-polo-29","d-polo-30","d-polo-31"],
       videos:[{src:A+"videos/vid-luxury-tees.mp4", poster:A+"videos/vid-luxury-tees-poster.jpg", cap:"Gucci · Chanel · Balenciaga · Burberry tees and polos laid out on the stock table"}],
       specs:[
         ["MOQ · unit price","100 pcs — USD 15 / pc · 100 pcs = USD 1,500"],
@@ -2762,6 +2840,37 @@
   }
   bindCardGrid(grid);
   if(newGrid) bindCardGrid(newGrid);
+
+  /* ---------- pinned #1 flagship: Smartphones is always the first offer on the page ---------- */
+  var flagWrap = document.getElementById("flag-wrap");
+  if(flagWrap){
+    var flagIdx = -1;
+    for(var fi = 0; fi < ITEMS.length; fi++){ if(ITEMS[fi].id === "smartphones"){ flagIdx = fi; break; } }
+    if(flagIdx > -1){
+      var flagIt = ITEMS[flagIdx];
+      flagWrap.setAttribute("data-i", flagIdx);
+      var fEl = function(id){ return document.getElementById(id); };
+      if(fEl("flag-title")) fEl("flag-title").innerHTML = flagIt.title;
+      if(fEl("flag-sub") && flagIt.meta) fEl("flag-sub").innerHTML = flagIt.meta;
+      if(fEl("flag-from")) fEl("flag-from").innerHTML = flagIt.fromLabel || "Lowest bulk price";
+      if(fEl("flag-price")) fEl("flag-price").innerHTML = flagIt.price;
+      if(fEl("flag-models") && flagIt.specs){
+        var flagRows = flagIt.specs.filter(function(r){ return /iPhone|Galaxy/.test(r[0]); });
+        if(flagRows.length){
+          fEl("flag-models").innerHTML = flagRows.map(function(r){
+            return '<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>';
+          }).join("");
+        }
+      }
+      var flagMedia = fEl("flag-media");
+      if(flagMedia){
+        if(flagIt.buyLink) flagMedia.setAttribute("href", "?item=" + flagIt.id);
+        flagMedia.addEventListener("click", function(e){ e.preventDefault(); openItem(flagIdx); });
+      }
+      bindCardGrid(flagWrap);
+      if(fEl("flag-detail")) fEl("flag-detail").addEventListener("click", function(){ openItem(flagIdx); });
+    }
+  }
 
   mThumbs.addEventListener("click", function(e){
     var b = e.target.closest(".thumb");
