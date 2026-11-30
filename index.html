@@ -477,6 +477,12 @@
   .foot-nav a{color:#b9c8d7;text-decoration:none}
   .foot-nav a:hover{color:#fff;text-decoration:underline}
   .foot-rule{height:1px;background:rgba(255,255,255,.08);margin:22px 0 16px}
+  .foot-addr{display:grid;grid-template-columns:1.35fr 1fr;gap:16px 28px;margin:20px 0 0}
+  .foot-addr span{display:block;font-size:10.5px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#7f93a8;margin-bottom:6px}
+  .foot-addr p{margin:0;font-size:13px;line-height:1.62;color:#c3d2e0}
+  .foot-addr a{color:#e9c782;text-decoration:none}
+  .foot-addr a:hover{text-decoration:underline}
+  @media (max-width:720px){.foot-addr{grid-template-columns:1fr}}
   .foot small{display:block;font-size:11.5px;line-height:1.7;color:#76899c}
 
   /* ---------- mobile bar ---------- */
@@ -910,8 +916,130 @@
     .panel-actions .btn-ch{order:2}
     .specs li{grid-template-columns:104px 1fr}
   }
+  /* ---------- NEW ARRIVALS spotlight (right under the HOT NEWS bar) ---------- */
+  .new-sec{padding:30px 0 10px}
+  .new-wrap{
+    position:relative;border-radius:22px;padding:clamp(18px,2.4vw,26px);
+    background:linear-gradient(150deg,#0a1826,#12293c 62%,#0a1826);
+    border:1px solid #1d3a53;box-shadow:0 22px 46px rgba(10,24,38,.20);
+    overflow:hidden;
+  }
+  .new-wrap::after{
+    content:"";position:absolute;inset:-40% -10% auto auto;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(233,176,74,.22),transparent 68%);pointer-events:none;
+  }
+  .new-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px;position:relative;z-index:1}
+  .new-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
+  .new-eyebrow::before{content:"";width:18px;height:2px;background:var(--gold)}
+  .new-head h2{margin:9px 0 0;font-size:clamp(23px,3.3vw,32px);line-height:1.1;letter-spacing:-.02em;color:#fff;font-weight:850}
+  .new-head p{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:#a9bccd;max-width:62ch}
+  .new-head .btn{flex:0 0 auto}
+  .newgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:20px;position:relative;z-index:1}
+  @media (max-width:520px){.newgrid{grid-template-columns:1fr;gap:14px}}
+  .newgrid .card{box-shadow:0 16px 34px rgba(3,10,18,.28)}
+
+  /* NEW badge — subtle blink on the new-arrival cards */
+  .new-flag{
+    position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+    background:linear-gradient(180deg,#f6d79b,#e9b04a);color:#2a1b02;
+    font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(233,176,74,.45);
+    animation:newblink 1.9s ease-in-out infinite;
+  }
+  .new-flag::before{content:"";width:6px;height:6px;border-radius:50%;background:#2a1b02;opacity:.85}
+  @keyframes newblink{
+    0%,100%{opacity:1;box-shadow:0 6px 16px rgba(233,176,74,.45)}
+    50%{opacity:.55;box-shadow:0 6px 26px rgba(233,176,74,.80)}
+  }
+  .card.is-new{border-color:#e9c782}
+  .card.is-new .card-media::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 0 2px rgba(233,176,74,.55);
+  }
+
+  /* ---------- Proforma Invoice (PI) generator ---------- */
+  .btn-pi{background:linear-gradient(180deg,#22364d,#12283c);color:#fff;border-color:#12283c}
+  .btn-pi:hover{background:linear-gradient(180deg,#2a4159,#17324a)}
+  .pi-cta{margin:12px 0 0}
+  .calc-pi-note{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted-2);text-align:center}
+  .pi{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:20px;background:rgba(6,15,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .pi[aria-hidden="true"]{display:none}
+  .pi-panel{position:relative;width:min(880px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 30px 70px rgba(4,12,22,.4)}
+  .pi-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 20px 14px;background:#0a1826;color:#fff}
+  .pi-head .kicker{display:block;font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+  .pi-head h3{margin:7px 0 0;font-size:19px;line-height:1.2;letter-spacing:-.015em}
+  .pi-head p{margin:7px 0 0;font-size:12.5px;line-height:1.5;color:#a9bccd}
+  .pi-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer}
+  .pi-body{padding:18px 20px 22px}
+  .pi-form .dhl-grid label span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d6f84}
+  .pi-form .dhl-grid input{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;font-size:14px;color:var(--ink)}
+  .pi-form .dhl-grid input:focus{border-color:#9ab4d4;background:#fff;outline:none}
+  .pi-form input.is-missing{border-color:#e2401c;background:#fff5f2}
+  .pi-sum{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:13px 15px}
+  .pi-sum b{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#6b7c90;margin-bottom:8px}
+  .pi-sum ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+  .pi-sum li{font-size:13px;line-height:1.5;color:#33475e}
+  .pi-sum .tot{margin-top:9px;padding-top:9px;border-top:1px dashed #d5dee8;font-size:15px;font-weight:900;color:#0a1826}
+
+  /* the printable sheet itself — modelled on the user's own PI */
+  #pi-sheet{background:#fff;color:#111;font-family:"Helvetica Neue",Arial,"Liberation Sans",sans-serif;padding:6px 4px 0}
+  .pis-title{margin:2px 0 0;text-align:center;font-size:27px;font-weight:800;letter-spacing:.02em;color:#0b0b0b}
+  .pis-rule{height:2px;background:#1a1a1a;margin:12px 0 0}
+  .pis-rule.thin{height:1px;background:#c9c9c9;margin:10px 0 0}
+  .pis-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 0;font-size:13.5px;color:#111}
+  .pis-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 0}
+  .pis-col h4{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:13.5px;font-weight:800;color:#1c3d63}
+  .pis-col h4::after{content:"";flex:1;height:1px;background:#c3c3c3}
+  .pis-col p{margin:0;font-size:13px;line-height:1.62;color:#161616}
+  .pis-col p i{font-style:normal;color:#3d3d3d}
+  .pis-sect{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px 0 8px}
+  .pis-sect b{font-size:13.5px;font-weight:800;color:#1c3d63;white-space:nowrap}
+  .pis-sect::before,.pis-sect::after{content:"";flex:1;height:1px;background:#c3c3c3}
+  table.pis-tbl{width:100%;border-collapse:collapse;font-size:13px}
+  table.pis-tbl th,table.pis-tbl td{border:1px solid #b9b9b9;padding:8px 9px;text-align:left;vertical-align:top}
+  table.pis-tbl th{background:#f1f1f1;font-weight:800;color:#111;font-size:12.5px}
+  table.pis-tbl td.num,table.pis-tbl th.num{text-align:right;white-space:nowrap}
+  .pis-total{margin:12px 0 0;text-align:center;font-size:17px;font-weight:800;color:#0b0b0b}
+  .pis-block{margin:16px 0 0}
+  .pis-block h4{display:flex;align-items:center;gap:10px;margin:0 0 7px;font-size:13.5px;font-weight:800;color:#1c3d63}
+  .pis-block h4::after{content:"";flex:1;height:1px;background:#c3c3c3}
+  .pis-block p{margin:0;font-size:13px;line-height:1.6;color:#141414}
+  .pis-sign{margin:26px 0 6px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:30px;letter-spacing:.01em;color:#0b2b52}
+  .pi-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+  .pi-actions .btn{flex:1 1 200px}
+  .btn-print{background:#0a1826;color:#fff}
+  .btn-print:hover{background:#14293c}
+  .btn-mail{background:#fff;border-color:#cdd7e3;color:#0a1826}
+  .pi-again{margin:12px 0 0;text-align:center}
+  .pi-again button{background:none;border:0;color:#5d6f84;font-size:12.5px;text-decoration:underline;cursor:pointer}
+
+  @media (max-width:560px){
+    .pis-cols{grid-template-columns:1fr;gap:14px}
+    .pis-title{font-size:22px}
+    table.pis-tbl{font-size:11.5px}
+    table.pis-tbl th,table.pis-tbl td{padding:6px}
+    .pi-actions .btn{flex:1 1 100%}
+  }
+
+  /* print: ONLY the PI sheet, one clean A4 page */
+  @page{size:A4;margin:14mm}
+  @media print{
+    html,body{background:#fff !important;margin:0 !important;padding:0 !important;overflow:visible !important;height:auto !important}
+    body *{visibility:hidden !important}
+    #pi-sheet,#pi-sheet *{visibility:visible !important}
+    #pi-sheet{position:absolute !important;left:0 !important;top:0 !important;width:100% !important;padding:0 !important;margin:0 !important}
+    .pi{position:static !important;display:block !important;padding:0 !important;background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;overflow:visible !important}
+    .pi-panel{width:100% !important;max-height:none !important;overflow:visible !important;box-shadow:none !important;border-radius:0 !important;background:#fff !important}
+    .pi-head,.pi-actions,.pi-again,.no-print{display:none !important;visibility:hidden !important}
+    .pi-body{padding:0 !important}
+    #pi-form{display:none !important}
+    .pis-title{font-size:22px}
+    table.pis-tbl{page-break-inside:avoid}
+    .pis-sign{margin-top:20px}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+    .new-flag{animation:none}
   }
 </style>
 </head>
@@ -979,7 +1107,7 @@
 
   <div class="strip">
     <div class="wrap strip-in">
-      <div class="stat"><b id="stat-offers">15</b><span>Live offers</span></div>
+      <div class="stat"><b id="stat-offers">18</b><span>Live offers</span></div>
       <div class="stat"><b>600,000</b><span>Pcs apparel stock</span></div>
       <div class="stat"><b>1 pc</b><span>MOQ from</span></div>
       <div class="stat"><b>KR → 🌍</b><span>Seaport or DHL</span></div>
@@ -1025,15 +1153,15 @@
           <span class="cm-tag">Option B · Any product</span>
           <h3>10% Introducer Commission</h3>
           <p class="cm-amount">10%</p>
-          <p class="cm-sub">of the confirmed order value, on any of our 16 stocklot offers</p>
+          <p class="cm-sub">of the confirmed order value, on any of our 18 stocklot offers</p>
           <ul class="cm-list">
-            <li>Underwear, denim, sneakers, slippers, jerseys, polo, Moncler, The North Face, brand bags, brand watches, dress shoes, AirPods, Apple Watch, smartphones and mega apparel</li>
+            <li>HOKA running shoes, Korean sanitary pads, underwear, denim, sneakers, slippers, jerseys, polo, Moncler, The North Face, brand bags, brand watches, dress shoes, AirPods, Apple Watch, smartphones and mega apparel</li>
             <li>5,000 pairs of sneakers at USD 9 = USD 45,000 → <b>USD 4,500 to you</b></li>
             <li>150,000 pcs underwear at USD 0.20 = USD 30,000 → <b>USD 3,000 to you</b></li>
             <li>20 smartphones at USD 700 = USD 14,000 → <b>USD 1,400 to you</b></li>
           </ul>
           <a class="btn btn-wa btn-block btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%2010%25%20introducer%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">💬 Introduce a buyer on WhatsApp</a>
-          <a class="cm-opt-link" href="#catalog">Browse the 16 offers below →</a>
+          <a class="cm-opt-link" href="#catalog">Browse the 18 offers below →</a>
         </article>
       </div>
       <ol class="cm-steps">
@@ -1049,6 +1177,23 @@
         <a class="btn btn-gold btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20found%20you%20through%20your%20broker%20commission%20page.%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">🤝 Start an introduction</a>
       </div>
       <p class="cm-note">Commission rates, the per-container split (USD 4,500 cash + up to USD 5,500 gift package) and the payment timing are confirmed in writing between us before the order. Gifts travel with the buyer's own container.</p>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS: today's fresh stock, always at the top of the product area -->
+  <section class="section new-sec" id="new-arrivals" aria-labelledby="new-title">
+    <div class="wrap">
+      <div class="new-wrap">
+        <div class="new-head">
+          <div>
+            <span class="new-eyebrow">Just landed · Korea stock</span>
+            <h2 id="new-title">✨ NEW ARRIVALS</h2>
+            <p>Today's fresh lots — photo-verified in our warehouse and ready to load. Same prices and same order buttons as the full catalog below.</p>
+          </div>
+          <a class="btn btn-gold" href="#catalog">See all offers</a>
+        </div>
+        <div class="newgrid" id="new-grid"></div>
+      </div>
     </div>
   </section>
 
@@ -1475,6 +1620,16 @@
         <a href="https://t.me/kyent21korea" target="_blank" rel="noopener">Telegram Channel</a>
       </nav>
     </div>
+    <div class="foot-addr">
+      <div>
+        <span>Warehouse &amp; office</span>
+        <p>51-5, 8 Mudle-ro, Chowol-eup, Gwangju-si, Gyeonggi-do, Republic of Korea</p>
+      </div>
+      <div>
+        <span>Mobile &amp; WhatsApp</span>
+        <p><a href="https://wa.me/821094697255" target="_blank" rel="noopener">+82 10-9469-7255</a> · <a href="https://wa.me/821092457255" target="_blank" rel="noopener">+82 10-9245-7255</a><br><a href="mailto:kyent21@gmail.com">kyent21@gmail.com</a></p>
+      </div>
+    </div>
     <div class="foot-rule"></div>
     <small>© 2026 Premium Korea Export · Apparel, footwear and smartphone stocklot from Korea.<br>
     All prices in USD and subject to stock availability at the time of order. Photos show our actual stock. Shipping terms are confirmed in writing before shipment.</small>
@@ -1546,6 +1701,8 @@
             </div>
             <p class="calc-note">Payment is 100% in advance in USD. Send the transfer slip on WhatsApp and we issue the invoice and load your order.</p>
           </div>
+          <button class="btn btn-pi btn-block pi-cta" id="m-ord-pi" type="button" disabled>🧾 Generate Proforma Invoice (PI)</button>
+          <p class="calc-pi-note">Buyer details go onto a printable PROFORMA INVOICE with our bank information.</p>
         </div>
         <div class="promo" id="m-promo" hidden></div>
         <ul class="specs" id="m-specs"></ul>
@@ -1621,6 +1778,8 @@
           </div>
           <p class="dhl-hint" id="calc-addr-hint" hidden></p>
         </div>
+        <button class="btn btn-pi btn-block pi-cta" id="calc-pi" type="button" disabled>🧾 Generate Proforma Invoice (PI)</button>
+        <p class="calc-pi-note">Opens the PI form — Country, State / City, Address &amp; Zip, Tel / WhatsApp, Buyer Name / Company and Email, then print or send it.</p>
         <button class="btn btn-pay btn-block" id="calc-pay" type="button" disabled>💳 Pay</button>
         <div class="calc-tt" id="calc-tt" hidden>
           <b>T/T bank transfer details</b>
@@ -1695,6 +1854,38 @@
   </div>
 </div>
 
+<!-- Proforma Invoice (PI) generator -->
+<div class="pi" id="pi" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pi-title">
+  <div class="pi-panel">
+    <div class="pi-head">
+      <div>
+        <span class="kicker">Buyer document · auto-generated</span>
+        <h3 id="pi-title">🧾 Proforma Invoice (PI)</h3>
+        <p>Enter the buyer's details — we build the invoice with the product, price, delivery and payment terms and our bank information. Print it, or send it on WhatsApp / email.</p>
+      </div>
+      <button class="pi-x" type="button" data-pi-close aria-label="Close the proforma invoice">✕</button>
+    </div>
+    <div class="pi-body">
+      <form class="pi-form" id="pi-form" novalidate>
+        <div class="dhl-grid">
+          <label><span>Country *</span><input type="text" name="country" data-req="1" placeholder="United Arab Emirates" autocomplete="country-name" maxlength="60"></label>
+          <label><span>State / City *</span><input type="text" name="statecity" data-req="1" placeholder="Dubai" autocomplete="address-level2" maxlength="80"></label>
+          <label class="span2"><span>Address &amp; Zip Code *</span><input type="text" name="address" data-req="1" placeholder="Street, building, area, P.O. box / zip code" autocomplete="street-address" maxlength="160"></label>
+          <label><span>Tel / WhatsApp *</span><input type="tel" name="tel" data-req="1" placeholder="+971 50 123 4567" autocomplete="tel" inputmode="tel" maxlength="30"></label>
+          <label><span>Buyer Name / Company *</span><input type="text" name="name" data-req="1" placeholder="Company or buyer name" autocomplete="organization" maxlength="90"></label>
+          <label class="span2"><span>Email *</span><input type="email" name="email" data-req="1" placeholder="buyer@company.com" autocomplete="email" maxlength="90"></label>
+        </div>
+        <div class="pi-sum" id="pi-sum"></div>
+        <p class="dhl-hint" id="pi-hint" hidden></p>
+        <div class="pi-actions">
+          <button class="btn btn-pi btn-block" type="submit">🧾 Generate Proforma Invoice</button>
+        </div>
+      </form>
+      <div id="pi-sheet" hidden></div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1705,6 +1896,58 @@
 
   var A = "assets/";
   var ITEMS = [
+    {
+      id:"hoka-running",
+      cat:"Running · HOKA", cats:["running"], isNew:true,
+      title:"HOKA Marathon Running Shoes — 200 pairs",
+      badge:"200 pairs",
+      price:"From USD 30", unit:"/ pair",
+      fromLabel:"Lowest bulk price",
+      meta:"200 pairs · assorted colourways · 100 pairs USD 35 · 200 pairs USD 30 /pair · CIF any seaport",
+      calc:true, calcModel:20, calcLabel:"🧮 Order &amp; Pay · HOKA",
+      buyLink:"?order=hoka-running",
+      poster:A+"unified-hoka-running.jpg",
+      photos:["d-hoka-01","d-hoka-02","d-hoka-03","d-hoka-04","d-hoka-05","d-hoka-06","d-hoka-07","d-hoka-08","d-hoka-09","d-hoka-10","d-hoka-11","d-hoka-12","d-hoka-13"],
+      specs:[
+        ["Models","HOKA marathon &amp; road running shoes — thick-cushion Bondi / Clifton style"],
+        ["Available stock","200 pairs · assorted colourways (13 colourways photographed)"],
+        ["100 pairs","USD 35 / pair — 100 pairs = USD 3,500"],
+        ["200 pairs (full lot)","USD 30 / pair — 200 pairs = USD 6,000"],
+        ["Sizes","EU 38–46 · mixed size run"],
+        ["Packing","Individual shoe boxes, packed in export cartons"],
+        ["Shipping","CIF any seaport"],
+        ["Condition","Brand new · Korea stock"],
+        ["Payment","100% in advance, USD T/T"]
+      ],
+      msg:"Hello, I am interested in the HOKA marathon running shoes (200 pairs available, assorted colourways). Your price tiers: 100 pairs at USD 35/pair (100 pairs = USD 3,500) and 200 pairs at USD 30/pair (200 pairs = USD 6,000), CIF any seaport. My quantity is: . Please send the colour and size breakdown and photos of the current stock.",
+      note:"200 pairs available · 100 pairs USD 35 / pair · 200 pairs (full lot) USD 30 / pair · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
+    },
+
+    {
+      id:"sanitary-pads",
+      cat:"Daily goods · Made in Korea", cats:["pads"], isNew:true,
+      title:"Korean Sanitary Pads — Made in Korea",
+      badge:"30 bales · 1,500 kg",
+      price:"USD 12,000", unit:"/ full lot",
+      fromLabel:"Full lot price · CIF",
+      meta:"Full lot only · 30 bales × 50 kg = 1,500 kg · 1 × 20FT · USD 400 / bale · CIF any seaport",
+      calc:true, calcModel:21, calcLabel:"🧮 Order &amp; Pay · Sanitary Pads",
+      buyLink:"?order=sanitary-pads",
+      poster:A+"unified-sanitary-pads.jpg",
+      photos:["d-pads-01","d-pads-02","d-pads-03","d-pads-04","d-pads-05","d-pads-06","d-pads-07","d-pads-08"],
+      specs:[
+        ["Origin","Made in Korea"],
+        ["Brands in stock","Secretday · Yejimiin Organit · SOFY · Rael — 100% organic cotton cover"],
+        ["Packing &amp; quantity","30 bales × 50 kg = 1,500 kg total (1 × 20FT container)"],
+        ["Terms","Full lot only — no split"],
+        ["Unit price","USD 400 / 50 kg bale · USD 8.00 / kg"],
+        ["Total","USD 12,000 total — CIF any seaport"],
+        ["Condition","Brand new, genuine Korean stock"],
+        ["Payment","100% in advance, USD T/T"]
+      ],
+      msg:"Hello, I am interested in the Korean sanitary pads (Made in Korea — Secretday, Yejimiin Organit, SOFY, Rael). Your offer: 30 bales × 50 kg = 1,500 kg, USD 400 per 50 kg bale (USD 8.00/kg), USD 12,000 total, CIF any seaport, full lot only. Please confirm the current brand mix and the shipment schedule.",
+      note:"Full lot only (no split) · 30 bales × 50 kg = 1,500 kg · USD 12,000 total CIF any seaport. Issue a Proforma Invoice from the order panel for the full bank details."
+    },
     {
       id:"smartphones",
       cat:"Smartphone · iPhone &amp; Galaxy", cats:["smartphone"],
@@ -2186,9 +2429,11 @@
   ];
 
   var grid = document.getElementById("grid");
+  var newGrid = document.getElementById("new-grid");
+  var NEW_IDS = ["hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
-  var cardHTML = ITEMS.map(function(it,i){
+  function cardFor(it, i){
     var n = it.photos ? it.photos.length : 0;
     var cats = it.cats.join(" ");
     var open = 'role="button" tabindex="0" data-i="'+i+'" data-cat="'+cats+'" aria-label="'+it.title.replace(/&amp;/g,"and")+(it.custom ? ' — open the business proposal form' : ' — view photos and order')+'"';
@@ -2214,8 +2459,9 @@
         + '</article>';
     }
     var priced = /USD/.test(it.price);
-    return '<article class="card" '+open+'>'
+    return '<article class="card'+(it.isNew ? ' is-new' : '')+'" '+open+'>'
       + '<div class="card-media">'
+      +   (it.isNew ? '<span class="new-flag">New</span>' : '')
       +   (it.hot ? '<span class="hot-flag">Hot deal</span>' : '')
       +   '<img class="ph" src="'+A+'unified-'+it.id+'.jpg" alt="'+it.title.replace(/&amp;/g,"and")+(it.profit ? ' — offer sheet with the buyer profit' : ' — offer sheet with the lowest bulk price')+'" loading="lazy" width="1080" height="1350" decoding="async">'
       + '</div>'
@@ -2227,18 +2473,26 @@
       +   '<div class="card-foot">'
       +     (it.profit
               ? '<span class="price price-profit"><em class="from">Your profit</em>'+it.profit+'</span>'
-              : '<span class="price">'+(priced ? '<em class="from">Lowest bulk price</em>' : '')+it.price+'<small> '+it.unit+'</small></span>')
+              : '<span class="price">'+(priced ? '<em class="from">'+(it.fromLabel || 'Lowest bulk price')+'</em>' : '')+it.price+'<small> '+it.unit+'</small></span>')
       +     (it.profit ? '' : '<span class="hint">Details →</span>')
       +   '</div>'
       + '</div>'
       + '</article>';
-  }).join("");
-  grid.innerHTML = cardHTML;
+  }
+  grid.innerHTML = ITEMS.map(cardFor).join("");
+  if(newGrid){
+    newGrid.innerHTML = NEW_IDS.map(function(id){
+      var k = itemIndexById(id);
+      return k < 0 ? "" : cardFor(ITEMS[k], k);
+    }).join("");
+  }
   document.getElementById("stat-offers").textContent = String(ITEMS.filter(function(it){ return !it.custom; }).length);
 
   // ---- category filters ----
   var CATS = [
     {key:"all", label:"All"},
+    {key:"running", label:"👟 HOKA Running"},
+    {key:"pads", label:"🧴 Korean Sanitary Pads"},
     {key:"hot", label:"🔥 Today Hot Promotion", hot:true},
     {key:"smartphone", label:"Smartphone"},
     {key:"others", label:"Apple Watch & Audio"},
@@ -2387,40 +2641,44 @@
     if(!silent) ovShut();
   }
 
-  grid.addEventListener("click", function(e){
-    var buy = e.target.closest("[data-buy-link]");
-    if(buy){
-      var host = buy.closest("[data-i]");
-      var bidx = host ? Number(host.getAttribute("data-i")) : -1;
-      var bit = ITEMS[bidx];
-      if(bit){
-        if(bit.promo){ if(e.preventDefault) e.preventDefault(); openPromo(); return; }
-        var blist = prodListFor(bit);
-        if(e.preventDefault) e.preventDefault();
-        if(blist.length){ openCalcSolo(blist, bidx); return; }
-        openItem(bidx);
+  function bindCardGrid(el){
+    el.addEventListener("click", function(e){
+      var buy = e.target.closest("[data-buy-link]");
+      if(buy){
+        var host = buy.closest("[data-i]");
+        var bidx = host ? Number(host.getAttribute("data-i")) : -1;
+        var bit = ITEMS[bidx];
+        if(bit){
+          if(bit.promo){ if(e.preventDefault) e.preventDefault(); openPromo(); return; }
+          var blist = prodListFor(bit);
+          if(e.preventDefault) e.preventDefault();
+          if(blist.length){ openCalcSolo(blist, bidx); return; }
+          openItem(bidx);
+          return;
+        }
         return;
       }
-      return;
-    }
-    var card = e.target.closest(".card");
-    if(!card) return;
-    var idx = Number(card.dataset.i);
-    if(ITEMS[idx].custom){ if(ITEMS[idx].proposal){ openProposal(); } return; }
-    openItem(idx);
-  });
-  grid.addEventListener("keydown", function(e){
-    if(e.target.closest && e.target.closest("[data-buy-link]")){ return; }
-    if(e.key === "Enter" || e.key === " "){
       var card = e.target.closest(".card");
-      if(card){
-        e.preventDefault();
-        var idx = Number(card.dataset.i);
-        if(ITEMS[idx].custom){ if(ITEMS[idx].proposal){ openProposal(); } else { window.open(wa(ITEMS[idx].msg), "_blank", "noopener"); } return; }
-        openItem(idx);
+      if(!card) return;
+      var idx = Number(card.dataset.i);
+      if(ITEMS[idx].custom){ if(ITEMS[idx].proposal){ openProposal(); } return; }
+      openItem(idx);
+    });
+    el.addEventListener("keydown", function(e){
+      if(e.target.closest && e.target.closest("[data-buy-link]")){ return; }
+      if(e.key === "Enter" || e.key === " "){
+        var card = e.target.closest(".card");
+        if(card){
+          e.preventDefault();
+          var idx = Number(card.dataset.i);
+          if(ITEMS[idx].custom){ if(ITEMS[idx].proposal){ openProposal(); } else { window.open(wa(ITEMS[idx].msg), "_blank", "noopener"); } return; }
+          openItem(idx);
+        }
       }
-    }
-  });
+    });
+  }
+  bindCardGrid(grid);
+  if(newGrid) bindCardGrid(newGrid);
 
   mThumbs.addEventListener("click", function(e){
     var b = e.target.closest(".thumb");
@@ -2432,6 +2690,7 @@
   });
 
   document.addEventListener("keydown", function(e){
+    if(piEl && piEl.getAttribute("aria-hidden") === "false") return;
     if(modal.getAttribute("aria-hidden") === "false"){
       if(e.key === "Escape"){ closeModal(); }
       else if(e.key === "ArrowRight"){ setSlide(gi+1); }
@@ -2560,6 +2819,12 @@
     else if(n === "calc") closeCalc(true);
     else if(n === "proposal") closeProposal(true);
     else if(n === "promo") closePromo(true);
+    else if(n === "pi"){
+      hidePI();
+      var par = piParent;
+      piParent = null;
+      if(par) ovOpen(par);
+    }
     else if(n === "lightbox") lbClose(true);
   });
   document.addEventListener("keydown", function(e){
@@ -2783,6 +3048,34 @@
   };
   PRODS.push(UNDERWEAR);
   var UNDERWEAR_IDX = PRODS.length - 1;
+  var HOKA = {
+    kind:"hoka",
+    name:"HOKA Marathon Running Shoes",
+    sub:"Brand new · assorted colourways · EU 38–46 · 200 pairs · CIF any seaport",
+    moq:100, max:200, step:100,
+    unit:"pair", unitShort:"pairs",
+    quick:[100,200],
+    tiers:[{min:100,p:35},{min:200,p:30}],
+    ladder:"100 pairs USD 35 · 200 pairs (full lot) USD 30 /pair · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif",
+    piSpec:"Marathon / road running · assorted colourways · EU 38–46"
+  };
+  PRODS.push(HOKA);
+  var HOKA_IDX = PRODS.length - 1;
+  var PADS = {
+    kind:"pads",
+    name:"Korean Sanitary Pads (Made in Korea)",
+    sub:"Made in Korea · 30 bales × 50 kg = 1,500 kg · full lot only · CIF any seaport",
+    moq:30, max:30, step:1,
+    unit:"bale", unitShort:"bales",
+    quick:[30],
+    tiers:[{min:30,p:400}],
+    ladder:"30 bales × 50 kg = 1,500 kg · USD 400 / bale · USD 12,000 total · full lot only",
+    ship:"CIF any seaport", shipMode:"cif",
+    piSpec:"Made in Korea · 30 bales × 50 kg = 1,500 kg · 1 × 20FT · full lot only"
+  };
+  PRODS.push(PADS);
+  var PADS_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -2858,7 +3151,7 @@
   var rowEls = [].slice.call(rowsEl.querySelectorAll(".prow"));
 
   function calcUpdate(){
-    var total = 0, dhl = 0, pairs = 0, cifPcs = 0, intl = 0, lines = [], cifBits = [];
+    var total = 0, dhl = 0, pairs = 0, cifPcs = 0, intl = 0, lines = [], cifBits = [], items = [];
     rowEls.forEach(function(row, i){
       var p = PRODS[i];
       var q = Math.max(0, Math.min(p.max, parseInt(QTY[i] || 0, 10) || 0));
@@ -2883,7 +3176,9 @@
       if(q > 0 && !belowMoq){
         total += line;
         lines.push("• " + p.name + (isLot(p) ? "" : " 1TB") + " — " + q.toLocaleString("en-US") + " " + p.unitShort + " × " + money(u) + "/" + p.unit + " = " + money(line) + (p.ship ? " · " + p.ship : ""));
-        if(p.shipMode === "cif"){ if(p.unitShort === "pairs"){ pairs += q; } else { cifPcs += q; cifBits.push((p.cifLabel || (p.kind === "polo" ? "polo" : "jersey")) + " " + q.toLocaleString("en-US") + (q === 1 ? " pc" : " pcs")); } } else if(p.shipMode === "intl"){ intl += q; } else { dhl += q; }
+        items.push({desc:p.name + (isLot(p) ? "" : " 1TB"), spec:piSpecOf(p), qty:q.toLocaleString("en-US") + " " + p.unitShort, unitPrice:u, unit:p.unit, amount:line, shipMode:p.shipMode || "dhl"});
+        var uLabel = p.unitShort === "bales" ? (q === 1 ? " bale" : " bales") : (q === 1 ? " pc" : " pcs");
+        if(p.shipMode === "cif"){ if(p.unitShort === "pairs"){ pairs += q; } else { cifPcs += q; cifBits.push((p.cifLabel || (p.kind === "polo" ? "polo" : p.kind === "hoka" ? "running shoes" : p.kind === "pads" ? "sanitary pads" : "jersey")) + " " + q.toLocaleString("en-US") + uLabel); } } else if(p.shipMode === "intl"){ intl += q; } else { dhl += q; }
       }
     });
     totalEl.textContent = money(total);
@@ -2905,7 +3200,8 @@
         : "Enter your delivery address for Proforma Invoice & shipment.";
     }
     payBtn.disabled = total <= 0;
-    lastOrder = {total: total, lines: lines, count: dhl, pairs: pairs, cif: cifPcs, intl: intl};
+    lastOrder = {total: total, lines: lines, items: items, count: dhl, pairs: pairs, cif: cifPcs, intl: intl};
+    if(calcPiBtn) calcPiBtn.disabled = total <= 0;
     if(total <= 0){ ttEl.hidden = true; }
     else if(ttWanted){ ttEl.hidden = false; }
     if(!ttEl.hidden){ setOrderLink(); }
@@ -3326,7 +3622,13 @@
     watchbrands:WATCHES_IDX, watchesorder:WATCHES_IDX,
     underwear:UNDERWEAR_IDX, underwears:UNDERWEAR_IDX, underwearstocklot:UNDERWEAR_IDX,
     underwearorder:UNDERWEAR_IDX, lingerie:UNDERWEAR_IDX, panties:UNDERWEAR_IDX,
-    bras:UNDERWEAR_IDX, bra:UNDERWEAR_IDX
+    bras:UNDERWEAR_IDX, bra:UNDERWEAR_IDX,
+    hoka:HOKA_IDX, hokas:HOKA_IDX, hokarunning:HOKA_IDX, hokashoes:HOKA_IDX,
+    hokamarathon:HOKA_IDX, running:HOKA_IDX, runningshoes:HOKA_IDX, marathon:HOKA_IDX,
+    hokaorder:HOKA_IDX,
+    sanitarypads:PADS_IDX, sanitarypad:PADS_IDX, pads:PADS_IDX, pad:PADS_IDX,
+    sanitary:PADS_IDX, sanitarynapkins:PADS_IDX, napkins:PADS_IDX, koreanpads:PADS_IDX,
+    padsorder:PADS_IDX
   };
   function keyOf(s){ return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
   var lastHitIdx = -1;
@@ -3522,6 +3824,7 @@
       btns[b].setAttribute("aria-pressed", Number(btns[b].getAttribute("data-q")) === q ? "true" : "false");
     }
     if(ordPay) ordPay.disabled = !(q > 0);
+    if(mOrdPi) mOrdPi.disabled = !(q > 0);
     if(ordWa) ordWa.href = wa(ordMessage());
   }
   function ordMessage(){
@@ -3637,6 +3940,7 @@
   });
   document.addEventListener("keydown", function(e){
     if(calcEl.getAttribute("aria-hidden") !== "false") return;
+    if(piEl && piEl.getAttribute("aria-hidden") === "false") return;
     if(e.key === "Escape"){ closeCalc(); }
     else if(e.key === "Tab"){
       var f = calcEl.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])');
@@ -3646,6 +3950,275 @@
       else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
     }
   });
+  /* ================= Proforma Invoice (PI) generator =================
+     Every order flow (item modal + Order & Pay calculator) can turn the chosen
+     item & quantity into a printable PROFORMA INVOICE with the buyer's details,
+     our bank information, and Send via WhatsApp / Email. */
+  var calcPiBtn = document.getElementById("calc-pi");
+  var mOrdPi = document.getElementById("m-ord-pi");
+  var piEl = document.getElementById("pi");
+  var piForm = document.getElementById("pi-form");
+  var piSheet = document.getElementById("pi-sheet");
+  var piSum = document.getElementById("pi-sum");
+  var piHint = document.getElementById("pi-hint");
+  var piAgain = document.getElementById("pi-again");
+  var piState = { items: [], total: 0, buyer: null, contract: "", date: "" };
+  var piParent = null;
+  var piBuyer = {};
+  var PI_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function piDateStr(d){ return d.getDate() + " " + PI_MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+  function piContractNo(d){
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
+    for(var i = 0; i < 4; i++){ r += chars.charAt(Math.floor(Math.random() * chars.length)); }
+    return "KY-" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + r;
+  }
+  function piSpecOf(p){ return String((p && (p.piSpec || p.sub)) || "").replace(/&amp;/g, "&"); }
+  function piShipLabel(mode){
+    if(mode === "dhl") return "DHL Express";
+    if(mode === "intl") return "DHL Express (international shipping included)";
+    return "CIF Seaport";
+  }
+  function piShipSummary(items){
+    var dhl = false, cif = false;
+    items.forEach(function(l){ if(l.shipMode === "cif") cif = true; else dhl = true; });
+    if(dhl && cif) return "DHL Express for phones, watches, AirPods & small lots · CIF Seaport for bulk and container lots";
+    return cif ? "CIF Seaport" : "DHL Express";
+  }
+  function usd2(n){
+    return "USD " + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function usdTotal(n){
+    var v = Math.round(Number(n) * 100) / 100;
+    var dec = Math.abs(v - Math.round(v)) < 0.005 ? 0 : 2;
+    return "USD " + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  function piBuyerFromForm(){
+    var b = {};
+    [].forEach.call(piForm.querySelectorAll("input"), function(el){
+      b[el.name] = String(el.value || "").replace(/\s+/g, " ").trim();
+    });
+    return b;
+  }
+  function piFillForm(b){
+    [].forEach.call(piForm.querySelectorAll("input"), function(el){
+      var v = b && b[el.name] ? b[el.name] : "";
+      el.value = v;
+      el.classList.remove("is-missing");
+    });
+    if(piHint) piHint.hidden = true;
+  }
+  function piPrefillFromCalc(){
+    var v = {};
+    addrEls.forEach(function(el){ v[el.getAttribute("data-label")] = addrValue(el); });
+    function join(parts){ return parts.filter(function(s){ return !!s; }).join(", "); }
+    return {
+      country: v["Country"] || "",
+      statecity: join([v["State"], v["City"]]),
+      address: join([v["Street"], v["Zip code"]]),
+      tel: v["Tel no"] || "",
+      name: v["Name"] || "",
+      email: v["Email"] || ""
+    };
+  }
+  function piSumHTML(){
+    var rows = piState.items.map(function(l){
+      return "<li>• " + esc(l.desc) + " — " + esc(l.qty) + " × " + usd2(l.unitPrice) + "/" + esc(l.unit) + " = <b>" + usdTotal(l.amount) + "</b></li>";
+    }).join("");
+    return "<b>This invoice covers</b><ul>" + rows + "</ul><div class=\"tot\">Total Amount: " + usdTotal(piState.total) + " · " + esc(piShipSummary(piState.items)) + "</div>";
+  }
+  function piSheetHTML(){
+    var b = piState.buyer || {};
+    var rows = piState.items.map(function(l){
+      return "<tr><td>" + esc(l.desc) + "</td><td>" + esc(l.spec) + "</td><td class=\"num\">" + esc(l.qty) + "</td><td class=\"num\">" + usd2(l.unitPrice) + "</td><td class=\"num\"><b>" + usdTotal(l.amount) + "</b></td></tr>";
+    }).join("");
+    var where = (b.statecity ? b.statecity + ", " : "") + (b.country || "");
+    return ''
+      + '<h2 class="pis-title">PROFORMA INVOICE</h2>'
+      + '<div class="pis-rule"></div>'
+      + '<div class="pis-meta"><span>Contract No.: ' + esc(piState.contract) + '</span><span>Invoice Date: ' + esc(piState.date) + '</span></div>'
+      + '<div class="pis-cols">'
+      +   '<div class="pis-col"><h4>Supplier</h4><p>KY INTERNATIONAL<br>51-5, 8 Mudle Rd, Chowol-eup<br>Gwangju City, Gyeonggi-do<br>Republic of Korea</p></div>'
+      +   '<div class="pis-col"><h4>Buyer</h4><p>'
+      +     'Country: ' + esc(b.country || "-") + '<br>'
+      +     'State / City: ' + esc(b.statecity || "-") + '<br>'
+      +     'Address &amp; Zip: ' + esc(b.address || "-") + '<br>'
+      +     'Tel: ' + esc(b.tel || "-") + '<br>'
+      +     'Name / Company: ' + esc(b.name || "-") + '<br>'
+      +     'Email: ' + esc(b.email || "-")
+      +   '</p></div>'
+      + '</div>'
+      + '<div class="pis-sect"><b>Product Specification</b></div>'
+      + '<table class="pis-tbl"><thead><tr><th>Description</th><th>Spec / Packing</th><th class="num">Qty</th><th class="num">Unit Price</th><th class="num">Amount</th></tr></thead>'
+      + '<tbody>' + rows + '</tbody></table>'
+      + '<p class="pis-total">Total Amount: ' + usdTotal(piState.total) + '</p>'
+      + '<div class="pis-rule thin"></div>'
+      + '<div class="pis-block"><h4>Delivery Terms</h4><p>Delivery to: ' + esc(where || "-") + '<br>Shipping Method: ' + esc(piShipSummary(piState.items)) + '</p></div>'
+      + '<div class="pis-block"><h4>Payment Terms</h4><p>Payment Method: T/T (Telegraphic Transfer)<br>Payment: In Advance</p></div>'
+      + '<div class="pis-block"><h4>Bank Information</h4><p>'
+      +   'Bank Name: HANA BANK (Mokdong Nam Branch)<br>'
+      +   'SWIFT Code: KOEXKRSE<br>'
+      +   'Account No.: 245-910002-44138<br>'
+      +   'Beneficiary: KY INTERNATIONAL<br>'
+      +   'Bank Address: 381 Mokdongseo-ro, Yangcheon-gu, Seoul, Republic of Korea<br>'
+      +   'Tel: +82-2-2648-0235'
+      + '</p></div>'
+      + '<div class="pis-sign">KY International</div>'
+      + '<div class="pi-actions no-print">'
+      +   '<button class="btn btn-print" id="pi-print" type="button">🖨 Save PDF / Print</button>'
+      +   '<a class="btn btn-wa" id="pi-wa" href="#" target="_blank" rel="noopener">💬 Send via WhatsApp</a>'
+      +   '<a class="btn btn-mail" id="pi-mail" href="#">✉️ Send via Email</a>'
+      + '</div>'
+      + '<p class="pi-again no-print"><button type="button" id="pi-edit">← Change buyer details</button></p>';
+  }
+  function piText(){
+    var b = piState.buyer || {};
+    var where = (b.statecity ? b.statecity + ", " : "") + (b.country || "");
+    var L = [];
+    L.push("PROFORMA INVOICE");
+    L.push("Contract No.: " + piState.contract);
+    L.push("Invoice Date: " + piState.date);
+    L.push("");
+    L.push("SUPPLIER");
+    L.push("KY INTERNATIONAL");
+    L.push("51-5, 8 Mudle Rd, Chowol-eup");
+    L.push("Gwangju City, Gyeonggi-do");
+    L.push("Republic of Korea");
+    L.push("");
+    L.push("BUYER");
+    L.push("Country: " + (b.country || "-"));
+    L.push("State / City: " + (b.statecity || "-"));
+    L.push("Address & Zip: " + (b.address || "-"));
+    L.push("Tel: " + (b.tel || "-"));
+    L.push("Name / Company: " + (b.name || "-"));
+    L.push("Email: " + (b.email || "-"));
+    L.push("");
+    L.push("PRODUCT SPECIFICATION");
+    piState.items.forEach(function(l){
+      L.push("• " + l.desc + " | " + l.spec + " | " + l.qty + " | " + usd2(l.unitPrice) + " / " + l.unit + " | " + usdTotal(l.amount));
+    });
+    L.push("Total Amount: " + usdTotal(piState.total));
+    L.push("");
+    L.push("Delivery to: " + (where || "-"));
+    L.push("Shipping Method: " + piShipSummary(piState.items));
+    L.push("Payment Method: T/T (Telegraphic Transfer) — In Advance");
+    L.push("");
+    L.push("BANK INFORMATION");
+    L.push("Bank Name: HANA BANK (Mokdong Nam Branch)");
+    L.push("SWIFT Code: KOEXKRSE");
+    L.push("Account No.: 245-910002-44138");
+    L.push("Beneficiary: KY INTERNATIONAL");
+    L.push("Bank Address: 381 Mokdongseo-ro, Yangcheon-gu, Seoul, Republic of Korea");
+    L.push("Tel: +82-2-2648-0235");
+    L.push("");
+    L.push("KY International");
+    return L.join("\n");
+  }
+  function piShowSheet(){
+    piSheet.innerHTML = piSheetHTML();
+    piSheet.hidden = false;
+    piForm.hidden = true;
+    var t = piText();
+    var wa = document.getElementById("pi-wa");
+    var mail = document.getElementById("pi-mail");
+    var pr = document.getElementById("pi-print");
+    var ed = document.getElementById("pi-edit");
+    if(wa) wa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
+    if(mail) mail.href = "mailto:kyent21@gmail.com?subject=" + encodeURIComponent("Proforma Invoice " + piState.contract + " — " + (piState.buyer.name || "")) + "&body=" + encodeURIComponent(t);
+    if(pr) pr.addEventListener("click", function(){ try { window.print(); } catch(err){} });
+    if(ed) ed.addEventListener("click", function(){ piSheet.hidden = true; piForm.hidden = false; piAgain.hidden = true; });
+    if(piAgain) piAgain.hidden = false;
+    if(piSheet.scrollIntoView){ try { piSheet.scrollIntoView({ block: "start" }); } catch(err){} }
+  }
+  function openPI(ctx, parentName){
+    if(!ctx || !ctx.items || !ctx.items.length || !(ctx.total > 0)) return;
+    piState.items = ctx.items.slice();
+    piState.total = ctx.total;
+    var pre = ctx.prefill || piBuyer || {};
+    var merged = {};
+    ["country","statecity","address","tel","name","email"].forEach(function(k){
+      merged[k] = (pre[k] && String(pre[k]).trim()) || (piBuyer[k] || "");
+    });
+    piFillForm(merged);
+    piSum.innerHTML = piSumHTML();
+    piForm.hidden = false;
+    piSheet.hidden = true;
+    piSheet.innerHTML = "";
+    if(piAgain) piAgain.hidden = true;
+    piParent = parentName || null;
+    piEl.setAttribute("aria-hidden", "false");
+    ovOpen("pi");
+    var f = piForm.querySelector("input");
+    if(f) setTimeout(function(){ try { f.focus({ preventScroll: true }); } catch(err){ f.focus(); } }, 160);
+  }
+  function hidePI(){
+    if(piEl.getAttribute("aria-hidden") !== "false") return;
+    piEl.setAttribute("aria-hidden", "true");
+    piSheet.hidden = true;
+    piForm.hidden = false;
+    if(piAgain) piAgain.hidden = true;
+  }
+  function closePI(silent){
+    if(piEl.getAttribute("aria-hidden") !== "false") return;
+    hidePI();
+    if(silent) return;
+    var par = piParent;
+    piParent = null;
+    if(par) ovOpen(par);
+    else ovShut();
+  }
+
+  if(piEl){
+    piEl.addEventListener("click", function(e){ if(e.target.closest("[data-pi-close]") || e.target === piEl) closePI(); });
+    piForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var b = piBuyerFromForm();
+      var missing = 0;
+      [].forEach.call(piForm.querySelectorAll("input"), function(el){
+        var req = el.getAttribute("data-req") === "1";
+        var empty = !b[el.name];
+        el.classList.toggle("is-missing", req && empty);
+        if(req && empty) missing++;
+      });
+      if(missing > 0){
+        if(piHint){ piHint.textContent = "Fill in the buyer details marked with * — they go onto the invoice."; piHint.hidden = false; }
+        var first = piForm.querySelector("input.is-missing");
+        if(first) first.focus({ preventScroll: true });
+        return;
+      }
+      if(piHint) piHint.hidden = true;
+      piBuyer = b;
+      piState.buyer = b;
+      var now = new Date();
+      piState.contract = piContractNo(now);
+      piState.date = piDateStr(now);
+      piShowSheet();
+    });
+    document.addEventListener("keydown", function(e){
+      if(piEl.getAttribute("aria-hidden") !== "false") return;
+      if(e.key === "Escape"){ e.preventDefault(); closePI(); }
+    });
+  }
+  if(calcPiBtn) calcPiBtn.addEventListener("click", function(){
+    if(!(lastOrder.total > 0)) return;
+    openPI({
+      items: lastOrder.items || [],
+      total: lastOrder.total,
+      prefill: piPrefillFromCalc()
+    }, "calc");
+  });
+  if(mOrdPi) mOrdPi.addEventListener("click", function(){
+    var st = ordState, p = ordProd();
+    if(!st.it || !p || !(st.qty > 0)) return;
+    var u = unitFor(p, st.qty);
+    openPI({
+      items: [{desc:p.name, spec:piSpecOf(p), qty:st.qty.toLocaleString("en-US") + " " + p.unitShort, unitPrice:u, unit:p.unit, amount:st.qty * u, shipMode:p.shipMode || "dhl"}],
+      total: st.qty * u
+    }, "item");
+  });
+
   calcUpdate();
 })();
 
