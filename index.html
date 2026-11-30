@@ -2481,10 +2481,13 @@
   }
   grid.innerHTML = ITEMS.map(cardFor).join("");
   if(newGrid){
-    newGrid.innerHTML = NEW_IDS.map(function(id){
-      var k = itemIndexById(id);
-      return k < 0 ? "" : cardFor(ITEMS[k], k);
-    }).join("");
+    var newCards = [];
+    for(var nid = 0; nid < NEW_IDS.length; nid++){
+      for(var ni = 0; ni < ITEMS.length; ni++){
+        if(ITEMS[ni].id === NEW_IDS[nid]){ newCards.push(cardFor(ITEMS[ni], ni)); break; }
+      }
+    }
+    newGrid.innerHTML = newCards.join("");
   }
   document.getElementById("stat-offers").textContent = String(ITEMS.filter(function(it){ return !it.custom; }).length);
 
