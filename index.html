@@ -115,6 +115,15 @@
     .head-cta{margin-left:auto}
   }
   @media (max-width:420px){.brand-txt strong{font-size:12.5px;letter-spacing:.02em}}
+  /* desktop header: keep brand, nav and CTAs on one line without overlap */
+  @media (min-width:1241px){
+    .head-in{gap:12px}
+    .brand-txt strong{font-size:13.2px;letter-spacing:.03em}
+    .brand-txt small{font-size:10px;letter-spacing:.11em}
+    .head-nav{gap:3px}
+    .head-nav a{padding:9px 9px;font-size:13px}
+    .head-cta .btn{padding:0 13px;font-size:12.5px}
+  }
 
   /* ---------- hero ---------- */
   .hero{
