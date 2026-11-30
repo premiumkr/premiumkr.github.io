@@ -1934,11 +1934,11 @@
     {
       id:"sanitary-pads",
       cat:"Daily goods · Made in Korea", cats:["pads"], isNew:true,
-      title:"Korean Sanitary Pads — Made in Korea",
-      badge:"30 bales · 1,500 kg",
+      title:"Korean Sanitary Pads — 150,000 pcs · Made in Korea",
+      badge:"150,000 pcs · 1,500 kg",
       price:"USD 12,000", unit:"/ lot",
       fromLabel:"Full lot price · CIF",
-      meta:"Full lot only · 30 bales × 50 kg = 1,500 kg · 1 × 20FT · USD 400 / bale · CIF any seaport",
+      meta:"150,000 pcs · 30 bales (1,500 kg) · USD 12,000 full lot (USD 0.08/pc) · 1 × 20FT · CIF any seaport",
       calc:true, calcModel:21, calcLabel:"🧮 Order &amp; Pay · Sanitary Pads",
       buyLink:"?order=sanitary-pads",
       poster:A+"unified-sanitary-pads.jpg",
@@ -1946,14 +1946,14 @@
       specs:[
         ["Origin","Made in Korea"],
         ["Brands in stock","Secretday · Yejimiin Organit · SOFY · Rael — 100% organic cotton cover"],
-        ["Packing &amp; quantity","30 bales × 50 kg = 1,500 kg total (1 × 20FT container)"],
+        ["Quantity","150,000 pcs · 30 bales × 50 kg = 1,500 kg total (1 × 20FT container)"],
         ["Terms","Full lot only — no split"],
-        ["Unit price","USD 400 / 50 kg bale · USD 8.00 / kg"],
+        ["Unit price","USD 0.08 / pc · USD 400 / 50 kg bale · USD 8.00 / kg"],
         ["Total","USD 12,000 total — CIF any seaport"],
         ["Condition","Brand new, genuine Korean stock"],
         ["Payment","100% in advance, USD T/T"]
       ],
-      msg:"Hello, I am interested in the Korean sanitary pads (Made in Korea — Secretday, Yejimiin Organit, SOFY, Rael). Your offer: 30 bales × 50 kg = 1,500 kg, USD 400 per 50 kg bale (USD 8.00/kg), USD 12,000 total, CIF any seaport, full lot only. Please confirm the current brand mix and the shipment schedule.",
+      msg:"Hello, I am interested in the Korean sanitary pads (Made in Korea — Secretday, Yejimiin Organit, SOFY, Rael). Your offer: 150,000 pcs in 30 bales × 50 kg = 1,500 kg, USD 0.08/pc (USD 400 per 50 kg bale), USD 12,000 total, CIF any seaport, full lot only. Please confirm the current brand mix and the shipment schedule.",
       note:"Full lot only (no split) · 30 bales × 50 kg = 1,500 kg · USD 12,000 total CIF any seaport. Issue a Proforma Invoice from the order panel for the full bank details."
     },
     {
@@ -3079,15 +3079,16 @@
   var PADS = {
     kind:"pads",
     name:"Korean Sanitary Pads (Made in Korea)",
-    sub:"Made in Korea · 30 bales × 50 kg = 1,500 kg · full lot only · CIF any seaport",
+    sub:"150,000 pcs · 30 bales × 50 kg = 1,500 kg · USD 12,000 full lot · USD 0.08 / pc · CIF any seaport",
     moq:30, max:30, step:1,
     unit:"bale", unitShort:"bales",
     quick:[30],
     quickLabels:["30 bales · USD 12,000 full lot"],
     tiers:[{min:30,p:400}],
-    ladder:"30 bales × 50 kg = 1,500 kg · USD 400 / bale · USD 12,000 total · full lot only",
+    ladder:"150,000 pcs (30 bales × 50 kg = 1,500 kg) · USD 0.08 / pc · USD 400 / bale · USD 12,000 total · full lot only",
     ship:"CIF any seaport", shipMode:"cif",
-    piSpec:"Made in Korea · 30 bales × 50 kg = 1,500 kg · 1 × 20FT · full lot only"
+    piSpec:"150,000 pcs · 30 bales × 50 kg = 1,500 kg · 1 × 20FT · Made in Korea · full lot only",
+    pi:{qty:"150,000 pcs (30 bales / 1,500 kg)", unitPrice:0.08, unit:"pc"}
   };
   PRODS.push(PADS);
   var PADS_IDX = PRODS.length - 1;
@@ -3191,7 +3192,7 @@
       if(q > 0 && !belowMoq){
         total += line;
         lines.push("• " + p.name + (isLot(p) ? "" : " 1TB") + " — " + q.toLocaleString("en-US") + " " + p.unitShort + " × " + money(u) + "/" + p.unit + " = " + money(line) + (p.ship ? " · " + p.ship : ""));
-        items.push({desc:p.name + (isLot(p) ? "" : " 1TB"), spec:piSpecOf(p), qty:q.toLocaleString("en-US") + " " + p.unitShort, unitPrice:u, unit:p.unit, amount:line, shipMode:p.shipMode || "dhl"});
+        items.push(piLineFor(p, q, u, line));
         var uLabel = p.unitShort === "bales" ? (q === 1 ? " bale" : " bales") : (q === 1 ? " pc" : " pcs");
         if(p.shipMode === "cif"){ if(p.unitShort === "pairs"){ pairs += q; } else { cifPcs += q; cifBits.push((p.cifLabel || (p.kind === "polo" ? "polo" : p.kind === "hoka" ? "running shoes" : p.kind === "pads" ? "sanitary pads" : "jersey")) + " " + q.toLocaleString("en-US") + uLabel); } } else if(p.shipMode === "intl"){ intl += q; } else { dhl += q; }
       }
@@ -3991,6 +3992,19 @@
     return "KY-" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + r;
   }
   function piSpecOf(p){ return String((p && (p.piSpec || p.sub)) || "").replace(/&amp;/g, "&"); }
+  /* some lots are quoted by pieces in the invoice (sanitary pads: 150,000 pcs) */
+  function piLineFor(p, q, u, amount){
+    var ov = (p && p.pi) || null;
+    return {
+      desc: p.name + ((p.tiers || ov) ? "" : " 1TB"),
+      spec: piSpecOf(p),
+      qty: ov && ov.qty ? ov.qty : (q.toLocaleString("en-US") + " " + p.unitShort),
+      unitPrice: (ov && typeof ov.unitPrice === "number") ? ov.unitPrice : u,
+      unit: (ov && ov.unit) ? ov.unit : p.unit,
+      amount: amount,
+      shipMode: p.shipMode || "dhl"
+    };
+  }
   function piShipLabel(mode){
     if(mode === "dhl") return "DHL Express";
     if(mode === "intl") return "DHL Express (international shipping included)";
@@ -4230,7 +4244,7 @@
     if(!st.it || !p || !(st.qty > 0)) return;
     var u = unitFor(p, st.qty);
     openPI({
-      items: [{desc:p.name, spec:piSpecOf(p), qty:st.qty.toLocaleString("en-US") + " " + p.unitShort, unitPrice:u, unit:p.unit, amount:st.qty * u, shipMode:p.shipMode || "dhl"}],
+      items: [piLineFor(p, st.qty, u, st.qty * u)],
       total: st.qty * u
     }, "item");
   });
