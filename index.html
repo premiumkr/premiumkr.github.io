@@ -2132,6 +2132,58 @@
       calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
     },
     {
+      id:"family-apparel",
+      cat:"Nonbrand Apparel · Men's, Women's &amp; Kids'", cats:["nonbrand","family"], isNew:true,
+      title:"Men's, Women's &amp; Kids' Apparel Stocklot — 50,000 pcs",
+      badge:"50,000 pcs · 1 × 20FT",
+      price:"USD 0.80", unit:"/ pc",
+      fromLabel:"Unit price",
+      meta:"50,000 pcs · 1 × 20FT container · men's, women's &amp; kids' mixed apparel · brand new · USD 0.80 / pc · CIF any seaport",
+      calc:true, calcModel:24, calcLabel:"🧮 Order &amp; Pay · Apparel 50,000 pcs",
+      buyLink:"?order=family-apparel",
+      poster:A+"unified-family-apparel.jpg",
+      photos:["d-family-01","d-family-02","d-family-03","d-family-04","d-family-05","d-family-06","d-family-07","d-family-08","d-family-09"],
+      specs:[
+        ["Quantity","50,000 pcs — 1 × 20FT container"],
+        ["Unit price","USD 0.80 / pc — single price, any quantity"],
+        ["Order value","USD 40,000 for 50,000 pcs (1 × 20FT)"],
+        ["Range","Men's, women's &amp; kids' apparel — mixed styles and sizes"],
+        ["Condition","Brand new stocklot"],
+        ["Packing","Poly-bagged, packed in export cartons"],
+        ["Shipping","CIF any seaport"],
+        ["Origin","Ready to ship from Korea"]
+      ],
+      msg:"Hello, I am interested in your men's, women's & kids' apparel stocklot — 50,000 pcs (1 × 20FT container) at USD 0.80/pc, CIF any seaport. Please send the style and size breakdown and photos of the current stock.",
+      note:"50,000 pcs = 1 × 20FT container · USD 0.80 / pc · CIF any seaport. Mixed men's, women's and kids' styles and sizes — the current breakdown is confirmed from the stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
+    },
+
+    {
+      id:"mens-suits",
+      cat:"Nonbrand apparel · Men's suits", cats:["nonbrand","suits"], isNew:true,
+      title:"Men's Suits Stocklot — 8,000 pcs",
+      badge:"8,000 pcs",
+      price:"USD 2.00", unit:"/ pc",
+      fromLabel:"Unit price",
+      meta:"8,000 pcs · men's suits (jackets &amp; two-piece sets) · brand new · USD 2.00 / pc · CIF any seaport",
+      calc:true, calcModel:25, calcLabel:"🧮 Order &amp; Pay · Men's Suits",
+      buyLink:"?order=mens-suits",
+      poster:A+"unified-mens-suits.jpg",
+      photos:["d-suit-01","d-suit-02","d-suit-03","d-suit-04","d-suit-05","d-suit-06","d-suit-07","d-suit-08","d-suit-09","d-suit-10","d-suit-11","d-suit-12"],
+      specs:[
+        ["Quantity","8,000 pcs in stock"],
+        ["Unit price","USD 2.00 / pc — single price, any quantity"],
+        ["Order value","USD 16,000 for all 8,000 pcs"],
+        ["Range","Men's suits — jackets &amp; two-piece sets, mixed colours and sizes"],
+        ["Condition","Brand new stocklot"],
+        ["Packing","Packed in export cartons"],
+        ["Shipping","CIF any seaport"],
+        ["Origin","Ready to ship from Korea"]
+      ],
+      msg:"Hello, I am interested in your men's suits stocklot — 8,000 pcs in stock at USD 2.00/pc, CIF any seaport. Please send the model, colour and size breakdown and photos of the current stock.",
+      note:"8,000 pcs in stock · USD 2.00 / pc · CIF any seaport. Mixed colours and sizes — the current breakdown is confirmed from the stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
+    },
+
+    {
       id:"football-shoes",
       cat:"Football boots · Nike &amp; Adidas", cats:["football"], isNew:true,
       title:"Nike &amp; Adidas Football Shoes — 1,000 pairs",
@@ -2707,7 +2759,7 @@
 
   var grid = document.getElementById("grid");
   var newGrid = document.getElementById("new-grid");
-  var NEW_IDS = ["football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
+  var NEW_IDS = ["family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
   function cardFor(it, i){
@@ -2787,6 +2839,8 @@
     {key:"luxshoes", label:"Luxury Brand Shoes"},
     {key:"winter", label:"Winter Puffer · Moncler &amp; TNF"},
     {key:"nonbrand", label:"Nonbrand Apparel"},
+    {key:"family", label:"👕 Men · Women · Kids"},
+    {key:"suits", label:"👔 Men's Suits"},
     {key:"jean", label:"Jean"}
   ];
   filters.innerHTML = CATS.map(function(c){
@@ -3422,6 +3476,36 @@
   };
   PRODS.push(CLEATS);
   var CLEATS_IDX = PRODS.length - 1;
+  var FAMILY = {
+    kind:"family",
+    name:"Men's, Women's & Kids' Apparel Stocklot",
+    sub:"50,000 pcs = 1 × 20FT container · brand new · USD 0.80 / pc · CIF any seaport",
+    moq:50000, max:500000, step:50000,
+    unit:"pc", unitShort:"pcs",
+    quick:[50000,100000,150000,300000],
+    quickLabels:["50,000 pcs · 1 × 20FT","100,000 pcs · 2 × 20FT","150,000 pcs · 3 × 20FT","300,000 pcs · 6 × 20FT"],
+    tiers:[{min:50000,p:0.8}],
+    ladder:"USD 0.80 / pc · 50,000 pcs = 1 × 20FT container · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"apparel",
+    piSpec:"Men's, women's & kids' apparel stocklot · 50,000 pcs per 20FT · brand new"
+  };
+  PRODS.push(FAMILY);
+  var FAMILY_IDX = PRODS.length - 1;
+  var SUITS = {
+    kind:"suits",
+    name:"Men's Suits Stocklot",
+    sub:"8,000 pcs in stock · brand new · USD 2.00 / pc · CIF any seaport",
+    moq:500, max:8000, step:500,
+    unit:"pc", unitShort:"pcs",
+    quick:[500,1000,4000,8000],
+    quickLabels:["500 pcs","1,000 pcs","4,000 pcs","8,000 pcs · all stock"],
+    tiers:[{min:500,p:2}],
+    ladder:"USD 2.00 / pc · 8,000 pcs in stock · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"men's suits",
+    piSpec:"Men's suits stocklot · jackets & two-piece sets · mixed colours & sizes · 8,000 pcs in stock"
+  };
+  PRODS.push(SUITS);
+  var SUITS_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
