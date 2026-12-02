@@ -2132,6 +2132,35 @@
       calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
     },
     {
+      id:"mens-dress-shoes",
+      cat:"Luxury Brand · Men's Dress Shoes", cats:["luxury","luxshoes","dressshoes"], isNew:true,
+      title:"Men's Premium Leather Dress Shoes — 300 pairs",
+      badge:"300 pairs",
+      price:"From USD 95", unit:"/ pair",
+      fromLabel:"Lowest bulk price",
+      meta:"300 pairs in stock · assorted styles &amp; designs · black &amp; brown · loafers and lace-up shoes · MOQ 20 pairs · CIF any seaport",
+      calc:true, calcModel:26, calcLabel:"🧮 Order &amp; Pay · Men's Dress Shoes",
+      buyLink:"?order=mens-dress-shoes",
+      photos:["d-menshoes-01","d-menshoes-02","d-menshoes-03","d-menshoes-04","d-menshoes-05","d-menshoes-06","d-menshoes-07","d-menshoes-08","d-menshoes-09","d-menshoes-10","d-menshoes-11","d-menshoes-12","d-menshoes-13","d-menshoes-14","d-menshoes-15","d-menshoes-16","d-menshoes-17","d-menshoes-18","d-menshoes-19","d-menshoes-20","d-menshoes-21","d-menshoes-22","d-menshoes-23","d-menshoes-24","d-menshoes-25","d-menshoes-26","d-menshoes-27","d-menshoes-28","d-menshoes-29","d-menshoes-30","d-menshoes-31","d-menshoes-32","d-menshoes-33","d-menshoes-34","d-menshoes-35","d-menshoes-36","d-menshoes-37","d-menshoes-38","d-menshoes-39","d-menshoes-40","d-menshoes-41","d-menshoes-42","d-menshoes-43","d-menshoes-44"],
+      specs:[
+        ["MOQ · unit price","20 pairs — USD 135 / pair · 20 pairs = USD 2,700"],
+        ["50 pairs","USD 120 / pair — 50 pairs = USD 6,000"],
+        ["100 pairs","USD 115 / pair — 100 pairs = USD 11,500"],
+        ["150 pairs","USD 110 / pair — 150 pairs = USD 16,500"],
+        ["200 pairs","USD 105 / pair — 200 pairs = USD 21,000"],
+        ["300 pairs (full lot)","USD 95 / pair — 300 pairs = USD 28,500"],
+        ["Available stock","300 pairs"],
+        ["Range","Assorted styles &amp; designs · loafers and lace-up shoes"],
+        ["Colours","Black &amp; brown"],
+        ["Sizes","Men's sizes — send your size run with the order"],
+        ["Packing","Individual shoe boxes, packed in export cartons"],
+        ["Shipping","CIF any seaport"]
+      ],
+      msg:"Hello, I am interested in the men's premium leather dress shoes — 300 pairs available, assorted styles and designs, black and brown, loafers and lace-up shoes. Your price tiers: 20 pairs USD 135/pair (USD 2,700), 50 pairs USD 120/pair (USD 6,000), 100 pairs USD 115/pair (USD 11,500), 150 pairs USD 110/pair (USD 16,500), 200 pairs USD 105/pair (USD 21,000), 300 pairs USD 95/pair (USD 28,500) — CIF any seaport. My quantity is: . Please send the style and size breakdown and photos of the current stock.",
+      note:"300 pairs in stock · assorted styles &amp; designs · black &amp; brown · loafers and lace-up shoes · MOQ 20 pairs · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
+    },
+
+    {
       id:"family-apparel",
       cat:"Nonbrand Apparel · Men's, Women's &amp; Kids'", cats:["nonbrand","family"], isNew:true,
       title:"Men's, Women's &amp; Kids' Apparel Stocklot — 50,000 pcs",
@@ -2761,7 +2790,7 @@
 
   var grid = document.getElementById("grid");
   var newGrid = document.getElementById("new-grid");
-  var NEW_IDS = ["family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
+  var NEW_IDS = ["mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
   function cardFor(it, i){
@@ -2839,6 +2868,7 @@
     {key:"bags", label:"Luxury Bags"},
     {key:"watches", label:"Brand Watches"},
     {key:"luxshoes", label:"Luxury Brand Shoes"},
+    {key:"dressshoes", label:"👞 Men's Dress Shoes"},
     {key:"winter", label:"Winter Puffer · Moncler &amp; TNF"},
     {key:"nonbrand", label:"Nonbrand Apparel"},
     {key:"family", label:"👕 Men · Women · Kids"},
@@ -3508,6 +3538,21 @@
   };
   PRODS.push(SUITS);
   var SUITS_IDX = PRODS.length - 1;
+  var DRESSSHOES = {
+    kind:"dressshoes",
+    name:"Men's Premium Leather Dress Shoes",
+    sub:"300 pairs in stock · assorted styles & designs · black & brown · loafers and lace-up · MOQ 20 pairs · CIF any seaport",
+    moq:20, max:300, step:10,
+    unit:"pair", unitShort:"pairs",
+    quick:[20,50,100,150,200,300],
+    quickLabels:["20 pairs · $135/pair","50 pairs · $120/pair","100 pairs · $115/pair","150 pairs · $110/pair","200 pairs · $105/pair","300 pairs · $95/pair"],
+    tiers:[{min:20,p:135},{min:50,p:120},{min:100,p:115},{min:150,p:110},{min:200,p:105},{min:300,p:95}],
+    ladder:"20 pairs USD 135 · 50 pairs USD 120 · 100 pairs USD 115 · 150 pairs USD 110 · 200 pairs USD 105 · 300 pairs (full lot) USD 95 /pair · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"men's dress shoes",
+    piSpec:"Men's premium leather dress shoes · assorted styles & designs · black & brown · loafers and lace-up · 300 pairs"
+  };
+  PRODS.push(DRESSSHOES);
+  var DRESSSHOES_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
