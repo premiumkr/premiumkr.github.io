@@ -2135,43 +2135,45 @@
       id:"family-apparel",
       cat:"Nonbrand Apparel · Men's, Women's &amp; Kids'", cats:["nonbrand","family"], isNew:true,
       title:"Men's, Women's &amp; Kids' Apparel Stocklot — 50,000 pcs",
-      badge:"50,000 pcs · 1 × 20FT",
+      badge:"50,000 pcs · 1 × 20FT · Take All",
       price:"USD 0.80", unit:"/ pc",
       fromLabel:"Unit price",
-      meta:"50,000 pcs · 1 × 20FT container · men's, women's &amp; kids' mixed apparel · brand new · USD 0.80 / pc · CIF any seaport",
+      meta:"50,000 pcs · 1 × 20FT container · Take All (no split) · men's, women's &amp; kids' mixed apparel · brand new · USD 0.80 / pc · CIF any seaport", 
       calc:true, calcModel:24, calcLabel:"🧮 Order &amp; Pay · Apparel 50,000 pcs",
       buyLink:"?order=family-apparel",
       poster:A+"unified-family-apparel.jpg",
       photos:["d-family-01","d-family-02","d-family-03","d-family-04","d-family-05","d-family-06","d-family-07","d-family-08","d-family-09"],
       specs:[
         ["Quantity","50,000 pcs — 1 × 20FT container"],
-        ["Unit price","USD 0.80 / pc — single price, any quantity"],
-        ["Order value","USD 40,000 for 50,000 pcs (1 × 20FT)"],
+        ["Terms","Take All — full lot only, no split"],
+        ["Unit price","USD 0.80 / pc — single price, CIF any seaport"],
+        ["Order value","USD 40,000 for all 50,000 pcs (1 × 20FT)"],
         ["Range","Men's, women's &amp; kids' apparel — mixed styles and sizes"],
         ["Condition","Brand new stocklot"],
         ["Packing","Poly-bagged, packed in export cartons"],
         ["Shipping","CIF any seaport"],
         ["Origin","Ready to ship from Korea"]
       ],
-      msg:"Hello, I am interested in your men's, women's & kids' apparel stocklot — 50,000 pcs (1 × 20FT container) at USD 0.80/pc, CIF any seaport. Please send the style and size breakdown and photos of the current stock.",
-      note:"50,000 pcs = 1 × 20FT container · USD 0.80 / pc · CIF any seaport. Mixed men's, women's and kids' styles and sizes — the current breakdown is confirmed from the stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
+      msg:"Hello, I am interested in your men's, women's & kids' apparel stocklot — take all 50,000 pcs (1 × 20FT container, no split) at USD 0.80/pc, CIF any seaport. Please send the style and size breakdown and photos of the current stock.",
+      note:"50,000 pcs = 1 × 20FT container · Take All (no split) · USD 0.80 / pc · USD 40,000 total · CIF any seaport. Mixed men's, women's and kids' styles and sizes — the current breakdown is confirmed from the stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
       id:"mens-suits",
       cat:"Nonbrand apparel · Men's suits", cats:["nonbrand","suits"], isNew:true,
       title:"Men's Suits Stocklot — 8,000 pcs",
-      badge:"8,000 pcs",
+      badge:"8,000 pcs · Take All (No Split)",
       price:"USD 2.00", unit:"/ pc",
       fromLabel:"Unit price",
-      meta:"8,000 pcs · men's suits (jackets &amp; two-piece sets) · brand new · USD 2.00 / pc · CIF any seaport",
+      meta:"8,000 pcs · Take All (no split) · men's suits (jackets &amp; two-piece sets) · brand new · USD 2.00 / pc · CIF any seaport", 
       calc:true, calcModel:25, calcLabel:"🧮 Order &amp; Pay · Men's Suits",
       buyLink:"?order=mens-suits",
       poster:A+"unified-mens-suits.jpg",
       photos:["d-suit-01","d-suit-02","d-suit-03","d-suit-04","d-suit-05","d-suit-06","d-suit-07","d-suit-08","d-suit-09","d-suit-10","d-suit-11","d-suit-12"],
       specs:[
         ["Quantity","8,000 pcs in stock"],
-        ["Unit price","USD 2.00 / pc — single price, any quantity"],
+        ["Terms","Take All — 8,000 pcs, no split"],
+        ["Unit price","USD 2.00 / pc — single price, CIF any seaport"],
         ["Order value","USD 16,000 for all 8,000 pcs"],
         ["Range","Men's suits — jackets &amp; two-piece sets, mixed colours and sizes"],
         ["Condition","Brand new stocklot"],
@@ -2179,8 +2181,8 @@
         ["Shipping","CIF any seaport"],
         ["Origin","Ready to ship from Korea"]
       ],
-      msg:"Hello, I am interested in your men's suits stocklot — 8,000 pcs in stock at USD 2.00/pc, CIF any seaport. Please send the model, colour and size breakdown and photos of the current stock.",
-      note:"8,000 pcs in stock · USD 2.00 / pc · CIF any seaport. Mixed colours and sizes — the current breakdown is confirmed from the stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
+      msg:"Hello, I am interested in your men's suits stocklot — take all 8,000 pcs (no split) at USD 2.00/pc, CIF any seaport. Please send the model, colour and size breakdown and photos of the current stock.",
+      note:"8,000 pcs in stock · Take All (no split) · USD 2.00 / pc · USD 16,000 total · CIF any seaport. Mixed colours and sizes — the current breakdown is confirmed from the stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
@@ -3479,30 +3481,30 @@
   var FAMILY = {
     kind:"family",
     name:"Men's, Women's & Kids' Apparel Stocklot",
-    sub:"50,000 pcs = 1 × 20FT container · brand new · USD 0.80 / pc · CIF any seaport",
-    moq:50000, max:500000, step:50000,
+    sub:"50,000 pcs = 1 × 20FT container · Take All (no split) · brand new · USD 0.80 / pc · CIF any seaport",
+    moq:50000, max:50000, step:50000,
     unit:"pc", unitShort:"pcs",
-    quick:[50000,100000,150000,300000],
-    quickLabels:["50,000 pcs · 1 × 20FT","100,000 pcs · 2 × 20FT","150,000 pcs · 3 × 20FT","300,000 pcs · 6 × 20FT"],
+    quick:[50000],
+    quickLabels:["50,000 pcs · 1 × 20FT · USD 40,000"],
     tiers:[{min:50000,p:0.8}],
-    ladder:"USD 0.80 / pc · 50,000 pcs = 1 × 20FT container · CIF any seaport",
+    ladder:"50,000 pcs (1 × 20FT) · USD 0.80 / pc · USD 40,000 total · Take All (no split) · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"apparel",
-    piSpec:"Men's, women's & kids' apparel stocklot · 50,000 pcs per 20FT · brand new"
+    piSpec:"Men's, women's & kids' apparel stocklot · 50,000 pcs · 1 × 20FT container · Take All (no split) · brand new"
   };
   PRODS.push(FAMILY);
   var FAMILY_IDX = PRODS.length - 1;
   var SUITS = {
     kind:"suits",
     name:"Men's Suits Stocklot",
-    sub:"8,000 pcs in stock · brand new · USD 2.00 / pc · CIF any seaport",
-    moq:500, max:8000, step:500,
+    sub:"8,000 pcs · Take All (no split) · brand new · USD 2.00 / pc · CIF any seaport",
+    moq:8000, max:8000, step:8000,
     unit:"pc", unitShort:"pcs",
-    quick:[500,1000,4000,8000],
-    quickLabels:["500 pcs","1,000 pcs","4,000 pcs","8,000 pcs · all stock"],
-    tiers:[{min:500,p:2}],
-    ladder:"USD 2.00 / pc · 8,000 pcs in stock · CIF any seaport",
+    quick:[8000],
+    quickLabels:["8,000 pcs · Take All · USD 16,000"],
+    tiers:[{min:8000,p:2}],
+    ladder:"8,000 pcs (full lot) · USD 2.00 / pc · USD 16,000 total · Take All (no split) · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"men's suits",
-    piSpec:"Men's suits stocklot · jackets & two-piece sets · mixed colours & sizes · 8,000 pcs in stock"
+    piSpec:"Men's suits stocklot · jackets & two-piece sets · mixed colours & sizes · 8,000 pcs · Take All (no split)"
   };
   PRODS.push(SUITS);
   var SUITS_IDX = PRODS.length - 1;
@@ -4122,7 +4124,10 @@
     padsorder:PADS_IDX,
     nikesocks:SOCKS_IDX, socks:SOCKS_IDX, sock:SOCKS_IDX, nikessocks:SOCKS_IDX,
     koreansocks:SOCKS_IDX, nikesock:SOCKS_IDX, crewsocks:SOCKS_IDX, sportsocks:SOCKS_IDX,
-    sockorder:SOCKS_IDX, socksorder:SOCKS_IDX
+    sockorder:SOCKS_IDX, socksorder:SOCKS_IDX,
+    familyapparel:FAMILY_IDX, family:FAMILY_IDX, familyapparelorder:FAMILY_IDX,
+    menssuits:SUITS_IDX, menssuit:SUITS_IDX, suits:SUITS_IDX, suit:SUITS_IDX,
+    suitstocklot:SUITS_IDX, suitsorder:SUITS_IDX
   };
   function keyOf(s){ return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
   var lastHitIdx = -1;
