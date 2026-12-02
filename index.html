@@ -424,6 +424,9 @@
   .card-calc:hover{filter:brightness(1.05);transform:translateY(-1px)}
   .card-calc:active{transform:none}
   .card-calc .arw{margin-left:5px;font-size:11px;line-height:1;opacity:.95}
+  .card-share{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;justify-self:start;height:28px;margin-top:7px;padding:0 11px;border-radius:999px;border:1px solid #b9d9c6;background:#f1f8f3;color:#0d6b3f;font-size:11.5px;font-weight:800;letter-spacing:.01em;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+  .card-share:hover{background:#e3f3e9;border-color:#8cc4a3}
+  .card-share.is-copied{background:#0d6b3f;border-color:#0d6b3f;color:#fff}
   .fineprint{margin:26px 0 0;font-size:12.5px;color:var(--muted-2);line-height:1.6}
 
   /* ---------- channel band ---------- */
@@ -631,6 +634,9 @@
   .btn-calc{background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;box-shadow:0 8px 20px rgba(220,157,44,.25)}
   .panel-actions .btn-calc{grid-column:1 / -1;height:44px;font-size:13px}
   .panel-actions .btn-calc[hidden]{display:none}
+  .panel-actions .btn-share{grid-column:1 / -1;order:4;height:44px;font-size:13px;background:#f1f8f3;border:1px solid #b9d9c6;color:#0d6b3f}
+  .panel-actions .btn-share:hover{background:#e3f3e9;border-color:#8cc4a3}
+  .panel-actions .btn-share.is-copied{background:#0d6b3f;border-color:#0d6b3f;color:#fff}
 
   /* ---------- calculator ---------- */
   .calc{position:fixed;inset:0;z-index:86;display:none;align-items:center;justify-content:center;padding:20px}
@@ -648,6 +654,16 @@
   .calc-solo .solo-item{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(233,176,74,.55);background:rgba(233,176,74,.12);color:#f4d79a;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
   .calc-solo .solo-item[hidden]{display:none}
   .calc-solo .solo-item:hover{background:rgba(233,176,74,.2)}
+  .calc-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px;padding:10px 12px;border:1px solid rgba(233,176,74,.55);border-left:4px solid var(--gold);border-radius:12px;background:rgba(233,176,74,.12)}
+  .calc-share[hidden]{display:none}
+  .calc-share .calc-share-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+  .calc-share .calc-share-url{font-size:12.5px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+  .calc-share .calc-share-copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(233,176,74,.55);background:rgba(233,176,74,.16);color:#f4d79a;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .calc-share .calc-share-copy:hover{background:rgba(233,176,74,.26)}
+  .calc-share .calc-share-copy.is-copied{background:#0d6b3f;border-color:#0d6b3f;color:#fff}
+  .share-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);z-index:9999;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;background:#0a1826;color:#fff;font-size:13px;font-weight:750;line-height:1.4;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4);border:1px solid rgba(99,210,164,.55);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+  .share-toast.on{opacity:1;transform:translate(-50%,0)}
+  .share-toast.bad{border-color:rgba(233,176,74,.7);color:#ffe4b0}
   .calc-x{margin-left:auto;flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1}
   .calc-x:hover{background:rgba(255,255,255,.16)}
   .calc-body{padding:14px 16px 16px;overflow:auto;overscroll-behavior:contain;display:grid;gap:12px;align-content:start}
@@ -1362,6 +1378,7 @@
           </ul>
           <div class="flag-actions">
             <a class="btn btn-gold btn-lg" href="?order=smartphones" data-buy-link>🧮 Order &amp; Pay · Smartphones</a>
+            <button class="btn btn-ghost btn-lg" type="button" data-share-link="smartphones">🔗 Copy Link</button>
             <button class="btn btn-ghost btn-lg" type="button" id="flag-detail">📷 Photos, specs &amp; video</button>
           </div>
         </div>
@@ -1906,6 +1923,7 @@
       <a class="btn btn-ch" id="m-ch" href="https://whatsapp.com/channel/0029Vb8d6IXEawdnFjE8M02m" target="_blank" rel="noopener">📢 View More on WhatsApp Channel</a>
       <a class="btn btn-tg" id="m-tg" href="https://t.me/premiumkoreaexport" target="_blank" rel="noopener">✈️ Join us on Telegram</a>
       <button class="btn btn-calc" id="m-calc" type="button" hidden>🧮 Order &amp; Pay Calculator</button>
+      <button class="btn btn-share" id="m-share" type="button">🔗 Copy Share Link</button>
     </div>
   </div>
 </div>
@@ -1940,6 +1958,11 @@
         <div class="calc-solo" id="calc-solo" hidden>
           <span class="solo-meta" id="calc-solo-meta"></span>
           <button class="solo-item" type="button" id="calc-solo-item">📷 View photos &amp; specs</button>
+        </div>
+        <div class="calc-share" id="calc-share" hidden>
+          <span class="calc-share-label">Share this item's thumbnail link</span>
+          <a class="calc-share-url" id="calc-share-url" href="#" target="_blank" rel="noopener"></a>
+          <button class="calc-share-copy" id="calc-share-copy" type="button">🔗 Copy Link</button>
         </div>
       </div>
       <button class="calc-x" type="button" data-calc-close aria-label="Close calculator">✕</button>
@@ -2790,6 +2813,80 @@
 
   var grid = document.getElementById("grid");
   var newGrid = document.getElementById("new-grid");
+
+  /* ---------- per-item share links ----------
+     Every offer has its own /order/<id>/ page whose Open Graph tags carry that
+     item's offer-sheet thumbnail, so a copied link must always be that page —
+     never the root ?order=<id> URL (which previews as the smartphones page). */
+  var SHARE_ORIGIN = "https://premiumkr.github.io";
+  function shareUrl(id){ return SHARE_ORIGIN + "/order/" + id + "/"; }
+  var shareToastEl = null, shareToastTimer = null;
+  function shareToastShow(msg, ok){
+    if(!shareToastEl){
+      shareToastEl = document.createElement("div");
+      shareToastEl.className = "share-toast";
+      shareToastEl.setAttribute("role", "status");
+      shareToastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(shareToastEl);
+    }
+    shareToastEl.textContent = msg;
+    if(ok){ shareToastEl.classList.remove("bad"); } else { shareToastEl.classList.add("bad"); }
+    shareToastEl.classList.add("on");
+    clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(function(){ shareToastEl.classList.remove("on"); }, 2800);
+  }
+  function copyViaTextarea(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch(err){}
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(err){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch(err){ return false; }
+  }
+  function copyShareLink(id, btn){
+    if(!id) return;
+    var url = shareUrl(id);
+    var path = "/order/" + id + "/";
+    function done(ok){
+      shareToastShow(ok ? "✅ Copied!  " + path : "⚠️ Copy blocked — open " + url, ok);
+      if(btn){
+        if(!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.innerHTML);
+        btn.classList.add(ok ? "is-copied" : "is-failed");
+        btn.innerHTML = ok ? "✅ Copied!" : "⚠️ Copy failed";
+        clearTimeout(btn._shareTimer);
+        btn._shareTimer = setTimeout(function(){
+          btn.innerHTML = btn.getAttribute("data-label") || btn.innerHTML;
+          btn.classList.remove("is-copied", "is-failed");
+        }, 2400);
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ done(copyViaTextarea(url)); });
+    } else {
+      done(copyViaTextarea(url));
+    }
+  }
+  /* Keep the address bar on the item's own /order/<id>/ page, so copying the URL
+     bar also sends the thumbnail preview. The /order/<id>/ page itself redirects
+     to /?order=<id>; we only rewrite the address AFTER that redirect has loaded,
+     so no redirect loop can start. */
+  function syncShareAddress(id){
+    try {
+      if(!id || !(window.history && history.replaceState)) return;
+      var want = "/order/" + id + "/";
+      if(window.location.pathname !== want){
+        history.replaceState(history.state, "", want);
+      }
+    } catch(err){}
+  }
+
   var NEW_IDS = ["mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
@@ -2830,6 +2927,7 @@
       +   '<h3 class="card-title">'+it.title+'</h3>'
       +   '<span class="card-meta">'+it.meta+'</span>'
       +   (it.buyLink ? '<a class="card-calc" href="'+it.buyLink+'" data-buy-link aria-label="'+(it.ctaLabel ? 'Open the buyer promotion and apply for ' : 'Open the Order and Pay calculator for ')+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+'">'+(it.ctaLabel || '🧮 Order &amp; Pay')+'<span class="arw" aria-hidden="true">→</span></a>' : '')
+      +   '<button class="card-share" type="button" data-share-link="'+it.id+'" aria-label="Copy the share link that shows the '+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+' thumbnail">🔗 Copy Link</button>'
       +   '<div class="card-foot">'
       +     (it.profit
               ? '<span class="price price-profit"><em class="from">Your profit</em>'+it.profit+'</span>'
@@ -2991,7 +3089,7 @@
     modal.setAttribute("aria-hidden","false");
     document.body.classList.add("no-scroll");
     document.body.style.overflow = "hidden";
-    ovOpen("item", "?item=" + encodeURIComponent(it.id));
+    ovOpen("item", "/order/" + it.id + "/?item=" + encodeURIComponent(it.id));
     if(mPanel){ mPanel.classList.toggle("has-vids", !!(it.videos && it.videos.length)); }
     var x = modal.querySelector(".panel-x");
     if(x) x.focus({preventScroll:true});
@@ -3011,6 +3109,13 @@
 
   function bindCardGrid(el){
     el.addEventListener("click", function(e){
+      var sh = e.target.closest("[data-share-link]");
+      if(sh){
+        if(e.preventDefault) e.preventDefault();
+        if(e.stopPropagation) e.stopPropagation();
+        copyShareLink(sh.getAttribute("data-share-link"), sh);
+        return;
+      }
       var buy = e.target.closest("[data-buy-link]");
       if(buy){
         var host = buy.closest("[data-i]");
@@ -3034,6 +3139,7 @@
     });
     el.addEventListener("keydown", function(e){
       if(e.target.closest && e.target.closest("[data-buy-link]")){ return; }
+      if(e.target.closest && e.target.closest("[data-share-link]")){ return; }
       if(e.key === "Enter" || e.key === " "){
         var card = e.target.closest(".card");
         if(card){
@@ -3853,6 +3959,13 @@
   };
   var soloItems = [];
   var soloItemIdx = -1;
+  var calcShare = document.getElementById("calc-share");
+  var calcShareUrl = document.getElementById("calc-share-url");
+  var calcShareCopy = document.getElementById("calc-share-copy");
+  if(calcShareCopy) calcShareCopy.addEventListener("click", function(){
+    var id = calcShareCopy.getAttribute("data-id");
+    if(id) copyShareLink(id, calcShareCopy);
+  });
   function setSolo(list, itemIdx){
     var on = !!(list && list.length);
     soloItems = on ? list.slice() : [];
@@ -3865,6 +3978,7 @@
       calcIntro.innerHTML = headHome.intro;
       calcIntro.hidden = false;
       if(soloBox) soloBox.hidden = true;
+      if(calcShare) calcShare.hidden = true;
       return;
     }
     var it = ITEMS[itemIdx] || null;
@@ -3874,8 +3988,19 @@
     if(soloBox) soloBox.hidden = false;
     if(soloMeta) soloMeta.innerHTML = it ? decode(it.meta) : "";
     if(soloBtn) soloBtn.hidden = !it;
+    if(calcShare){
+      if(it && it.id){
+        calcShare.hidden = false;
+        if(calcShareUrl){ calcShareUrl.textContent = shareUrl(it.id); calcShareUrl.href = shareUrl(it.id); }
+        if(calcShareCopy) calcShareCopy.setAttribute("data-id", it.id);
+      } else {
+        calcShare.hidden = true;
+      }
+    }
   }
   function openCalcSolo(list, itemIdx){
+    var soloItem = ITEMS[itemIdx] || null;
+    if(soloItem && soloItem.id) syncShareAddress(soloItem.id);
     for(var k = 0; k < PRODS.length; k++){ QTY[k] = 0; }
     /* one item -> start at its MOQ; several models (smartphones) -> only the first, the buyer picks the rest */
     list.forEach(function(i, n){
@@ -3907,6 +4032,10 @@
   if(mCalc) mCalc.addEventListener("click", function(){
     var it = current;
     openCalc(it && typeof it.calcModel === "number" ? it.calcModel : -1);
+  });
+  var mShare = document.getElementById("m-share");
+  if(mShare) mShare.addEventListener("click", function(){
+    if(current && current.id) copyShareLink(current.id, mShare);
   });
   calcEl.addEventListener("click", function(e){ if(e.target.closest("[data-calc-close]")) closeCalc(); });
 
