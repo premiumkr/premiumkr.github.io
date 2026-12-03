@@ -2193,10 +2193,10 @@
       id:"general-merchandise",
       cat:"Mixed Sundries · General Merchandise", cats:["sundries"], isNew:true,
       title:"Mixed Household Goods &amp; General Merchandise — 3 × 20FT",
-      badge:"3 × 20FT · 45,000 KGS",
+      badge:"3 × 20FT · approx. 600,000 pcs",
       price:"USD 0.87", unit:"/ KG",
       fromLabel:"Lowest bulk price · 3 × 20FT",
-      meta:"45,000 KGS in 3 × 20FT containers · 9 product groups · mixed stock lot · export packing · ready for immediate shipment · 1 × 20FT USD 15,000 · 2 × 20FT USD 28,000 · 3 × 20FT USD 39,000 · CIF any seaport",
+      meta:"45,000 KGS in 3 × 20FT containers · approx. 200,000 pcs per 20FT (approx. 600,000 pcs in 3 × 20FT) · 9 product groups · mixed stock lot · export packing · ready for immediate shipment · 1 × 20FT USD 15,000 · 2 × 20FT USD 28,000 · 3 × 20FT USD 39,000 · CIF any seaport",
       calc:true, calcModel:27, calcLabel:"🧮 Order &amp; Pay · General Merchandise",
       buyLink:"?order=general-merchandise",
       poster:A+"unified-general-merchandise.jpg",
@@ -2207,18 +2207,19 @@
         ["3 × 20FT · 45,000 KGS","USD 39,000 · USD 0.87 / KG"],
         ["Terms","CIF any seaport · T/T"],
         ["Origin","Republic of Korea"],
-        ["Container","20FT container · 15,000 KGS each"],
+        ["Container","20FT container · 15,000 KGS each · approx. 200,000 pcs each"],
+        ["QUANTITY","approx. 200,000 pcs per 20FT · 3 × 20FT = approx. 600,000 pcs"],
         ["Packing","Export cartons on pallets · mixed stock lot"],
         ["PRODUCT MIX · per 20FT","Household goods 4,000 KGS · Stationery items 2,500 KGS · Gift items 2,000 KGS · Kitchenware 2,000 KGS"],
         ["","Toys 1,500 KGS · Bags &amp; pouches 1,000 KGS · Home decor items 800 KGS · Seasonal products 700 KGS · Mixed general merchandise 500 KGS"],
         ["TOTAL WEIGHT","15,000 KGS per 20FT · 45,000 KGS for 3 × 20FT"],
         ["INCLUDED PRODUCTS","Household items · Stationery products · Gift articles · Kitchen accessories · Toys &amp; children's items · Bags &amp; pouches · Home decoration items · Seasonal goods · Mixed sundries"],
         ["SALES CONDITIONS","Mixed stock lot · Export packing · Ready for immediate shipment · Suitable for wholesalers, dollar stores, retailers and importers · Large variety of fast-moving consumer products"],
-        ["Offer price","USD 15,000 CIF any seaport per 20FT / 15,000 KGS · USD 1.00 per KG · serious buyers only"],
+        ["Offer price","USD 15,000 CIF any seaport per 20FT / 15,000 KGS / approx. 200,000 pcs · USD 1.00 per KG · serious buyers only"],
         ["Shipping","CIF any seaport · ocean freight to your nearest port"]
       ],
-      msg:"Hello, I am interested in your mixed household goods & general merchandise stock lot from Korea — 3 × 20FT containers, 45,000 KGS. Price: 1 × 20FT (15,000 KGS) USD 15,000 (USD 1.00/kg), 2 × 20FT (30,000 KGS) USD 28,000 (USD 0.93/kg), 3 × 20FT (45,000 KGS) USD 39,000 (USD 0.87/kg), CIF any seaport. Product mix per 20FT: household goods 4,000 kg, stationery 2,500 kg, gift items 2,000 kg, kitchenware 2,000 kg, toys 1,500 kg, bags & pouches 1,000 kg, home decor 800 kg, seasonal 700 kg, mixed sundries 500 kg. The quantity I need is: . Please confirm availability and the shipping schedule.",
-      note:"Mixed stock lot from Korea · 9 product groups · 15,000 KGS per 20FT · 3 × 20FT (45,000 KGS) available · export packing · ready for immediate shipment · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
+      msg:"Hello, I am interested in your mixed household goods & general merchandise stock lot from Korea — 3 × 20FT containers, 45,000 KGS, approx. 200,000 pcs per 20FT container (approx. 600,000 pcs in total). Price: 1 × 20FT (15,000 KGS) USD 15,000 (USD 1.00/kg), 2 × 20FT (30,000 KGS) USD 28,000 (USD 0.93/kg), 3 × 20FT (45,000 KGS) USD 39,000 (USD 0.87/kg), CIF any seaport. Product mix per 20FT: household goods 4,000 kg, stationery 2,500 kg, gift items 2,000 kg, kitchenware 2,000 kg, toys 1,500 kg, bags & pouches 1,000 kg, home decor 800 kg, seasonal 700 kg, mixed sundries 500 kg. The quantity I need is: . Please confirm availability and the shipping schedule.",
+      note:"Mixed stock lot from Korea · 9 product groups · 15,000 KGS per 20FT · approx. 200,000 pcs per 20FT · 3 × 20FT (45,000 KGS · approx. 600,000 pcs) available · export packing · ready for immediate shipment · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
     },
     {
       id:"mens-dress-shoes",
@@ -3733,15 +3734,15 @@
   var SUNDRIES = {
     kind:"sundries",
     name:"Mixed Household Goods & General Merchandise",
-    sub:"20FT container unit · 15,000 KGS per 20FT · mixed stock lot · 9 product groups · CIF any seaport",
+    sub:"20FT container unit · 15,000 KGS · approx. 200,000 pcs per 20FT · mixed stock lot · 9 product groups · CIF any seaport",
     moq:1, max:3, step:1,
     unit:"container", unitShort:"containers",
     quick:[1,2,3],
     quickLabels:["1 × 20FT · USD 15,000","2 × 20FT · USD 28,000","3 × 20FT · USD 39,000"],
     tiers:[{min:1,p:15000},{min:2,p:14000},{min:3,p:13000}],
-    ladder:"1 × 20FT USD 15,000 (USD 1.00/kg) · 2 × 20FT USD 28,000 (USD 0.93/kg) · 3 × 20FT USD 39,000 (USD 0.87/kg) · CIF any seaport",
+    ladder:"1 × 20FT · approx. 200,000 pcs USD 15,000 (USD 1.00/kg) · 2 × 20FT · approx. 400,000 pcs USD 28,000 (USD 0.93/kg) · 3 × 20FT · approx. 600,000 pcs USD 39,000 (USD 0.87/kg) · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"mixed sundries",
-    piSpec:"Mixed household goods & general merchandise · 15,000 KGS per 20FT container · mixed stock lot · 9 product groups"
+    piSpec:"Mixed household goods & general merchandise · 15,000 KGS · approx. 200,000 pcs per 20FT container · mixed stock lot · 9 product groups"
   };
   PRODS.push(SUNDRIES);
   var SUNDRIES_IDX = PRODS.length - 1;
