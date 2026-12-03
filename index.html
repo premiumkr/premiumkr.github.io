@@ -1009,6 +1009,10 @@
   .mord-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:11px}
   .mord-actions .btn{height:46px;font-size:13.5px;padding:0 12px}
   .mord .calc-tt{margin-top:11px}
+  .mord-actions .mord-link{grid-column:1 / -1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;font-size:13px;font-weight:800;background:#f1f8f3;border:1px solid #b9d9c6;color:#0d6b3f}
+  .mord-actions .mord-link:hover{background:#e3f3e9;border-color:#8cc4a3}
+  .mord-actions .mord-link.is-copied{background:#0d6b3f;border-color:#0d6b3f;color:#fff}
+  .mord-actions .mord-link.is-failed{background:#fdf1f1;border-color:#e7b3b3;color:#9b1c1c}
   @media (max-width:420px){.mord-actions{grid-template-columns:1fr}.mord-sum strong{font-size:17px}}
   .panel-actions{
     display:grid;grid-template-columns:1.25fr 1fr;gap:10px;
@@ -1894,6 +1898,7 @@
           <div class="mord-actions">
             <button class="btn btn-pay" id="m-ord-pay" type="button">💳 Pay</button>
             <a class="btn btn-wa" id="m-ord-wa" href="#" target="_blank" rel="noopener">💬 Order via WhatsApp</a>
+            <button class="btn mord-link" id="m-ord-link" type="button">🔗 Copy Payment Link</button>
           </div>
           <div class="calc-tt" id="m-ord-tt" hidden>
             <b>T/T bank transfer details</b>
@@ -4018,6 +4023,18 @@
     var id = calcShareCopy.getAttribute("data-id");
     if(id) copyShareLink(id, calcShareCopy);
   });
+  /* One place that decides whether the calculator shows a share block, so the
+     modal's 🧮 button and the ?order=<id> deep link behave the same. */
+  function showCalcShare(id){
+    if(!calcShare) return;
+    if(id){
+      calcShare.hidden = false;
+      if(calcShareUrl){ calcShareUrl.textContent = shareUrl(id); calcShareUrl.href = shareUrl(id); }
+      if(calcShareCopy) calcShareCopy.setAttribute("data-id", id);
+    } else {
+      calcShare.hidden = true;
+    }
+  }
   function setSolo(list, itemIdx){
     var on = !!(list && list.length);
     soloItems = on ? list.slice() : [];
@@ -4040,15 +4057,7 @@
     if(soloBox) soloBox.hidden = false;
     if(soloMeta) soloMeta.innerHTML = it ? decode(it.meta) : "";
     if(soloBtn) soloBtn.hidden = !it;
-    if(calcShare){
-      if(it && it.id){
-        calcShare.hidden = false;
-        if(calcShareUrl){ calcShareUrl.textContent = shareUrl(it.id); calcShareUrl.href = shareUrl(it.id); }
-        if(calcShareCopy) calcShareCopy.setAttribute("data-id", it.id);
-      } else {
-        calcShare.hidden = true;
-      }
-    }
+    showCalcShare(it && it.id ? it.id : null);
   }
   function openCalcSolo(list, itemIdx){
     var soloItem = ITEMS[itemIdx] || null;
@@ -4084,6 +4093,12 @@
   if(mCalc) mCalc.addEventListener("click", function(){
     var it = current;
     openCalc(it && typeof it.calcModel === "number" ? it.calcModel : -1);
+    /* opened from an item: keep the payment-link block on that item's /order/<id>/ page */
+    showCalcShare(it && it.id ? it.id : null);
+  });
+  var mOrdLink = document.getElementById("m-ord-link");
+  if(mOrdLink) mOrdLink.addEventListener("click", function(){
+    if(current && current.id) copyShareLink(current.id, mOrdLink);
   });
   var mShare = document.getElementById("m-share");
   if(mShare) mShare.addEventListener("click", function(){
