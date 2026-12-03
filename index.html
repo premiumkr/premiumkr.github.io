@@ -2162,6 +2162,34 @@
       calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
     },
     {
+      id:"glassware",
+      cat:"Glassware · Tableware", cats:["glassware"], isNew:true,
+      title:"Assorted Glassware Stock Sale — 80,000 KG",
+      badge:"4 × 20FT · 80,000 KG",
+      price:"From USD 0.80", unit:"/ kg",
+      fromLabel:"Lowest bulk price · 4 × 20FT",
+      meta:"Existing warehouse stock · drinking glasses, glass cups, wine glasses, juice glasses, liquor glasses · 20,000 KG per 20FT · 4 × 20FT available (80,000 KG) · 1 × 20FT USD 20,000 · 4 × 20FT USD 64,000 · CIF any seaport",
+      calc:true, calcModel:28, calcLabel:"🧮 Order &amp; Pay · Glassware",
+      buyLink:"?order=glassware",
+      poster:A+"unified-glassware.jpg",
+      photos:["d-glass-01","d-glass-02","d-glass-03","d-glass-04","d-glass-05","d-glass-06","d-glass-07","d-glass-08","d-glass-09","d-glass-10","d-glass-11"],
+      specs:[
+        ["1 × 20FT · 20,000 KG","USD 20,000 · USD 1.00 / KG"],
+        ["2 × 20FT · 40,000 KG","USD 38,000 · USD 19,000 / container · USD 0.95 / KG"],
+        ["3 × 20FT · 60,000 KG","USD 54,000 · USD 18,000 / container · USD 0.90 / KG"],
+        ["4 × 20FT · 80,000 KG (all stock)","USD 64,000 · USD 16,000 / container · USD 0.80 / KG"],
+        ["Range","Drinking glasses · glass cups · wine glasses · juice glasses · liquor glasses · various glassware products (Pasabahce and more)"],
+        ["Container","20FT container = 20,000 KG (20 tons) · total available 4 × 20FT = 80,000 KG"],
+        ["Condition","Existing warehouse stock · export cartons on pallets"],
+        ["Origin","Republic of Korea"],
+        ["Terms","CIF any seaport · 100% advance T/T"],
+        ["Shipping","CIF any seaport · ocean freight to your nearest port"]
+      ],
+      msg:"Hello, I am interested in your assorted glassware stock sale — 80,000 KG available in 4 × 20FT containers (20,000 KG per 20FT), existing warehouse stock, drinking glasses, glass cups, wine glasses, juice glasses and liquor glasses. Your price tiers: 1 × 20FT (20,000 KG) USD 20,000 (USD 1.00/kg), 2 × 20FT (40,000 KG) USD 38,000 (USD 0.95/kg), 3 × 20FT (60,000 KG) USD 54,000 (USD 0.90/kg), 4 × 20FT (80,000 KG) USD 64,000 (USD 0.80/kg) — CIF any seaport. The quantity I need is: . Please confirm the item mix and the loading schedule.",
+      note:"Existing warehouse stock in Korea · drinking glasses, glass cups, wine glasses, juice glasses and liquor glasses, with Pasabahce and other brands in the mix · 20,000 KG per 20FT · up to 4 × 20FT (80,000 KG) · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
+    },
+
+    {
       id:"general-merchandise",
       cat:"Mixed Sundries · General Merchandise", cats:["sundries"], isNew:true,
       title:"Mixed Household Goods &amp; General Merchandise — 3 × 20FT",
@@ -2928,7 +2956,7 @@
     } catch(err){}
   }
 
-  var NEW_IDS = ["general-merchandise", "mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
+  var NEW_IDS = ["glassware", "general-merchandise", "mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
   function cardFor(it, i){
@@ -2997,6 +3025,7 @@
     {key:"running", label:"👟 HOKA Running"},
     {key:"pads", label:"🧴 Korean Sanitary Pads"},
     {key:"sundries", label:"🧺 General Merchandise"},
+    {key:"glassware", label:"🥂 Glassware"},
     {key:"hot", label:"🔥 Today Hot Promotion", hot:true},
     {key:"smartphone", label:"Smartphone"},
     {key:"others", label:"Apple Watch & Audio"},
@@ -3716,6 +3745,21 @@
   };
   PRODS.push(SUNDRIES);
   var SUNDRIES_IDX = PRODS.length - 1;
+  var GLASSWARE = {
+    kind:"glassware",
+    name:"Assorted Glassware Stock Sale",
+    sub:"20FT container unit · 20,000 KG per 20FT · existing warehouse stock · mixed glassware · CIF any seaport",
+    moq:1, max:4, step:1,
+    unit:"container", unitShort:"containers",
+    quick:[1,2,3,4],
+    quickLabels:["1 × 20FT · USD 20,000","2 × 20FT · USD 38,000","3 × 20FT · USD 54,000","4 × 20FT · USD 64,000"],
+    tiers:[{min:1,p:20000},{min:2,p:19000},{min:3,p:18000},{min:4,p:16000}],
+    ladder:"1 × 20FT USD 20,000 (USD 1.00/kg) · 2 × 20FT USD 38,000 (USD 0.95/kg) · 3 × 20FT USD 54,000 (USD 0.90/kg) · 4 × 20FT USD 64,000 (USD 0.80/kg) · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"glassware",
+    piSpec:"Assorted glassware stock sale · 20,000 KG per 20FT container · drinking glasses, glass cups, wine glasses, juice glasses, liquor glasses · existing warehouse stock"
+  };
+  PRODS.push(GLASSWARE);
+  var GLASSWARE_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -3733,16 +3777,16 @@
   function basePrice(p){ return isLot(p) ? p.tiers[0].p : p.t[0]; }
   function shipNote(dhl, cif, intl){
     if(intl && !dhl && !cif) return "International shipping included";
-    if(intl) return "International shipping included for watches · DHL door delivery for phones and AirPods · CIF any seaport for shoes, slippers, socks, football shoes, jerseys, polo, bags, puffers, underwear, HOKA shoes & sanitary pads";
+    if(intl) return "International shipping included for watches · DHL door delivery for phones and AirPods · CIF any seaport for shoes, slippers, socks, football shoes, jerseys, polo, bags, puffers, underwear, HOKA shoes, sanitary pads, general merchandise & glassware";
     if(cif && !dhl) return "CIF any seaport — ocean freight to your nearest port";
-    if(cif && dhl) return "DHL door delivery included · shoes, slippers, socks, football shoes, jerseys, polo, bags, puffers, underwear, HOKA shoes & sanitary pads CIF any seaport";
+    if(cif && dhl) return "DHL door delivery included · shoes, slippers, socks, football shoes, jerseys, polo, bags, puffers, underwear, HOKA shoes, sanitary pads, general merchandise & glassware CIF any seaport";
     return "Inc. DHL door delivery";
   }
   function shipNoteText(dhl, cif, intl){
     if(intl && !dhl && !cif) return "International shipping included";
     if(intl) return "International shipping included for watches · DHL for phones & AirPods · CIF any seaport for the rest";
     if(cif && !dhl) return "CIF any seaport";
-    if(cif && dhl) return "DHL door delivery included · shoes, slippers, socks, football shoes, jerseys, polo, bags, puffers, underwear, HOKA shoes & sanitary pads CIF any seaport";
+    if(cif && dhl) return "DHL door delivery included · shoes, slippers, socks, football shoes, jerseys, polo, bags, puffers, underwear, HOKA shoes, sanitary pads, general merchandise & glassware CIF any seaport";
     return "Inc. DHL door delivery";
   }
 
