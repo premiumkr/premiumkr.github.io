@@ -2157,6 +2157,37 @@
       calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
     },
     {
+      id:"general-merchandise",
+      cat:"Mixed Sundries · General Merchandise", cats:["sundries"], isNew:true,
+      title:"Mixed Household Goods &amp; General Merchandise — 3 × 20FT",
+      badge:"3 × 20FT · 45,000 KGS",
+      price:"USD 0.87", unit:"/ KG",
+      fromLabel:"Lowest bulk price · 3 × 20FT",
+      meta:"45,000 KGS in 3 × 20FT containers · 9 product groups · mixed stock lot · export packing · ready for immediate shipment · 1 × 20FT USD 15,000 · 2 × 20FT USD 28,000 · 3 × 20FT USD 39,000 · CIF any seaport",
+      calc:true, calcModel:27, calcLabel:"🧮 Order &amp; Pay · General Merchandise",
+      buyLink:"?order=general-merchandise",
+      poster:A+"unified-general-merchandise.jpg",
+      photos:["d-sundries-01","d-sundries-02","d-sundries-03","d-sundries-04","d-sundries-05","d-sundries-06","d-sundries-07","d-sundries-08","d-sundries-09","d-sundries-10","d-sundries-11","d-sundries-12","d-sundries-13","d-sundries-14","d-sundries-15","d-sundries-16"],
+      specs:[
+        ["1 × 20FT · 15,000 KGS","USD 15,000 · USD 1.00 / KG"],
+        ["2 × 20FT · 30,000 KGS","USD 28,000 · USD 0.93 / KG"],
+        ["3 × 20FT · 45,000 KGS","USD 39,000 · USD 0.87 / KG"],
+        ["Terms","CIF any seaport · 100% advance T/T"],
+        ["Origin","Republic of Korea"],
+        ["Container","20FT container · 15,000 KGS each"],
+        ["Packing","Export cartons on pallets · mixed stock lot"],
+        ["PRODUCT MIX · per 20FT","Household goods 4,000 KGS · Stationery items 2,500 KGS · Gift items 2,000 KGS · Kitchenware 2,000 KGS"],
+        ["","Toys 1,500 KGS · Bags &amp; pouches 1,000 KGS · Home decor items 800 KGS · Seasonal products 700 KGS · Mixed general merchandise 500 KGS"],
+        ["TOTAL WEIGHT","15,000 KGS per 20FT · 45,000 KGS for 3 × 20FT"],
+        ["INCLUDED PRODUCTS","Household items · Stationery products · Gift articles · Kitchen accessories · Toys &amp; children's items · Bags &amp; pouches · Home decoration items · Seasonal goods · Mixed sundries"],
+        ["SALES CONDITIONS","Mixed stock lot · Export packing · Ready for immediate shipment · Suitable for wholesalers, dollar stores, retailers and importers · Large variety of fast-moving consumer products"],
+        ["Offer price","USD 15,000 CIF any seaport per 20FT / 15,000 KGS · USD 1.00 per KG · serious buyers only"],
+        ["Shipping","CIF any seaport · ocean freight to your nearest port"]
+      ],
+      msg:"Hello, I am interested in your mixed household goods & general merchandise stock lot from Korea — 3 × 20FT containers, 45,000 KGS. Price: 1 × 20FT (15,000 KGS) USD 15,000 (USD 1.00/kg), 2 × 20FT (30,000 KGS) USD 28,000 (USD 0.93/kg), 3 × 20FT (45,000 KGS) USD 39,000 (USD 0.87/kg), CIF any seaport. Product mix per 20FT: household goods 4,000 kg, stationery 2,500 kg, gift items 2,000 kg, kitchenware 2,000 kg, toys 1,500 kg, bags & pouches 1,000 kg, home decor 800 kg, seasonal 700 kg, mixed sundries 500 kg. The quantity I need is: . Please confirm availability and the shipping schedule.",
+      note:"Mixed stock lot from Korea · 9 product groups · 15,000 KGS per 20FT · 3 × 20FT (45,000 KGS) available · export packing · ready for immediate shipment · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
+    },
+    {
       id:"mens-dress-shoes",
       cat:"Luxury Brand · Men's Dress Shoes", cats:["luxury","luxshoes","dressshoes"], isNew:true,
       title:"Men's Premium Leather Dress Shoes — 300 pairs",
@@ -2892,7 +2923,7 @@
     } catch(err){}
   }
 
-  var NEW_IDS = ["mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
+  var NEW_IDS = ["general-merchandise", "mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
   function cardFor(it, i){
@@ -2960,6 +2991,7 @@
     {key:"socks", label:"🧦 Nike Socks"},
     {key:"running", label:"👟 HOKA Running"},
     {key:"pads", label:"🧴 Korean Sanitary Pads"},
+    {key:"sundries", label:"🧺 General Merchandise"},
     {key:"hot", label:"🔥 Today Hot Promotion", hot:true},
     {key:"smartphone", label:"Smartphone"},
     {key:"others", label:"Apple Watch & Audio"},
@@ -3664,6 +3696,21 @@
   };
   PRODS.push(DRESSSHOES);
   var DRESSSHOES_IDX = PRODS.length - 1;
+  var SUNDRIES = {
+    kind:"sundries",
+    name:"Mixed Household Goods & General Merchandise",
+    sub:"20FT container unit · 15,000 KGS per 20FT · mixed stock lot · 9 product groups · CIF any seaport",
+    moq:1, max:3, step:1,
+    unit:"container", unitShort:"containers",
+    quick:[1,2,3],
+    quickLabels:["1 × 20FT · USD 15,000","2 × 20FT · USD 28,000","3 × 20FT · USD 39,000"],
+    tiers:[{min:1,p:15000},{min:2,p:14000},{min:3,p:13000}],
+    ladder:"1 × 20FT USD 15,000 (USD 1.00/kg) · 2 × 20FT USD 28,000 (USD 0.93/kg) · 3 × 20FT USD 39,000 (USD 0.87/kg) · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"mixed sundries",
+    piSpec:"Mixed household goods & general merchandise · 15,000 KGS per 20FT container · mixed stock lot · 9 product groups"
+  };
+  PRODS.push(SUNDRIES);
+  var SUNDRIES_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -3766,7 +3813,7 @@
         total += line;
         lines.push("• " + p.name + (isLot(p) ? "" : " 1TB") + " — " + q.toLocaleString("en-US") + " " + p.unitShort + " × " + money(u) + "/" + p.unit + " = " + money(line) + (p.ship ? " · " + p.ship : ""));
         items.push(piLineFor(p, q, u, line));
-        var uLabel = p.unitShort === "bales" ? (q === 1 ? " bale" : " bales") : (q === 1 ? " pc" : " pcs");
+        var uLabel = p.unitShort === "bales" ? (q === 1 ? " bale" : " bales") : p.unitShort === "containers" ? (q === 1 ? " container" : " containers") : (q === 1 ? " pc" : " pcs");
         if(p.shipMode === "cif"){ if(p.unitShort === "pairs"){ pairs += q; } else { cifPcs += q; cifBits.push((p.cifLabel || (p.kind === "polo" ? "polo" : p.kind === "hoka" ? "running shoes" : p.kind === "pads" ? "sanitary pads" : "jersey")) + " " + q.toLocaleString("en-US") + uLabel); } } else if(p.shipMode === "intl"){ intl += q; } else { dhl += q; }
       }
     });
