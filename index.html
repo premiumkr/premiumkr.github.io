@@ -2255,6 +2255,33 @@
     },
 
     {
+      id:"family-apparel-1000",
+      cat:"Nonbrand Apparel · Men · Women &amp; Kids", cats:["nonbrand","family"], isNew:true,
+      title:"Korean Men's, Women's &amp; Kids' Clothing — 1,000 pcs",
+      badge:"1,000 pcs · MOQ 1,000",
+      price:"USD 1.00", unit:"/ pc",
+      fromLabel:"Unit price",
+      meta:"1,000 pcs set · men's 360 pcs · women's 440 pcs · kids' 200 pcs · MOQ 1,000 pcs · USD 1.00 / pc · USD 1,000 total · CIF any seaport",
+      calc:true, calcModel:29, calcLabel:"🧮 Order &amp; Pay · Clothing 1,000 pcs",
+      buyLink:"?order=family-apparel-1000",
+      poster:A+"unified-family-apparel-1000.jpg",
+      photos:["d-kfam-01","d-kfam-02","d-kfam-03","d-kfam-04","d-kfam-05","d-kfam-06","d-kfam-07","d-kfam-08","d-kfam-09","d-kfam-10","d-kfam-11","d-kfam-12","d-kfam-13","d-kfam-14"],
+      specs:[
+        ["Total","1,000 pcs — men's 360 · women's 440 · kids' 200"],
+        ["Men's clothing — 360 pcs","Shirts 100 · pants 80 · outerwear 80 · t-shirts 100"],
+        ["Women's clothing — 440 pcs","Shirts 60 · dresses 40 · one-piece dresses 100 · skirts 60 · pants 80 · t-shirts 100"],
+        ["Kids' clothing — 200 pcs","Shirts 80 · dresses 60 · pants 60"],
+        ["Unit price","USD 1.00 / pc — CIF any seaport"],
+        ["Order value","USD 1,000 for 1,000 pcs"],
+        ["MOQ","1,000 pcs"],
+        ["Condition","Brand new stock · ready to ship from Seoul, Korea"],
+        ["Terms","T/T · CIF any seaport"]
+      ],
+      msg:"Hello, I am interested in your Korean men's, women's & kids' clothing set — 1,000 pcs (men's 360, women's 440, kids' 200) at USD 1.00/pc, USD 1,000 total, MOQ 1,000 pcs, CIF any seaport. Please send the style and size breakdown and photos of the current stock.",
+      note:"1,000 pcs set from Seoul stock · men's 360 pcs (shirts · pants · outerwear · t-shirts) · women's 440 pcs (shirts · dresses · one-piece dresses · skirts · pants · t-shirts) · kids' 200 pcs (shirts · dresses · pants) · USD 1.00 / pc · USD 1,000 total · MOQ 1,000 pcs · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
+    },
+
+    {
       id:"family-apparel",
       cat:"Nonbrand Apparel · Men's, Women's &amp; Kids'", cats:["nonbrand","family"], isNew:true,
       title:"Men's, Women's &amp; Kids' Apparel Stocklot — 50,000 pcs",
@@ -2961,7 +2988,7 @@
     } catch(err){}
   }
 
-  var NEW_IDS = ["glassware", "general-merchandise", "mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
+  var NEW_IDS = ["family-apparel-1000", "glassware", "general-merchandise", "mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
   function cardFor(it, i){
@@ -3765,6 +3792,21 @@
   };
   PRODS.push(GLASSWARE);
   var GLASSWARE_IDX = PRODS.length - 1;
+  var CLOTHING1K = {
+    kind:"clothing1k",
+    name:"Korean Men's, Women's & Kids' Clothing — 1,000 pcs",
+    sub:"1,000 pcs set · men's 360 · women's 440 · kids' 200 · MOQ 1,000 pcs · USD 1.00 / pc · CIF any seaport",
+    moq:1000, max:100000, step:1000,
+    unit:"pc", unitShort:"pcs",
+    quick:[1000,2000,5000,10000],
+    quickLabels:["1,000 pcs · USD 1,000","2,000 pcs · USD 2,000","5,000 pcs · USD 5,000","10,000 pcs · USD 10,000"],
+    tiers:[{min:1000,p:1}],
+    ladder:"1,000+ pcs USD 1.00 / pc · MOQ 1,000 pcs · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"clothing",
+    piSpec:"Korean men's, women's & kids' clothing · 1,000 pcs set (men's 360 · women's 440 · kids' 200) · brand new"
+  };
+  PRODS.push(CLOTHING1K);
+  var CLOTHING1K_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
