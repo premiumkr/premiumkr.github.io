@@ -2895,23 +2895,28 @@
       id:"denim",
       cat:"Jean · Stocklot", cats:["jean"],
       title:"Denim Jeans Stocklot — Brand New",
-      badge:"Stocklot",
-      price:"USD 1.50", unit:"/ pc",
-      meta:"Mixed styles &amp; sizes · by container",
+      badge:"MOQ 1,000 pcs · 30,000 pcs (1 × 20FT)",
+      price:"From USD 1.50", unit:"/ pc",
+      meta:"MOQ 1,000 pcs · 1,000 pcs USD 2.20 / pc · 5,000 pcs USD 2.00 / pc · 10,000 pcs USD 1.80 / pc · 30,000 pcs (1 × 20FT) USD 1.50 / pc · CIF any seaport",
+      tierChart:[["1,000 pcs · MOQ","2.20","USD 2,200",0],["5,000 pcs","2.00","USD 10,000",0],["10,000 pcs","1.80","USD 18,000",0],["30,000 pcs · 1 × 20FT","1.50","USD 45,000",1]],
       calc:true, calcModel:15, calcLabel:"🧮 Order &amp; Pay · Denim",
       buyLink:"?order=denim",
       poster:A+"poster-denim.jpg",
       photos:["d-denim-13","d-denim-14","d-denim-15","d-denim-16","d-denim-17","d-denim-18","d-denim-19","d-denim-20","d-denim-21","d-denim-01","d-denim-02","d-denim-03","d-denim-04","d-denim-05","d-denim-06","d-denim-07","d-denim-08","d-denim-09","d-denim-10","d-denim-11","d-denim-12"],
       specs:[
-        ["Unit price","USD 1.50 / pc"],
+        ["1,000 pcs (MOQ)","USD 2.20 / pc — USD 2,200 total"],
+        ["5,000 pcs","USD 2.00 / pc — USD 10,000 total"],
+        ["10,000 pcs","USD 1.80 / pc — USD 18,000 total"],
+        ["30,000 pcs · 1 × 20FT","USD 1.50 / pc — USD 45,000 total"],
+        ["Unit price","USD 2.20 / pc at 1,000 pcs · USD 1.50 / pc at 30,000 pcs"],
         ["Condition","Brand new stocklot"],
         ["Styles","Men's &amp; women's denim, mixed"],
         ["Sizes","Mixed sizes, stacks by size"],
         ["Packing","Baled stocklot, warehouse loaded"],
-        ["Shipping","Quoted per destination"]
+        ["Shipping","CIF any seaport"]
       ],
-      msg:"Hello, I am interested in your Denim Jeans Stocklot at USD 1.50/pc. Please send the available styles, the size breakdown, quantity per container and the shipping quote.",
-      note:"Baled stocklot, men's and women's denim mixed — the current size curve and style mix are confirmed from stock photos on WhatsApp."
+      msg:"Hello, I am interested in your brand-new denim jeans stocklot (men's & women's, mixed styles and sizes). Your volume prices: 1,000 pcs USD 2.20/pc (USD 2,200), 5,000 pcs USD 2.00/pc (USD 10,000), 10,000 pcs USD 1.80/pc (USD 18,000), 30,000 pcs (1 × 20FT) USD 1.50/pc (USD 45,000) — CIF any seaport. My quantity is: . Please send the available styles, the size breakdown and photos of the current stock.",
+      note:"MOQ 1,000 pcs · volume: 1,000 pcs USD 2.20 / pc · 5,000 pcs USD 2.00 / pc · 10,000 pcs USD 1.80 / pc · 30,000 pcs (1 × 20FT) USD 1.50 / pc · CIF any seaport. Baled stocklot, men's and women's denim mixed — the current size curve and style mix are confirmed from stock photos on WhatsApp. Tap a quantity above and the unit price and total update automatically."
     },
 
     {
@@ -3633,13 +3638,14 @@
   var DENIM = {
     kind:"denim",
     name:"Denim Jeans Stocklot",
-    sub:"Brand new stocklot · men's & women's · mixed sizes · baled · by container",
-    moq:1000, max:500000, step:1000,
+    sub:"Brand new stocklot · men's & women's · mixed sizes · baled · MOQ 1,000 pcs · 30,000 pcs (1 × 20FT) · CIF any seaport",
+    moq:1000, max:30000, step:1000,
     unit:"pc", unitShort:"pcs",
-    quick:[1000,5000,10000,20000],
-    tiers:[{min:1000,p:1.5}],
-    ladder:"USD 1.50 /pc · CIF any seaport · shipping quoted per port",
-    ship:"CIF any seaport · quoted per port", shipMode:"cif", cifLabel:"denim"
+    quick:[1000,5000,10000,30000],
+    quickLabels:["1,000 pcs · $2.20/pc","5,000 pcs · $2.00/pc","10,000 pcs · $1.80/pc","30,000 pcs · $1.50/pc"],
+    tiers:[{min:1000,p:2.2},{min:5000,p:2.0},{min:10000,p:1.8},{min:30000,p:1.5}],
+    ladder:"1,000 pcs (MOQ) USD 2.20 · 5,000 pcs USD 2.00 · 10,000 pcs USD 1.80 · 30,000 pcs (1 × 20FT) USD 1.50 /pc · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"denim"
   };
   PRODS.push(DENIM);
   var DENIM_IDX = PRODS.length - 1;
