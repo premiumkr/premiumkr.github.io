@@ -970,6 +970,16 @@
   .m-price strong{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;line-height:1}
   .m-price span{font-size:13px;color:var(--muted);font-weight:700}
   .m-meta{margin:8px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+  .mtiers{margin:13px 0 0;padding:12px 14px 10px;border:1px solid #ecdcae;border-radius:14px;background:linear-gradient(180deg,#fdfaef,#faf2dc)}
+  .mtiers-head{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9a7c1f;margin:0 0 7px}
+  .mtier{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;width:100%;padding:6px 0;border-top:1px solid #f0e5c4;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;font:inherit}
+  .mtier:first-of-type{border-top:0}
+  .mtier span{font-size:13px;font-weight:700;color:#26364a}
+  .mtier strong{font-size:13.5px;font-weight:800;color:#0a1826;white-space:nowrap}
+  .mtier em{font-style:normal;font-size:12px;font-weight:700;color:#8b7a3a;white-space:nowrap}
+  .mtier:hover strong,.mtier[aria-pressed="true"] strong{color:#8a6a00}
+  .mtier[aria-pressed="true"]{border-radius:8px;background:rgba(201,162,39,.10)}
+  .mtiers-note{margin:7px 0 0;font-size:11.5px;line-height:1.5;color:#8b7a3a;font-weight:600}
   .specs{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
   .specs li{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed #e6ebf1;font-size:13px;line-height:1.45}
   .specs b{font-weight:700;color:var(--muted-2);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
@@ -1876,6 +1886,7 @@
       <div>
         <div class="m-price"><strong id="m-price"></strong><span id="m-unit"></span></div>
         <p class="m-meta" id="m-meta"></p>
+        <div class="mtiers" id="m-tiers" hidden></div>
         <div class="mord" id="m-ord" hidden>
           <div class="mord-head"><b>Order &amp; Payment</b><span id="m-ord-ship"></span></div>
           <div class="mord-row" id="m-ord-model-row" hidden>
@@ -2259,26 +2270,30 @@
       cat:"Nonbrand Apparel · Men · Women &amp; Kids", cats:["nonbrand","family"], isNew:true,
       title:"Korean Men's, Women's &amp; Kids' Clothing — 1,000 pcs",
       badge:"1,000 pcs · MOQ 1,000",
-      price:"USD 1.00", unit:"/ pc",
+      price:"USD 1.50", unit:"/ pc",
       fromLabel:"Unit price",
-      meta:"1,000 pcs set · men's 360 pcs · women's 440 pcs · kids' 200 pcs · MOQ 1,000 pcs · USD 1.00 / pc · USD 1,000 total · CIF any seaport",
+      meta:"1,000 pcs set · men's 360 pcs · women's 440 pcs · kids' 200 pcs · MOQ 1,000 pcs · 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport",
+      tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",1],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",0]],
       calc:true, calcModel:29, calcLabel:"🧮 Order &amp; Pay · Clothing 1,000 pcs",
       buyLink:"?order=family-apparel-1000",
       poster:A+"unified-family-apparel-1000.jpg",
       photos:["d-kfam-01","d-kfam-02","d-kfam-03","d-kfam-04","d-kfam-05","d-kfam-06","d-kfam-07","d-kfam-08","d-kfam-09","d-kfam-10","d-kfam-11","d-kfam-12","d-kfam-13","d-kfam-14"],
       specs:[
+        ["1,000 pcs (MOQ)","USD 1.50 / pc — USD 1,500 total"],
+        ["50,000 pcs · 1 × 20FT","USD 0.80 / pc — USD 40,000 total"],
+        ["100,000 pcs · 1 × 40FT HC","USD 0.45 / pc — USD 45,000 total"],
         ["Total","1,000 pcs — men's 360 · women's 440 · kids' 200"],
         ["Men's clothing — 360 pcs","Shirts 100 · pants 80 · outerwear 80 · t-shirts 100"],
         ["Women's clothing — 440 pcs","Shirts 60 · dresses 40 · one-piece dresses 100 · skirts 60 · pants 80 · t-shirts 100"],
         ["Kids' clothing — 200 pcs","Shirts 80 · dresses 60 · pants 60"],
-        ["Unit price","USD 1.00 / pc — CIF any seaport"],
-        ["Order value","USD 1,000 for 1,000 pcs"],
+        ["Unit price","USD 1.50 / pc — CIF any seaport"],
+        ["Order value","USD 1,500 for 1,000 pcs"],
         ["MOQ","1,000 pcs"],
         ["Condition","Brand new stock · ready to ship from Seoul, Korea"],
         ["Terms","T/T · CIF any seaport"]
       ],
-      msg:"Hello, I am interested in your Korean men's, women's & kids' clothing set — 1,000 pcs (men's 360, women's 440, kids' 200) at USD 1.00/pc, USD 1,000 total, MOQ 1,000 pcs, CIF any seaport. Please send the style and size breakdown and photos of the current stock.",
-      note:"1,000 pcs set from Seoul stock · men's 360 pcs (shirts · pants · outerwear · t-shirts) · women's 440 pcs (shirts · dresses · one-piece dresses · skirts · pants · t-shirts) · kids' 200 pcs (shirts · dresses · pants) · USD 1.00 / pc · USD 1,000 total · MOQ 1,000 pcs · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
+      msg:"Hello, I am interested in your Korean men's, women's & kids' clothing set — 1,000 pcs (men's 360, women's 440, kids' 200) at USD 1.50/pc, USD 1,500 total, MOQ 1,000 pcs, CIF any seaport. Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000). Please send the style and size breakdown and photos of the current stock.",
+      note:"1,000 pcs set from Seoul stock · men's 360 pcs (shirts · pants · outerwear · t-shirts) · women's 440 pcs (shirts · dresses · one-piece dresses · skirts · pants · t-shirts) · kids' 200 pcs (shirts · dresses · pants) · USD 1.50 / pc · USD 1,500 total at 1,000 pcs · MOQ 1,000 pcs · volume: 50,000 pcs USD 0.80 / pc (USD 40,000) · 100,000 pcs USD 0.45 / pc (USD 45,000) · CIF any seaport. Tap a quantity above and the price and total update automatically, or issue a Proforma Invoice."
     },
 
     {
@@ -2781,9 +2796,10 @@
       id:"mega-apparel",
       cat:"Nonbrand Apparel · Hot deal", cats:["hot","nonbrand"], hot:true,
       title:"Mega Apparel Deal — Brand New Non-Brand Stocklot",
-      badge:"Ready to ship",
-      price:"USD 0.45", unit:"/ pc",
-      meta:"100,000 pcs · 1 × 40FT HC · 20FT (50,000 pcs) partial OK",
+      badge:"MOQ 1,000 pcs · up to 100,000 pcs",
+      price:"From USD 0.45", unit:"/ pc",
+      meta:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport",
+      tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",0],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",1]],
       calc:true, calcModel:13, calcLabel:"🧮 Order &amp; Pay · Mega Apparel",
       buyLink:"?order=mega-apparel",
       poster:A+"poster-mega-apparel.jpg",
@@ -2804,18 +2820,21 @@
         "d-mega-lot-04","d-mega-lot-05","d-mega-lot-06","d-mega-lot-07","d-mega-lot-08","d-mega-lot-09","d-mega-lot-10","d-mega-lot-11","d-mega-lot-12","d-mega-lot-13","d-mega-lot-14","d-mega-lot-15","d-mega-lot-16","d-mega-lot-17","d-mega-lot-18","d-mega-lot-19","d-mega-lot-20"
       ],
       specs:[
-        ["Quantity","100,000 pcs (1 × 40FT HC)"],
-        ["Unit price","USD 0.45 / pc"],
-        ["Order value","USD 45,000"],
-        ["Man apparel","40,000 pcs — Shirts 10,000 · Pants 8,000 · Outer 12,000 · Tee 10,000"],
-        ["Woman apparel","60,000 pcs — Shirts 10,000 · Dress 8,000 · One Piece 9,000 · Skirts 10,000 · Pants 8,000 · Outer 7,000 · Tee 8,000"],
-        ["Partial order","OK — 1 × 20FT container (50,000 pcs) also available, message on WhatsApp for pricing"],
+        ["1,000 pcs (MOQ)","USD 1.50 / pc — USD 1,500 total"],
+        ["50,000 pcs · 1 × 20FT","USD 0.80 / pc — USD 40,000 total"],
+        ["100,000 pcs · 1 × 40FT HC","USD 0.45 / pc — USD 45,000 total"],
+        ["Quantity","1,000 pcs MOQ · 100,000 pcs available (1 × 40FT HC)"],
+        ["Unit price","USD 1.50 / pc at 1,000 pcs · USD 0.45 / pc at 100,000 pcs"],
+        ["Order value","USD 1,500 at 1,000 pcs · USD 45,000 at 100,000 pcs"],
+        ["Man apparel — 100,000 pcs lot","40,000 pcs — Shirts 10,000 · Pants 8,000 · Outer 12,000 · Tee 10,000"],
+        ["Woman apparel — 100,000 pcs lot","60,000 pcs — Shirts 10,000 · Dress 8,000 · One Piece 9,000 · Skirts 10,000 · Pants 8,000 · Outer 7,000 · Tee 8,000"],
+        ["Partial order","OK — 1,000 pcs MOQ up to 100,000 pcs in one 40FT HC. Any quantity in between: tap a quantity in Order &amp; Payment"],
         ["Shipping","CIF any seaport"],
         ["Condition","Brand new, non-brand"],
         ["Origin","Ready to ship from Korea"]
       ],
-      msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal: 100,000 pcs (1 x 40FT HC) at USD 0.45/pc CIF any seaport. Please send me the stock details, photos and the shipping schedule.",
-      note:"Partial order OK: 1 × 20FT container (50,000 pcs) also available — message on WhatsApp for pricing. Prices and quantities are confirmed on WhatsApp before any order is placed."
+      msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal (brand new non-brand stocklot from Korea, MOQ 1,000 pcs, up to 100,000 pcs in 1 x 40FT HC). Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000) CIF any seaport. The quantity I need is: . Please send me the stock details, photos and the shipping schedule.",
+      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. Tap a quantity above and the unit price and total update automatically. Prices and quantities are confirmed on WhatsApp before any order is placed."
     },
 
     {
@@ -3105,6 +3124,7 @@
   var mPrice = document.getElementById("m-price");
   var mUnit = document.getElementById("m-unit");
   var mMeta = document.getElementById("m-meta");
+  var mTiers = document.getElementById("m-tiers");
   var mSpecs = document.getElementById("m-specs");
   var mPromo = document.getElementById("m-promo");
   var mNote = document.getElementById("m-note");
@@ -3131,6 +3151,23 @@
     for(var i=0;i<btns.length;i++){ btns[i].setAttribute("aria-current", i===gi ? "true" : "false"); }
   }
 
+  /* Volume price chart (3 tiers and up) in the item modal — quantity, unit price and order value
+     at a glance. Tapping a row sets that quantity in the Order & Payment block below it. */
+  function renderTierChart(it){
+    if(!mTiers) return;
+    var rows = it && it.tierChart;
+    if(!rows || !rows.length){ mTiers.hidden = true; mTiers.innerHTML = ""; return; }
+    mTiers.hidden = false;
+    var unit = String((it.unit || "/ pc")).replace(/^\s*\/\s*/, "");
+    mTiers.innerHTML = '<b class="mtiers-head">Volume price · ' + rows.length + ' tiers · tap a quantity</b>'
+      + rows.map(function(r){
+          var qm = /^([0-9,]+)/.exec(r[0]);
+          var q = qm ? Number(qm[1].replace(/,/g, "")) : 0;
+          return '<button class="mtier" type="button" data-q="' + q + '" aria-pressed="false">'
+            + '<span>' + r[0] + '</span><strong>USD ' + r[1] + ' / ' + unit + '</strong><em>' + r[2] + '</em></button>';
+        }).join("")
+      + '<p class="mtiers-note">Tap a quantity — the unit price and total in Order &amp; Payment switch automatically.</p>';
+  }
   function openItem(i){
     var it = ITEMS[i];
     current = it;
@@ -3141,6 +3178,7 @@
     mPrice.innerHTML = it.price;
     mUnit.textContent = it.unit;
     mMeta.innerHTML = it.meta;
+    renderTierChart(it);
     mSpecs.innerHTML = it.specs.map(function(s){
       return "<li><b>"+s[0]+"</b><span>"+s[1]+"</span></li>";
     }).join("");
@@ -3568,12 +3606,13 @@
   var MEGA = {
     kind:"mega",
     name:"Mega Apparel Deal",
-    sub:"Brand new non-brand stocklot · 100,000 pcs per 40FT HC · CIF any seaport",
-    moq:100000, max:600000, step:50000,
+    sub:"Brand new non-brand stocklot · MOQ 1,000 pcs · up to 100,000 pcs (1 × 40FT HC) · CIF any seaport",
+    moq:1000, max:100000, step:1000,
     unit:"pc", unitShort:"pcs",
-    quick:[100000,200000,400000,600000],
-    tiers:[{min:100000,p:0.45}],
-    ladder:"100,000 pcs (1 × 40FT HC) USD 0.45 /pc · 20FT 50,000 pcs partial order quoted on WhatsApp",
+    quick:[1000,50000,100000],
+    quickLabels:["1,000 pcs · $1.50/pc","50,000 pcs · $0.80/pc","100,000 pcs · $0.45/pc"],
+    tiers:[{min:1000,p:1.5},{min:50000,p:0.8},{min:100000,p:0.45}],
+    ladder:"1,000 pcs (MOQ) USD 1.50 · 50,000 pcs (1 × 20FT) USD 0.80 · 100,000 pcs (1 × 40FT HC) USD 0.45 /pc · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"apparel"
   };
   PRODS.push(MEGA);
@@ -3795,13 +3834,13 @@
   var CLOTHING1K = {
     kind:"clothing1k",
     name:"Korean Men's, Women's & Kids' Clothing — 1,000 pcs",
-    sub:"1,000 pcs set · men's 360 · women's 440 · kids' 200 · MOQ 1,000 pcs · USD 1.00 / pc · CIF any seaport",
+    sub:"1,000 pcs set · men's 360 · women's 440 · kids' 200 · MOQ 1,000 pcs · USD 1.50 / pc · CIF any seaport",
     moq:1000, max:100000, step:1000,
     unit:"pc", unitShort:"pcs",
-    quick:[1000,2000,5000,10000],
-    quickLabels:["1,000 pcs · USD 1,000","2,000 pcs · USD 2,000","5,000 pcs · USD 5,000","10,000 pcs · USD 10,000"],
-    tiers:[{min:1000,p:1}],
-    ladder:"1,000+ pcs USD 1.00 / pc · MOQ 1,000 pcs · CIF any seaport",
+    quick:[1000,50000,100000],
+    quickLabels:["1,000 pcs · $1.50/pc","50,000 pcs · $0.80/pc","100,000 pcs · $0.45/pc"],
+    tiers:[{min:1000,p:1.5},{min:50000,p:0.8},{min:100000,p:0.45}],
+    ladder:"1,000 pcs (MOQ) USD 1.50 · 50,000 pcs USD 0.80 · 100,000 pcs USD 0.45 / pc · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"clothing",
     piSpec:"Korean men's, women's & kids' clothing · 1,000 pcs set (men's 360 · women's 440 · kids' 200) · brand new"
   };
@@ -4661,6 +4700,11 @@
     for(var b = 0; b < btns.length; b++){
       btns[b].setAttribute("aria-pressed", Number(btns[b].getAttribute("data-q")) === q ? "true" : "false");
     }
+    if(mTiers && !mTiers.hidden){
+      [].forEach.call(mTiers.querySelectorAll(".mtier"), function(r){
+        r.setAttribute("aria-pressed", Number(r.getAttribute("data-q")) === q ? "true" : "false");
+      });
+    }
     if(ordPay) ordPay.disabled = !(q > 0);
     if(mOrdPi) mOrdPi.disabled = !(q > 0);
     if(ordWa) ordWa.href = wa(ordMessage());
@@ -4687,6 +4731,18 @@
     var q = Number(b.getAttribute("data-q"));
     ordState.qty = (ordState.qty === q) ? 0 : q;
     ordUpdate();
+  });
+  /* Volume price chart in the modal: tapping a tier sets that quantity in Order & Payment,
+     so the unit price and total change together. */
+  if(mTiers) mTiers.addEventListener("click", function(e){
+    var row = e.target.closest(".mtier");
+    if(!row) return;
+    var q = Number(row.getAttribute("data-q")) || 0;
+    if(!q || !ordState.it) return;
+    ordState.qty = q;
+    ordUpdate();
+    var box = document.getElementById("m-ord");
+    if(box && box.scrollIntoView){ try { box.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch(err){ box.scrollIntoView(); } }
   });
   if(ordSelect) ordSelect.addEventListener("change", function(){
     ordState.idx = Number(ordSelect.value) || 0;
