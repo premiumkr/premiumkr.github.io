@@ -2275,6 +2275,11 @@
       buyLink:"?order=general-merchandise",
       poster:A+"unified-general-merchandise.jpg",
       photos:["d-sundries-01","d-sundries-02","d-sundries-03","d-sundries-04","d-sundries-05","d-sundries-06","d-sundries-07","d-sundries-08","d-sundries-09","d-sundries-10","d-sundries-11","d-sundries-12","d-sundries-13","d-sundries-14","d-sundries-15","d-sundries-16"],
+      videos:[
+        {src:A+"videos/vid-household-01.mp4", poster:A+"videos/vid-household-01-poster.jpg", cap:"Household stock wrapped and labelled in bales — packed for export loading"},
+        {src:A+"videos/vid-household-02.mp4", poster:A+"videos/vid-household-02-poster.jpg", cap:"Cartons opened on our stock floor — kids' bags, flip-flops and household goods"},
+        {src:A+"videos/vid-household-03.mp4", poster:A+"videos/vid-household-03-poster.jpg", cap:"Hats, gloves and bags sorted in cartons — mixed sundries from our Korea warehouse"}
+      ],
       specs:[
         ["1 × 20FT · 15,000 KGS","USD 15,000 · USD 1.00 / KG"],
         ["2 × 20FT · 30,000 KGS","USD 28,000 · USD 0.93 / KG"],
@@ -2907,6 +2912,9 @@
       buyLink:"?order=underwear",
       poster:A+"unified-underwear.jpg",
       photos:["d-uw-01","d-uw-02","d-uw-03","d-uw-04","d-uw-05","d-uw-06","d-uw-07","d-uw-08","d-uw-09","d-uw-10","d-uw-11","d-uw-12","d-uw-13","d-uw-14","d-uw-15","d-uw-16","d-uw-17","d-uw-18","d-uw-19"],
+      videos:[
+        {src:A+"videos/vid-underwear-01.mp4", poster:A+"videos/vid-underwear-01-poster.jpg", cap:"Underwear stock in our Korea warehouse — poly-bagged bundles opened from the export cartons"}
+      ],
       specs:[
         ["Quantity","300,000 pcs total — 2 × 20FT containers (150,000 pcs each)"],
         ["MOQ","5,000 pcs"],
@@ -4265,7 +4273,13 @@
     calcIntro.hidden = true;
     if(soloBox) soloBox.hidden = false;
     if(soloMeta) soloMeta.innerHTML = it ? decode(it.meta) : "";
-    if(soloBtn) soloBtn.hidden = !it;
+    if(soloBtn){
+      soloBtn.hidden = !it;
+      /* items with real stock footage say so here, so the shared /order/<id>/ link leads to the video too */
+      soloBtn.innerHTML = (it && it.videos && it.videos.length)
+        ? "\ud83c\udfac View photos, video &amp; specs"
+        : "\ud83d\udcf7 View photos &amp; specs";
+    }
     showCalcShare(it && it.id ? it.id : null);
   }
   function openCalcSolo(list, itemIdx){
