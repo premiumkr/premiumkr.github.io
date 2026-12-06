@@ -2235,34 +2235,34 @@
     },
     {
       id:"air-force-1",
-      cat:"Nike Footwear · Air Force 1 '07", cats:["shoes"], isNew:true,
-      title:"Nike Air Force 1 '07 — Triple White · 100 pairs",
-      badge:"100 pairs · men's 50 + women's 50",
-      price:"USD 30", unit:"/ pair",
-      fromLabel:"Offer price",
-      meta:"Nike Air Force 1 '07 Triple White · men's CW2288-111 50 pairs · women's DD8959-100 50 pairs · EU 36–45 · 100 pairs total · USD 30 / pair · full lot USD 3,000 · CIF any seaport",
+      cat:"Nike Footwear · Air Force 1", cats:["shoes"], isNew:true,
+      title:"Nike Air Force 1 — All White · 300 pairs",
+      badge:"300 pairs · EU 36–46",
+      price:"USD 35", unit:"/ pair",
+      fromLabel:"Lowest bulk price · 300 pairs",
+      meta:"Nike Air Force 1 All White · EU 36–46 all sizes · brand new · 300 pairs · 100 pairs (MOQ) USD 45 / pair · 200 pairs USD 40 / pair · 300 pairs USD 35 / pair · CIF any seaport", 
       calc:true, calcModel:31, calcLabel:"🧮 Order &amp; Pay · Air Force 1",
       buyLink:"?order=air-force-1",
       poster:A+"unified-air-force-1.jpg",
       photos:["d-af1-01","d-af1-02","d-af1-04","d-af1-07","d-af1-05","d-af1-03","d-af1-06","d-af1-08"],
       videos:[
-        {src:A+"videos/vid-air-force-1.mp4", poster:A+"videos/vid-air-force-1-poster.jpg", cap:"Nike Air Force 1 '07 Triple White — rows of pairs and stacked export cartons on our Korea stock floor"}
+        {src:A+"videos/vid-air-force-1.mp4", poster:A+"videos/vid-air-force-1-poster.jpg", cap:"Nike Air Force 1 All White — rows of pairs and stacked export cartons on our Korea stock floor"}
       ],
       specs:[
-        ["Model · men's","Nike Air Force 1 '07 · CW2288-111 · 50 pairs"],
-        ["Model · women's","Nike Air Force 1 '07 · DD8959-100 · 50 pairs"],
-        ["Total available","100 pairs — men's 50 + women's 50"],
-        ["Sizes","EU 36–45"],
-        ["Price","USD 30 / pair — full lot 100 pairs = USD 3,000"],
-        ["Colour / style","Triple White — classic all-white design"],
-        ["Condition","Brand new"],
+        ["Total available","300 pairs — all sizes available"],
+        ["Sizes","EU 36–46"],
+        ["100 pairs (MOQ)","USD 45 / pair — 100 pairs = USD 4,500"],
+        ["200 pairs","USD 40 / pair — 200 pairs = USD 8,000"],
+        ["300 pairs (take all)","USD 35 / pair — 300 pairs = USD 10,500"],
+        ["Colour / style","All White — classic design"],
+        ["Condition","Brand new · complete with shoe box"],
         ["Packing","Individual shoe boxes, packed in export cartons"],
         ["Trade term","CIF any seaport"],
         ["Payment","T/T"]
       ],
-      msg:"Hello, I am interested in your Nike Air Force 1 '07 Triple White stock offer — brand new, men's CW2288-111 (50 pairs) and women's DD8959-100 (50 pairs), 100 pairs total, sizes EU 36–45, USD 30 per pair (full lot USD 3,000), CIF any seaport. The quantity I need is: . Please confirm availability and the shipment schedule to my port.",
-      note:"Nike Air Force 1 '07 Triple White · men's 50 + women's 50 · 100 pairs total · EU 36–45 · USD 30 / pair · CIF any seaport. The item card has the stock photos and a video filmed on our Korea stock floor — use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice.",
-      ask:"size run · men's and women's split · loading schedule · CIF shipping to your port"
+      msg:"Hello, I am interested in your Nike Air Force 1 All White stock offer — brand new, complete with shoe box, 300 pairs, sizes EU 36–46, CIF any seaport. Your bulk prices: 100 pairs (MOQ) at USD 45/pair (USD 4,500), 200 pairs at USD 40/pair (USD 8,000), 300 pairs at USD 35/pair (USD 10,500). The quantity I need is: . Please confirm availability and the shipment schedule to my port.",
+      note:"Nike Air Force 1 All White · 300 pairs · EU 36–46 · brand new, complete with shoe box · 100 pairs (MOQ) USD 45 / pair · 200 pairs USD 40 / pair · 300 pairs USD 35 / pair · CIF any seaport. The item card has the stock photos and a video filmed on our Korea stock floor — use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice.",
+      ask:"size run · loading schedule · CIF shipping to your port"
     },
     {
       id:"glassware",
@@ -3979,16 +3979,16 @@
   var AIRPODS2_IDX = PRODS.length - 1;
   var AIRFORCE = {
     kind:"airforce",
-    name:"Nike Air Force 1 '07 — Triple White",
-    sub:"Men's CW2288-111 · women's DD8959-100 · EU 36–45 · 100 pairs · brand new · CIF any seaport",
-    moq:1, max:100, step:1,
+    name:"Nike Air Force 1 — All White",
+    sub:"EU 36–46 · all sizes · 300 pairs · brand new · complete with shoe box · CIF any seaport",
+    moq:100, max:300, step:100,
     unit:"pair", unitShort:"pairs",
-    quick:[10, 50, 100],
-    quickLabels:["10 pairs", "50 pairs · one model", "100 pairs · all stock"],
-    tiers:[{min:1,p:30}],
-    ladder:"USD 30 / pair · 100 pairs total available (men's 50 · women's 50) · CIF any seaport",
+    quick:[100, 200, 300],
+    quickLabels:["100 pairs · MOQ · $45/pair", "200 pairs · $40/pair", "300 pairs · take all · $35/pair"],
+    tiers:[{min:100,p:45}, {min:200,p:40}, {min:300,p:35}],
+    ladder:"100+ USD 45 · 200+ USD 40 · 300+ USD 35 /pair · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"Air Force 1",
-    piSpec:"Nike Air Force 1 '07 Triple White · men's CW2288-111 50 pairs · women's DD8959-100 50 pairs · EU 36–45 · 100 pairs · CIF any seaport"
+    piSpec:"Nike Air Force 1 All White · 300 pairs · EU 36–46 · brand new, complete with shoe box · CIF any seaport"
   };
   PRODS.push(AIRFORCE);
   var AIRFORCE_IDX = PRODS.length - 1;
