@@ -100,7 +100,7 @@
     document.title = s.name + " — " + money(s.price_usd) + " | Premium Korea Export Shop";
 
     var d = off(s);
-    var orderMsg = "Hello John, I want to order 1 piece of the " + s.name + " (" + money(s.price_usd) + ") from your shop. " +
+    var orderMsg = "Hello John, I want to order 1 piece from your shop: " + s.name + " (" + money(s.price_usd) + "). " +
       "Size: . Country: . Please confirm the stock, the DHL/EMS shipping cost to me and the Wise total.";
 
     var sizeBlock = "";
