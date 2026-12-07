@@ -130,6 +130,33 @@
     .head-cta .btn{padding:0 13px;font-size:12.5px}
   }
 
+  /* ---------- 1-pc sample / retail shop link ---------- */
+  .retail-bar{
+    display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+    background:linear-gradient(90deg,#e9b04a,#f6d79b 55%,#e9b04a);
+    color:#2a1b02;text-decoration:none;font-size:12.5px;font-weight:800;
+    letter-spacing:.045em;padding:7px 14px;text-align:center;line-height:1.25;
+  }
+  .retail-bar b{font-weight:900}
+  .retail-bar:hover{background:linear-gradient(90deg,#f0bd60,#ffe1a6 55%,#f0bd60)}
+  .head-cta .btn-retail{
+    background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;
+    box-shadow:0 8px 20px rgba(220,157,44,.3);border-color:rgba(255,255,255,.28);
+    font-weight:900;letter-spacing:.035em;
+  }
+  .head-cta .btn-retail:hover{box-shadow:0 12px 26px rgba(220,157,44,.42)}
+  .btn-retail .rs{display:none}
+  @media (max-width:820px){
+    .btn-retail .rt{display:none}
+    .btn-retail .rs{display:inline}
+    .head-cta .btn-retail{padding:0 11px;font-size:11px}
+    .retail-bar{font-size:11.5px;padding:6px 10px;gap:5px}
+  }
+  @media (max-width:420px){
+    .head-cta .btn-tg{display:none}
+    .head-cta .btn-retail{padding:0 9px;font-size:10.5px;letter-spacing:.02em}
+  }
+
   /* ---------- hero ---------- */
   .hero{
     position:relative;overflow:hidden;color:#fff;
@@ -1230,6 +1257,10 @@
 </head>
 <body>
 
+<a class="retail-bar" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener">
+  <b>Single piece sample orders available</b> · 1-PC SAMPLE / RETAIL SHOP →
+</a>
+
 <header class="head">
   <div class="wrap head-in">
     <a class="brand" href="#top" aria-label="Premium Korea Export, home">
@@ -1249,6 +1280,7 @@
       <a href="#why">Why us</a>
     </nav>
     <div class="head-cta">
+      <a class="btn btn-retail" id="head-retail" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener" title="Single piece sample orders available — retail shop"><span class="rt">1-PC SAMPLE / RETAIL SHOP →</span><span class="rs">1-PC SAMPLE →</span></a>
       <a class="btn btn-ghost" id="head-ch" href="https://whatsapp.com/channel/0029Vb8d6IXEawdnFjE8M02m" target="_blank" rel="noopener">Channel</a>
       <a class="btn btn-tg" id="head-tg" href="https://t.me/premiumkoreaexport" target="_blank" rel="noopener">Telegram</a>
       <a class="btn btn-wa" id="head-wa" href="https://wa.me/821094697255" target="_blank" rel="noopener">WhatsApp</a>
@@ -2852,27 +2884,28 @@
     {
       id:"moncler",
       cat:"Winter Puffer · Moncler", cats:["winter"],
-      title:"Moncler Winter Puffer Jackets — 50 pcs",
+      title:"Moncler Winter Puffer Jackets — 100 pcs",
       badge:"MOQ 1 pc",
-      price:"From USD 400", unit:"/ pc · 50 pcs",
-      meta:"MOQ 1 pc · 1–9 USD 600 · 10–49 USD 500 · 50 pcs USD 400 /pc · CIF any seaport",
+      price:"From USD 200", unit:"/ pc · 100 pcs",
+      meta:"MOQ 1 pc · 1+ USD 400 · 10+ USD 300 · 50+ USD 250 · 100 pcs USD 200 /pc · CIF any seaport",
       calc:true, calcModel:10, calcLabel:"🧮 Order &amp; Pay · Moncler",
       buyLink:"?order=moncler",
-      poster:A+"poster-moncler.jpg",
+      poster:A+"unified-moncler.jpg",
       photos:["d-moncler-01","d-moncler-02","d-moncler-03","d-moncler-04","d-moncler-05","d-moncler-06","d-moncler-07","d-moncler-08","d-moncler-09"],
       specs:[
-        ["MOQ · unit price","1 pc — USD 600 / pc"],
-        ["10–49 pcs","USD 500 / pc — 10 pcs = USD 5,000"],
-        ["50 pcs (take all)","USD 400 / pc — 50 pcs = USD 20,000"],
-        ["Price tiers","1+ USD 600 · 10+ USD 500 · 50 USD 400 /pc"],
-        ["Available stock","50 pcs"],
+        ["MOQ · unit price","1 pc — USD 400 / pc"],
+        ["10 pcs","USD 300 / pc — 10 pcs = USD 3,000"],
+        ["50 pcs","USD 250 / pc — 50 pcs = USD 12,500"],
+        ["100+ pcs","USD 200 / pc — 100 pcs = USD 20,000"],
+        ["Price tiers","1+ USD 400 · 10+ USD 300 · 50+ USD 250 · 100+ USD 200 /pc"],
+        ["Available stock","100 pcs"],
         ["Retail reference","USD 2,500 / pc"],
         ["Sizes","Men's &amp; women's — all sizes available"],
         ["Styles","Black · brown · navy · gold · white long puffer · all with the Moncler badge"],
         ["Shipping","CIF any seaport"]
       ],
-      msg:"Hello, I am interested in the Moncler winter puffer jackets (brand new, men's & women's, all sizes, 50 pcs available). Your price tiers: 1–9 pcs at USD 600/pc (1 pc = USD 600), 10–49 pcs at USD 500/pc (10 pcs = USD 5,000), 50 pcs at USD 400/pc (50 pcs = USD 20,000), CIF any seaport — retail USD 2,500/pc. My quantity is: . Please send the model list, the size curve and photos of the current stock.",
-      note:"MOQ 1 pc · 50 pcs available · CIF any seaport. Retail reference USD 2,500/pc. Use the 🧮 Order &amp; Pay calculator for a live total."
+      msg:"Hello, I am interested in the Moncler winter puffer jackets (brand new, men's & women's, all sizes, 100 pcs available). Your price tiers: 1 pc at USD 400/pc, 10 pcs at USD 300/pc (10 pcs = USD 3,000), 50 pcs at USD 250/pc (50 pcs = USD 12,500), 100 pcs at USD 200/pc (100 pcs = USD 20,000), CIF any seaport — retail USD 2,500/pc. My quantity is: . Please send the model list, the size curve and photos of the current stock.",
+      note:"MOQ 1 pc · 100 pcs available · CIF any seaport. Retail reference USD 2,500/pc. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
@@ -3684,12 +3717,12 @@
   var MONCLER = {
     kind:"moncler",
     name:"Moncler Winter Puffer Jackets",
-    sub:"Brand new · men's & women's · all sizes · MOQ 1 pc · 50 pcs available · CIF any seaport",
-    moq:1, max:50, step:1,
+    sub:"Brand new · men's & women's · all sizes · MOQ 1 pc · 100 pcs available · CIF any seaport",
+    moq:1, max:100, step:1,
     unit:"pc", unitShort:"pcs",
-    quick:[1,10,50],
-    tiers:[{min:1,p:600},{min:10,p:500},{min:50,p:400}],
-    ladder:"1–9 USD 600 · 10–49 USD 500 · 50 pcs (take all) USD 400 /pc · retail USD 2,500",
+    quick:[1,10,50,100],
+    tiers:[{min:1,p:400},{min:10,p:300},{min:50,p:250},{min:100,p:200}],
+    ladder:"1+ USD 400 · 10+ USD 300 · 50+ USD 250 · 100+ USD 200 /pc · retail USD 2,500",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"Moncler"
   };
   PRODS.push(MONCLER);
