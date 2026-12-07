@@ -90,7 +90,7 @@
 
   /* ---------------- detail ---------------- */
   function renderDetail(items, id) {
-    var host = document.getElementById("shop-detail");
+    var host = document.getElementById("shop-detail") || document.getElementById("app");
     if (!host) return;
     var s = items.filter(function (x) { return x.id === id; })[0];
     if (!s) {
