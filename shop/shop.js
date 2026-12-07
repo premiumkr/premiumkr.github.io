@@ -1,12 +1,10 @@
-/* Premium Korea Export — /shop/ single-piece shop
-   Everything on the page comes from /shop/data.json. Change a price there, commit, done. */
+/* Premium Korea Export — /shop/ single-piece storefront
+   All products and prices come from /shop/data.json. */
 (function () {
   "use strict";
 
-  var WA_NUMBER = "821092457255";              // sales WhatsApp · +82 10-9245-7255
-  var WISE_URL = "https://wise.com/send-money/";
+  var WA_NUMBER = "821092457255";     // John · +82 10-9245-7255
   var DATA_URL = "/shop/data.json";
-  var CATALOG_URL = "/";
 
   function wa(text) { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
   function esc(s) {
@@ -14,182 +12,151 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function money(n) { return "USD " + Number(n).toLocaleString("en-US"); }
-  function off(sku) {
-    if (!sku.retail_ref_usd || sku.retail_ref_usd <= sku.price_usd) return 0;
-    return Math.round((1 - sku.price_usd / sku.retail_ref_usd) * 100);
-  }
-  function stockLine(sku) {
-    if (sku.stock == null) return "Ask us for the current quantity";
-    return sku.stock.toLocaleString("en-US") + " in stock";
-  }
-  function photo(sku, i) { return sku.photos && sku.photos[i] ? sku.photos[i] : ""; }
-  /* cards use the 600px -thumb file; if a new photo has no thumb yet the full file is loaded instead */
-  function thumbSrc(src) { return /-thumb\./.test(src) ? src : src.replace(/\.(jpe?g|png|webp)$/i, "-thumb.$1"); }
-  function imgTag(src, alt) {
-    return '<img src="' + esc(thumbSrc(src)) + '" data-full="' + esc(src) + '" alt="' + esc(alt) +
+  function money(n) { return "$" + Number(n).toLocaleString("en-US"); }
+  function thumb(src) { return /-thumb\./.test(src) ? src : src.replace(/\.(jpe?g|png|webp)$/i, "-thumb.$1"); }
+  function photoTag(src, alt) {
+    return '<img src="' + esc(thumb(src)) + '" data-full="' + esc(src) + '" alt="' + esc(alt) +
       '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full">';
   }
+  function discountOf(item, data) {
+    if (!item.retail_usd || item.retail_usd <= item.price_usd) return 0;
+    return Math.round((1 - item.price_usd / item.retail_usd) * 100);
+  }
 
-  /* ---------------- list ---------------- */
-  function renderList(items) {
-    var host = document.getElementById("shop-grid");
-    if (!host) return;
-    var cats = ["All"];
-    items.forEach(function (s) {
-      if (cats.indexOf(s.category) === -1) cats.push(s.category);
-    });
+  /* ---------------- product grid ---------------- */
+  function renderList(data) {
+    var items = data.items || [];
+    /* only brands that actually have a piece in stock are shown */
+    var cats = (data.categories || [])
+      .filter(function (c) { return items.some(function (it) { return it.category === c.id; }); })
+      .map(function (c) { return { id: c.id, label: c.label }; });
+    var chips = document.getElementById("filters");
+    var grid = document.getElementById("grid");
+    var counter = document.getElementById("count");
 
-    var chips = document.getElementById("shop-chips");
     if (chips) {
-      chips.innerHTML = cats.map(function (c, i) {
-        return '<button class="chip" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' + esc(c) + "</button>";
+      var all = [{ id: "All", label: "All" }].concat(cats);
+      chips.innerHTML = all.map(function (c, i) {
+        return '<button type="button" data-cat="' + esc(c.id) + '" aria-pressed="' + (i === 0) + '">' + esc(c.label) + "</button>";
       }).join("");
       chips.addEventListener("click", function (e) {
-        var b = e.target.closest(".chip");
+        var b = e.target.closest("button[data-cat]");
         if (!b) return;
-        Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (x) {
+        Array.prototype.forEach.call(chips.querySelectorAll("button"), function (x) {
           x.setAttribute("aria-pressed", String(x === b));
         });
         paint(b.getAttribute("data-cat"));
       });
     }
 
-    var counter = document.getElementById("shop-count");
-
     function paint(cat) {
-      var list = items.filter(function (s) { return cat === "All" || s.category === cat; });
-      if (counter) counter.textContent = list.length + (list.length === 1 ? " item" : " items");
+      var list = items.filter(function (it) { return cat === "All" || it.category === cat; });
+      if (counter) counter.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
       if (!list.length) {
-        host.innerHTML = '<p class="loading">Nothing in this category yet — message us on WhatsApp and we will show you what is in stock.</p>';
+        grid.className = "";
+        grid.innerHTML = '<p class="empty">No pieces in this line yet.</p>';
         return;
       }
-      host.innerHTML = list.map(function (s) {
-        var d = off(s);
-        var meta = s.retail_ref_usd
-          ? "Local retail ~" + money(s.retail_ref_usd)
-          : (s.sizes && s.sizes.length ? s.sizes.length + " sizes" : stockLine(s));
-        return '<a class="card" href="/shop/' + esc(s.id) + '/">' +
-            '<div class="card-img">' + imgTag(photo(s, 0), s.name) +
-              '<span class="tag">' + (s.condition === "pre-owned" ? "Pre-owned" : "Brand new") + "</span>" +
+      grid.className = "grid";
+      grid.innerHTML = list.map(function (it) {
+        var d = discountOf(it, data);
+        return '<a class="card" href="/shop/' + esc(it.id) + '/">' +
+            '<div class="thumb">' + photoTag(it.photos[0], it.name) +
+              (d ? '<span class="save">-' + d + "%</span>" : "") +
             "</div>" +
-            '<div class="card-body">' +
-              '<span class="card-brand">' + esc(s.brand || s.category) + "</span>" +
-              "<h3>" + esc(s.name) + "</h3>" +
-              '<p class="card-meta">' + esc(meta) + (d ? ' · <b style="color:#0d6b3f">' + d + "% below retail</b>" : "") + "</p>" +
-              '<div class="card-foot">' +
-                '<span class="price">' + money(s.price_usd) + '</span><span class="unit">/ piece</span>' +
-                '<span class="stock">' + esc(stockLine(s)) + "</span>" +
-              "</div>" +
-            "</div>" +
+            '<span class="brandline">' + esc(it.brand || it.category) + "</span>" +
+            "<h3>" + esc(it.name) + "</h3>" +
+            '<p class="priceline">' +
+              (it.retail_usd ? "<s>" + money(it.retail_usd) + "</s>" : "") +
+              "<b>" + money(it.price_usd) + "</b>" +
+            "</p>" +
           "</a>";
       }).join("");
     }
     paint("All");
   }
 
-  /* ---------------- detail ---------------- */
-  function renderDetail(items, id) {
-    var host = document.getElementById("shop-detail") || document.getElementById("app");
+  /* ---------------- product page ---------------- */
+  function renderDetail(data, id) {
+    var host = document.getElementById("detail") || document.getElementById("app");
     if (!host) return;
-    var s = items.filter(function (x) { return x.id === id; })[0];
-    if (!s) {
-      host.innerHTML = '<div class="err">We could not find that item. <a href="/shop/">Back to the shop</a>.</div>';
+    var items = data.items || [];
+    var it = items.filter(function (x) { return x.id === id; })[0];
+    if (!it) {
+      host.innerHTML = '<p class="err">This piece is no longer listed. <a href="/shop/">See all pieces</a>.</p>';
       return;
     }
-    document.title = s.name + " — " + money(s.price_usd) + " | Premium Korea Export Shop";
+    var d = discountOf(it, data);
+    document.title = it.name + " — " + money(it.price_usd) + " | Premium Korea Export Shop";
 
-    var d = off(s);
-    var orderMsg = "Hello John, I want to order 1 piece from your shop: " + s.name + " (" + money(s.price_usd) + "). " +
-      "Size: . Country: . Please confirm the stock, the DHL/EMS shipping cost to me and the Wise total.";
-
-    var sizeBlock = "";
-    if (s.sizes && s.sizes.length) {
-      var isEu = s.sizes[0].indexOf("EU") === 0;
-      sizeBlock = '<div class="size-block"><h3>' + (isEu ? "Sizes" : "Options") + "</h3>" +
-        '<div class="sizes">' + s.sizes.map(function (z) { return '<span class="size">' + esc(z) + "</span>"; }).join("") + "</div>" +
-        '<p class="size-hint">Tell us the size with your order — we confirm that exact piece before you pay.</p></div>';
-    } else {
-      sizeBlock = '<div class="size-block"><h3>Sizes</h3>' +
-        '<p class="size-hint">Men\'s and women\'s sizes — message us with the size you need and we send a photo of that piece.</p></div>';
-    }
-
-    var gallery = s.photos.map(function (p, i) {
-      return '<img src="' + esc(p) + '" alt="' + esc(s.name) + " — photo " + (i + 1) + '" loading="' + (i ? "lazy" : "eager") + '" decoding="async">';
-    });
-    var thumbs = s.photos.map(function (p, i) {
+    var main = '<div class="gmain" id="gmain">' +
+      '<img src="' + esc(it.photos[0]) + '" alt="' + esc(it.name) + '" decoding="async">' + "</div>";
+    var thumbs = it.photos.length > 1 ? '<div class="gthumbs">' + it.photos.map(function (p, i) {
       return '<button type="button" data-i="' + i + '" aria-current="' + (i === 0) + '" aria-label="Photo ' + (i + 1) + '">' +
-        imgTag(p, "") + "</button>";
+        photoTag(p, "") + "</button>";
+    }).join("") + "</div>" : "";
+
+    var sizes = (it.sizes || []).map(function (s) {
+      return '<button type="button" data-size="' + esc(s) + '" aria-pressed="false">' + esc(s) + "</button>";
     }).join("");
 
+    host.className = "detail";
     host.innerHTML =
-      '<div class="gallery">' +
-        '<div class="gallery-main" id="gal-main">' + (gallery[0] || "") + "</div>" +
-        '<div class="gallery-thumbs" id="gal-thumbs">' + thumbs + "</div>" +
-      "</div>" +
-      "<div>" +
-        '<span class="detail-brand">' + esc((s.brand ? s.brand + " · " : "") + s.category) + "</span>" +
-        "<h1>" + esc(s.name) + "</h1>" +
-        '<div class="pill-row">' +
-          '<span class="pill ok">' + (s.condition === "pre-owned" ? "Pre-owned" : "Brand new") + "</span>" +
-          (d ? '<span class="pill">Well below local retail</span>' : "") +
-          '<span class="pill' + (s.stock == null ? " warn" : "") + '">' + esc(stockLine(s)) + "</span>" +
+      '<div class="gallery">' + main + thumbs + "</div>" +
+      '<div class="info">' +
+        '<span class="brandline">' + esc(it.brand || it.category) + "</span>" +
+        "<h1>" + esc(it.name) + "</h1>" +
+        '<div class="bigprice">' +
+          (it.retail_usd ? "<s>Retail " + money(it.retail_usd) + "</s>" : "") +
+          "<b>" + money(it.price_usd) + "</b>" +
+          (d ? "<i>" + d + "% off retail</i>" : "") +
         "</div>" +
-        '<div class="price-row"><span class="big">' + money(s.price_usd) + "</span>" +
-          '<span class="per">/ piece' + (s.retail_ref_usd ? " · local retail ~" + money(s.retail_ref_usd) : "") + "</span></div>" +
-        '<p class="draft">' + esc(s.note) + "</p>" +
-        sizeBlock +
-        '<div class="order-box" id="order">' +
-          "<h2>Order 1 piece — pay by Wise</h2>" +
-          '<p class="sub">One piece, ordered directly with us. No card, no online checkout, no middleman.</p>' +
-          '<ol class="order-list">' +
-            "<li><b>Message us on WhatsApp</b> with the item, your size and your country.</li>" +
-            "<li><b>We confirm</b> the piece is in stock, the DHL/EMS cost to your door and your exact total, then send our Wise transfer details.</li>" +
-            "<li><b>You pay by Wise</b>, we ship from Seoul with tracking and send you the tracking number.</li>" +
-          "</ol>" +
-          '<div class="order-actions">' +
-            '<a class="btn btn-wa" href="' + esc(wa(orderMsg)) + '" target="_blank" rel="noopener">💬 Order 1 piece on WhatsApp</a>' +
-            '<a class="btn btn-wise" href="' + WISE_URL + '" target="_blank" rel="noopener">Pay by Wise ↗</a>' +
-          "</div>" +
-          '<p class="order-foot">Payment by Wise transfer only — we do not take card payments. Shipping is quoted separately after we know your address.</p>' +
+        (sizes ? '<p class="sizelabel">Size</p><div class="sizes" id="sizes">' + sizes + "</div>" : "") +
+        '<div class="order">' +
+          '<a class="btn btn-wa" id="order-btn" href="' + esc(wa(orderText(it, null))) + '" target="_blank" rel="noopener">Order on WhatsApp</a>' +
+          '<p class="wise"><b>Pay by Wise</b> — we send the transfer details on WhatsApp after confirming size and shipping.</p>' +
+          '<p class="ship">Shipping by DHL worldwide. No card payments.</p>' +
+          (it.note ? '<p class="shipnote">' + esc(it.note) + "</p>" : "") +
         "</div>" +
       "</div>";
 
-    host.className = "detail";
-
-    var main = document.getElementById("gal-main");
-    var th = document.getElementById("gal-thumbs");
-    if (th && main) {
-      th.addEventListener("click", function (e) {
+    /* gallery */
+    var gm = document.getElementById("gmain");
+    var gt = host.querySelector(".gthumbs");
+    if (gt && gm) {
+      gt.addEventListener("click", function (e) {
         var b = e.target.closest("button[data-i]");
         if (!b) return;
-        var i = Number(b.getAttribute("data-i"));
-        main.innerHTML = gallery[i] || "";
-        Array.prototype.forEach.call(th.querySelectorAll("button"), function (x) {
+        var p = it.photos[Number(b.getAttribute("data-i"))];
+        gm.innerHTML = '<img src="' + esc(p) + '" alt="' + esc(it.name) + '" decoding="async">';
+        Array.prototype.forEach.call(gt.querySelectorAll("button"), function (x) {
           x.setAttribute("aria-current", String(x === b));
         });
       });
     }
 
-    /* the specs + shipping block below the gallery */
-    var specHost = document.getElementById("shop-spec");
-    if (specHost) {
-      var lines = String(s.specs || "").split("\n").filter(Boolean);
-      specHost.innerHTML =
-        '<section class="specs"><h2>Details</h2><ul>' +
-          lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") +
-        "</ul></section>" +
-        '<div class="ship-box">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>' +
-          "<div><b>Ships from " + esc(s.ship_from || "Seoul, Korea") + "</b><br>" +
-          "Shipping worldwide by DHL/EMS — shipping quoted separately. Every parcel gets a tracking number.</div>" +
-        "</div>" +
-        '<p style="margin:0 0 34px"><a class="btn btn-outline" href="/shop/">← Back to all items</a></p>';
+    /* size -> order message */
+    var sz = document.getElementById("sizes");
+    var btn = document.getElementById("order-btn");
+    var chosen = null;
+    if (sz && btn) {
+      sz.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-size]");
+        if (!b) return;
+        chosen = b.getAttribute("data-size");
+        Array.prototype.forEach.call(sz.querySelectorAll("button"), function (x) {
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+        btn.href = wa(orderText(it, chosen));
+        btn.textContent = "Order size " + chosen + " on WhatsApp";
+      });
     }
+  }
 
-    /* breadcrumb title */
-    var crumb = document.getElementById("crumb-name");
-    if (crumb) crumb.textContent = s.name;
+  function orderText(it, size) {
+    return "Hello John, I want to order 1 piece from your shop: " + it.name +
+      " (" + money(it.price_usd) + "). Size: " + (size || "please advise") +
+      ". My country: . Please confirm the stock, the DHL shipping cost and the Wise total.";
   }
 
   /* ---------------- boot ---------------- */
@@ -197,22 +164,17 @@
     var app = document.getElementById("app");
     var id = app ? app.getAttribute("data-sku") : null;
     fetch(DATA_URL, { cache: "no-store" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(function (items) {
-        if (!Array.isArray(items)) throw new Error("data.json is not a list");
-        if (id) renderDetail(items, id);
-        else renderList(items);
-        var loader = document.getElementById("shop-loading");
-        if (loader) loader.remove();
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        if (id) renderDetail(data, id); else renderList(data);
+        var l = document.getElementById("loading");
+        if (l) l.remove();
       })
       .catch(function (err) {
-        var loader = document.getElementById("shop-loading");
-        if (loader) {
-          loader.className = "err";
-          loader.textContent = "The price list could not be loaded (" + err.message + "). Please message us on WhatsApp.";
+        var l = document.getElementById("loading");
+        if (l) {
+          l.className = "err";
+          l.textContent = "The catalogue could not be loaded (" + err.message + "). Please message us on WhatsApp.";
         }
       });
   }

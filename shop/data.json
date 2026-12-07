@@ -1,46 +1,228 @@
-[
-  {
-    "id": "moncler-puffer",
-    "name": "Moncler Winter Puffer Jacket",
-    "brand": "Moncler",
-    "category": "Outerwear",
-    "condition": "new",
-    "sizes": [],
-    "price_usd": 810,
-    "retail_ref_usd": 2500,
-    "stock": 50,
-    "photos": [
-      "shop/photos/moncler-puffer/01.jpg",
-      "shop/photos/moncler-puffer/02.jpg",
-      "shop/photos/moncler-puffer/03.jpg",
-      "shop/photos/moncler-puffer/04.jpg",
-      "shop/photos/moncler-puffer/05.jpg",
-      "shop/photos/moncler-puffer/06.jpg"
-    ],
-    "specs": "Genuine Moncler winter puffer jacket — brand new\nStyles — black · brown · navy · gold · white long puffer, all with the Moncler badge\nSizes — men's and women's, all sizes; tell us the size you need and we confirm that piece\nStock — 50 pcs in our Korea stock\nCondition — brand new, never worn",
-    "ship_from": "Seoul, Korea",
-    "note": "Draft price — to be confirmed. Well below the local retail price. One piece only. Shipping worldwide by DHL/EMS, quoted separately."
-  },
-  {
-    "id": "tnf-puffer",
-    "name": "The North Face Winter Puffer Jacket",
-    "brand": "The North Face",
-    "category": "Outerwear",
-    "condition": "new",
-    "sizes": [],
-    "price_usd": 270,
-    "retail_ref_usd": 500,
-    "stock": 100,
-    "photos": [
-      "shop/photos/tnf-puffer/01.jpg",
-      "shop/photos/tnf-puffer/02.jpg",
-      "shop/photos/tnf-puffer/03.jpg",
-      "shop/photos/tnf-puffer/04.jpg",
-      "shop/photos/tnf-puffer/05.jpg",
-      "shop/photos/tnf-puffer/06.jpg"
-    ],
-    "specs": "The North Face winter puffer jacket — brand new, 700-fill hooded styles\nColours — black · navy · grey · pink · white · beige · khaki · sky blue\nSizes — men's and women's, all sizes; tell us the size you need and we confirm that piece\nStock — 100 pcs in our Korea stock\nCondition — brand new, never worn",
-    "ship_from": "Seoul, Korea",
-    "note": "Draft price — to be confirmed. Well below the local retail price. One piece only. Shipping worldwide by DHL/EMS, quoted separately."
-  }
-]
+{
+  "currency": "USD",
+  "discount_pct": 40,
+  "min_retail_usd": 300,
+  "categories": [
+    {
+      "id": "moncler",
+      "label": "Moncler",
+      "retail_range": "USD 1,500 – 3,500",
+      "auth_check": "Monogram badge (colour fringe stitching, correct thread count) · Moncler navy neck label with size and art. number · hologram authenticity tag inside the left pocket · NFC tag on recent styles · down fill and baffle stitching on the stock photos.",
+      "status": "live"
+    },
+    {
+      "id": "arcteryx",
+      "label": "Arc'teryx",
+      "retail_range": "USD 600 – 1,200",
+      "auth_check": "Embroidered fossil logo (not printed) · Alpha SV / Beta AR naming on the inner label · Gore-Tex Pro membrane label · made-in and model/season code on the inner tag · taped seams and WaterTight zips.",
+      "status": "pending stock"
+    },
+    {
+      "id": "arcteryx-veilance",
+      "label": "Arc'teryx Veilance",
+      "retail_range": "USD 800 – 2,000",
+      "auth_check": "Woven (not printed) Veilance wordmark · inner label with model and season code · Gore-Tex Pro / Hadron face fabric · concealed zip pulls and minimal seaming.",
+      "status": "pending stock"
+    },
+    {
+      "id": "canada-goose",
+      "label": "Canada Goose",
+      "retail_range": "USD 900 – 2,000",
+      "auth_check": "Arctic Program disc badge (clean embroidery, no loose threads) · hologram tag with serial, verifiable at canada-goose.com · 'Made in Canada' label · YKK two-way zip · coyote fur ruff.",
+      "status": "pending stock"
+    },
+    {
+      "id": "moose-knuckles",
+      "label": "Moose Knuckles",
+      "retail_range": "USD 700 – 1,600",
+      "auth_check": "Metal moose-head logo patch and the 'Moose Knuckles' wordmark · hologram tag with serial · 'Made in Canada' label · fur ruff with correct buckle · heavyweight duck-down fill.",
+      "status": "pending stock"
+    },
+    {
+      "id": "stone-island",
+      "label": "Stone Island",
+      "retail_range": "USD 500 – 2,000",
+      "auth_check": "Compass badge on the left sleeve (precise embroidery, button fastening) · Certilogo 12-digit code on the inner label, checkable at certilogo.com · art. number label · garment-dyed fabric finish.",
+      "status": "pending stock"
+    },
+    {
+      "id": "parajumpers",
+      "label": "Parajumpers",
+      "retail_range": "USD 600 – 1,500",
+      "auth_check": "PJS patch with yellow hook on the left sleeve · 'Masterpiece' inner label with serial · YKK zips · ripstop nylon face and down fill.",
+      "status": "pending stock"
+    },
+    {
+      "id": "mackage-nobis",
+      "label": "Mackage · Nobis",
+      "retail_range": "USD 700 – 1,500",
+      "auth_check": "Mackage: metal 'M' logo and inner label with style code. Nobis: Nobis patch plus hologram tag and style code. Both: 'Made in Canada', branded zips, fur ruff.",
+      "status": "pending stock"
+    },
+    {
+      "id": "tnf-summit",
+      "label": "The North Face · Summit Series",
+      "retail_range": "USD 500 – 1,200",
+      "auth_check": "'SUMMIT SERIES' woven label and rope logo (not the standard box logo) · 800-fill ProDown label · Futurelight / Gore-Tex membrane tag · inner style code. The general TNF puffer line is not carried in this shop.",
+      "status": "pending stock"
+    }
+  ],
+  "items": [
+    {
+      "id": "moncler-black",
+      "name": "Moncler Puffer Jacket — Black",
+      "brand": "Moncler",
+      "category": "moncler",
+      "condition": "new",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "price_usd": 1500,
+      "retail_usd": 2500,
+      "discount_pct": 40,
+      "photos": [
+        "shop/photos/moncler-black/01.jpg",
+        "shop/photos/moncler-black/02.jpg"
+      ],
+      "note": "Price to be confirmed on WhatsApp before payment."
+    },
+    {
+      "id": "moncler-ivory",
+      "name": "Moncler Puffer Jacket — Ivory",
+      "brand": "Moncler",
+      "category": "moncler",
+      "condition": "new",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "price_usd": 1500,
+      "retail_usd": 2500,
+      "discount_pct": 40,
+      "photos": [
+        "shop/photos/moncler-ivory/01.jpg"
+      ],
+      "note": "Price to be confirmed on WhatsApp before payment."
+    },
+    {
+      "id": "moncler-white-long",
+      "name": "Moncler Long Puffer — White",
+      "brand": "Moncler",
+      "category": "moncler",
+      "condition": "new",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "price_usd": 1500,
+      "retail_usd": 2500,
+      "discount_pct": 40,
+      "photos": [
+        "shop/photos/moncler-white-long/01.jpg"
+      ],
+      "note": "Price to be confirmed on WhatsApp before payment."
+    },
+    {
+      "id": "moncler-navy-long",
+      "name": "Moncler Long Puffer — Navy",
+      "brand": "Moncler",
+      "category": "moncler",
+      "condition": "new",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "price_usd": 1500,
+      "retail_usd": 2500,
+      "discount_pct": 40,
+      "photos": [
+        "shop/photos/moncler-navy-long/01.jpg"
+      ],
+      "note": "Price to be confirmed on WhatsApp before payment."
+    },
+    {
+      "id": "moncler-fur-hood",
+      "name": "Moncler Fur-Hood Puffer — Black",
+      "brand": "Moncler",
+      "category": "moncler",
+      "condition": "new",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "price_usd": 1500,
+      "retail_usd": 2500,
+      "discount_pct": 40,
+      "photos": [
+        "shop/photos/moncler-fur-hood/01.jpg"
+      ],
+      "note": "Price to be confirmed on WhatsApp before payment."
+    },
+    {
+      "id": "moncler-white-hooded",
+      "name": "Moncler Hooded Puffer — White",
+      "brand": "Moncler",
+      "category": "moncler",
+      "condition": "new",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "price_usd": 1500,
+      "retail_usd": 2500,
+      "discount_pct": 40,
+      "photos": [
+        "shop/photos/moncler-white-hooded/01.jpg",
+        "shop/photos/moncler-white-hooded/02.jpg"
+      ],
+      "note": "Price to be confirmed on WhatsApp before payment."
+    },
+    {
+      "id": "moncler-charcoal-long",
+      "name": "Moncler Hooded Long Puffer — Charcoal",
+      "brand": "Moncler",
+      "category": "moncler",
+      "condition": "new",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "price_usd": 1500,
+      "retail_usd": 2500,
+      "discount_pct": 40,
+      "photos": [
+        "shop/photos/moncler-charcoal-long/01.jpg"
+      ],
+      "note": "Price to be confirmed on WhatsApp before payment."
+    }
+  ]
+}
