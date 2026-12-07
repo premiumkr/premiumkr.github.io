@@ -87,6 +87,8 @@
       return;
     }
     var d = discountOf(it, data);
+    var cat = (data.categories || []).filter(function (c) { return c.id === it.category; })[0] || {};
+    var auth = cat.auth_check || "";
     document.title = it.name + " — " + money(it.price_usd) + " | Premium Korea Export Shop";
 
     var main = '<div class="gmain" id="gmain">' +
@@ -115,9 +117,11 @@
         '<div class="order">' +
           '<a class="btn btn-wa" id="order-btn" href="' + esc(wa(orderText(it, null))) + '" target="_blank" rel="noopener">Order on WhatsApp</a>' +
           '<p class="wise"><b>Pay by Wise</b> — we send the transfer details on WhatsApp after confirming size and shipping.</p>' +
-          '<p class="ship">Shipping by DHL worldwide. No card payments.</p>' +
-          (it.note ? '<p class="shipnote">' + esc(it.note) + "</p>" : "") +
-        "</div>" +
+          '<p class="ship-1">Shipping by DHL worldwide. No card payments.</p>' +
+        '</div>' +
+        (it.requires_invoice ? '<p class="invoice">Original invoice/receipt required for listing — authenticity verified.</p>' : "") +
+        (auth ? '<details class="auth"><summary>How we verify authenticity</summary><p>' + esc(auth) + '</p></details>' : "") +
+        (it.note ? '<p class="shipnote">' + esc(it.note) + "</p>" : "") +
       "</div>";
 
     /* gallery */

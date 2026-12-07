@@ -6,65 +6,119 @@
     {
       "id": "moncler",
       "label": "Moncler",
+      "tier": "main",
       "retail_range": "USD 1,500 – 3,500",
-      "auth_check": "Monogram badge (colour fringe stitching, correct thread count) · Moncler navy neck label with size and art. number · hologram authenticity tag inside the left pocket · NFC tag on recent styles · down fill and baffle stitching on the stock photos.",
+      "auth_check": "Monogram badge: colour fringe stitching and thread count · Moncler navy neck label with size and art. number · hologram authenticity tag in the left pocket · NFC tag on recent styles · down fill and baffle stitching checked on our own photos.",
       "status": "live"
     },
     {
       "id": "arcteryx",
       "label": "Arc'teryx",
+      "tier": "main",
       "retail_range": "USD 600 – 1,200",
-      "auth_check": "Embroidered fossil logo (not printed) · Alpha SV / Beta AR naming on the inner label · Gore-Tex Pro membrane label · made-in and model/season code on the inner tag · taped seams and WaterTight zips.",
-      "status": "pending stock"
-    },
-    {
-      "id": "arcteryx-veilance",
-      "label": "Arc'teryx Veilance",
-      "retail_range": "USD 800 – 2,000",
-      "auth_check": "Woven (not printed) Veilance wordmark · inner label with model and season code · Gore-Tex Pro / Hadron face fabric · concealed zip pulls and minimal seaming.",
-      "status": "pending stock"
-    },
-    {
-      "id": "canada-goose",
-      "label": "Canada Goose",
-      "retail_range": "USD 900 – 2,000",
-      "auth_check": "Arctic Program disc badge (clean embroidery, no loose threads) · hologram tag with serial, verifiable at canada-goose.com · 'Made in Canada' label · YKK two-way zip · coyote fur ruff.",
-      "status": "pending stock"
-    },
-    {
-      "id": "moose-knuckles",
-      "label": "Moose Knuckles",
-      "retail_range": "USD 700 – 1,600",
-      "auth_check": "Metal moose-head logo patch and the 'Moose Knuckles' wordmark · hologram tag with serial · 'Made in Canada' label · fur ruff with correct buckle · heavyweight duck-down fill.",
+      "auth_check": "Embroidered fossil logo, never printed · Alpha SV / Beta AR model name on the inner label · Gore-Tex Pro membrane label · inner tag with model and season code · taped seams and WaterTight zips.",
       "status": "pending stock"
     },
     {
       "id": "stone-island",
       "label": "Stone Island",
+      "tier": "main",
       "retail_range": "USD 500 – 2,000",
-      "auth_check": "Compass badge on the left sleeve (precise embroidery, button fastening) · Certilogo 12-digit code on the inner label, checkable at certilogo.com · art. number label · garment-dyed fabric finish.",
+      "auth_check": "Compass badge on the left sleeve: dense embroidery, correct thread colours, button fastening · ART number tag (art. XXXXXX) on the inner neck label · Certilogo 12-digit code on the inner label, checked at certilogo.com · garment-dyed fabric and the 'Made in Italy' label.",
+      "status": "pending stock"
+    },
+    {
+      "id": "canada-goose",
+      "label": "Canada Goose",
+      "tier": "main",
+      "retail_range": "USD 900 – 2,000",
+      "auth_check": "Hologram tag with serial, checked at canada-goose.com · Arctic Program disc badge with clean embroidery and no loose threads · size and model number on the inner label · 'Made in Canada' label · YKK two-way zip · coyote fur ruff.",
+      "status": "pending stock"
+    },
+    {
+      "id": "moose-knuckles",
+      "label": "Moose Knuckles",
+      "tier": "hidden",
+      "retail_range": "USD 700 – 1,600",
+      "auth_check": "Metal moose-head logo patch with the 'Moose Knuckles' wordmark · hologram tag with serial · 'Made in Canada' label · fur ruff with the correct buckle · heavyweight duck-down fill.",
       "status": "pending stock"
     },
     {
       "id": "parajumpers",
       "label": "Parajumpers",
+      "tier": "hidden",
       "retail_range": "USD 600 – 1,500",
       "auth_check": "PJS patch with yellow hook on the left sleeve · 'Masterpiece' inner label with serial · YKK zips · ripstop nylon face and down fill.",
       "status": "pending stock"
     },
     {
+      "id": "arcteryx-veilance",
+      "label": "Arc'teryx Veilance",
+      "tier": "hidden",
+      "retail_range": "USD 800 – 2,000",
+      "auth_check": "Woven, never printed, Veilance wordmark · inner label with model and season code · Gore-Tex Pro or Hadron face fabric · concealed zip pulls and minimal seaming.",
+      "status": "pending stock"
+    },
+    {
       "id": "mackage-nobis",
       "label": "Mackage · Nobis",
+      "tier": "hidden",
       "retail_range": "USD 700 – 1,500",
-      "auth_check": "Mackage: metal 'M' logo and inner label with style code. Nobis: Nobis patch plus hologram tag and style code. Both: 'Made in Canada', branded zips, fur ruff.",
+      "auth_check": "Mackage: metal 'M' logo and inner label with style code. Nobis: Nobis patch, hologram tag and style code. Both: 'Made in Canada', branded zips, fur ruff.",
       "status": "pending stock"
     },
     {
       "id": "tnf-summit",
       "label": "The North Face · Summit Series",
+      "tier": "hidden",
       "retail_range": "USD 500 – 1,200",
-      "auth_check": "'SUMMIT SERIES' woven label and rope logo (not the standard box logo) · 800-fill ProDown label · Futurelight / Gore-Tex membrane tag · inner style code. The general TNF puffer line is not carried in this shop.",
+      "auth_check": "'SUMMIT SERIES' woven label and rope logo, not the standard box logo · 800-fill ProDown label · Futurelight or Gore-Tex membrane tag · inner style code. The general TNF puffer line is not carried in this shop.",
       "status": "pending stock"
+    },
+    {
+      "id": "louis-vuitton",
+      "label": "Louis Vuitton",
+      "tier": "luxury",
+      "retail_range": "USD 2,500 – 4,500",
+      "auth_check": "Clear 'Louis Vuitton' heat stamp with even depth · date code or RFID chip on pieces made after March 2021 · size and model label with the style code · monogram alignment across seams · engraved hardware and YKK zips · stitching density checked against the retail piece.",
+      "status": "pending stock",
+      "requires_invoice": true
+    },
+    {
+      "id": "prada",
+      "label": "Prada",
+      "tier": "luxury",
+      "retail_range": "USD 1,800 – 3,500",
+      "auth_check": "Enamelled triangle logo plaque with precise lettering · 'Prada' and 'Made in Italy' labels · inner tag with the article code and season · material and composition tag · stitching and zip pull finish.",
+      "status": "pending stock",
+      "requires_invoice": true
+    },
+    {
+      "id": "gucci",
+      "label": "Gucci",
+      "tier": "luxury",
+      "retail_range": "USD 2,000 – 4,000",
+      "auth_check": "'Gucci' neck label with the style code printed on the reverse · GG hardware engraving depth · 'Made in Italy' label · inner authenticity tag with serial · stitching and monogram alignment.",
+      "status": "pending stock",
+      "requires_invoice": true
+    },
+    {
+      "id": "dior",
+      "label": "Dior",
+      "tier": "luxury",
+      "retail_range": "USD 2,500 – 5,000",
+      "auth_check": "'Christian Dior' label with model and season code · serial number on the inner tag · 'Made in Italy / France' label · oblique monogram alignment at the seams · hardware and zip engraving.",
+      "status": "pending stock",
+      "requires_invoice": true
+    },
+    {
+      "id": "balenciaga",
+      "label": "Balenciaga",
+      "tier": "luxury",
+      "retail_range": "USD 1,800 – 3,500",
+      "auth_check": "'Balenciaga' logo and inner label with style code and season · 'Made in Italy' label · serial tag · hardware and zip engraving · stitching density and fabric weight.",
+      "status": "pending stock",
+      "requires_invoice": true
     }
   ],
   "items": [
@@ -89,7 +143,8 @@
         "shop/photos/moncler-black/01.jpg",
         "shop/photos/moncler-black/02.jpg"
       ],
-      "note": "Price to be confirmed on WhatsApp before payment."
+      "note": "Price to be confirmed on WhatsApp before payment.",
+      "requires_invoice": false
     },
     {
       "id": "moncler-ivory",
@@ -111,7 +166,8 @@
       "photos": [
         "shop/photos/moncler-ivory/01.jpg"
       ],
-      "note": "Price to be confirmed on WhatsApp before payment."
+      "note": "Price to be confirmed on WhatsApp before payment.",
+      "requires_invoice": false
     },
     {
       "id": "moncler-white-long",
@@ -133,7 +189,8 @@
       "photos": [
         "shop/photos/moncler-white-long/01.jpg"
       ],
-      "note": "Price to be confirmed on WhatsApp before payment."
+      "note": "Price to be confirmed on WhatsApp before payment.",
+      "requires_invoice": false
     },
     {
       "id": "moncler-navy-long",
@@ -155,7 +212,8 @@
       "photos": [
         "shop/photos/moncler-navy-long/01.jpg"
       ],
-      "note": "Price to be confirmed on WhatsApp before payment."
+      "note": "Price to be confirmed on WhatsApp before payment.",
+      "requires_invoice": false
     },
     {
       "id": "moncler-fur-hood",
@@ -177,7 +235,8 @@
       "photos": [
         "shop/photos/moncler-fur-hood/01.jpg"
       ],
-      "note": "Price to be confirmed on WhatsApp before payment."
+      "note": "Price to be confirmed on WhatsApp before payment.",
+      "requires_invoice": false
     },
     {
       "id": "moncler-white-hooded",
@@ -200,7 +259,8 @@
         "shop/photos/moncler-white-hooded/01.jpg",
         "shop/photos/moncler-white-hooded/02.jpg"
       ],
-      "note": "Price to be confirmed on WhatsApp before payment."
+      "note": "Price to be confirmed on WhatsApp before payment.",
+      "requires_invoice": false
     },
     {
       "id": "moncler-charcoal-long",
@@ -222,7 +282,8 @@
       "photos": [
         "shop/photos/moncler-charcoal-long/01.jpg"
       ],
-      "note": "Price to be confirmed on WhatsApp before payment."
+      "note": "Price to be confirmed on WhatsApp before payment.",
+      "requires_invoice": false
     }
   ]
 }

@@ -99,6 +99,14 @@ a{color:inherit;text-decoration:none}
 .wise{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.55}
 .wise b{color:var(--ink)}
 .ship{font-size:12px;color:var(--muted);margin:4px 0 0}
+.ship-1{font-size:12px;color:var(--muted);margin:4px 0 0}
+.invoice{font-size:12px;color:#8a5b00;background:#fdf8ec;border:1px solid #f0e2bd;border-radius:4px;padding:9px 11px;margin:14px 0 0;line-height:1.5}
+.auth{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.auth summary{font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
+.auth summary::-webkit-details-marker{display:none}
+.auth summary::after{content:" +";color:var(--muted)}
+.auth[open] summary::after{content:" –"}
+.auth p{font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
 .shipnote{font-size:11.5px;color:var(--muted-2);margin:14px 0 0}
 
 /* footer */
