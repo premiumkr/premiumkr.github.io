@@ -1,0 +1,46 @@
+[
+  {
+    "id": "moncler-puffer",
+    "name": "Moncler Winter Puffer Jacket",
+    "brand": "Moncler",
+    "category": "Outerwear",
+    "condition": "new",
+    "sizes": [],
+    "price_usd": 810,
+    "retail_ref_usd": 2500,
+    "stock": 50,
+    "photos": [
+      "shop/photos/moncler-puffer/01.jpg",
+      "shop/photos/moncler-puffer/02.jpg",
+      "shop/photos/moncler-puffer/03.jpg",
+      "shop/photos/moncler-puffer/04.jpg",
+      "shop/photos/moncler-puffer/05.jpg",
+      "shop/photos/moncler-puffer/06.jpg"
+    ],
+    "specs": "Genuine Moncler winter puffer jacket — brand new\nStyles — black · brown · navy · gold · white long puffer, all with the Moncler badge\nSizes — men's and women's, all sizes; tell us the size you need and we confirm that piece\nStock — 50 pcs in our Korea stock\nCondition — brand new, never worn",
+    "ship_from": "Seoul, Korea",
+    "note": "Draft price — to be confirmed. Well below the local retail price. One piece only. Shipping worldwide by DHL/EMS, quoted separately."
+  },
+  {
+    "id": "tnf-puffer",
+    "name": "The North Face Winter Puffer Jacket",
+    "brand": "The North Face",
+    "category": "Outerwear",
+    "condition": "new",
+    "sizes": [],
+    "price_usd": 270,
+    "retail_ref_usd": 500,
+    "stock": 100,
+    "photos": [
+      "shop/photos/tnf-puffer/01.jpg",
+      "shop/photos/tnf-puffer/02.jpg",
+      "shop/photos/tnf-puffer/03.jpg",
+      "shop/photos/tnf-puffer/04.jpg",
+      "shop/photos/tnf-puffer/05.jpg",
+      "shop/photos/tnf-puffer/06.jpg"
+    ],
+    "specs": "The North Face winter puffer jacket — brand new, 700-fill hooded styles\nColours — black · navy · grey · pink · white · beige · khaki · sky blue\nSizes — men's and women's, all sizes; tell us the size you need and we confirm that piece\nStock — 100 pcs in our Korea stock\nCondition — brand new, never worn",
+    "ship_from": "Seoul, Korea",
+    "note": "Draft price — to be confirmed. Well below the local retail price. One piece only. Shipping worldwide by DHL/EMS, quoted separately."
+  }
+]
