@@ -88,8 +88,8 @@
     backdrop-filter:saturate(160%) blur(10px);
     border-bottom:1px solid rgba(255,255,255,.09);
   }
-  .head-in{display:flex;align-items:center;gap:18px;height:66px}
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+  .head-in{display:flex;align-items:center;gap:18px;height:66px;width:min(1400px,100% - 32px);margin-inline:auto}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0;flex:0 0 auto}
   .brand-mark{
     width:40px;height:40px;flex:0 0 40px;border-radius:12px;
     background:linear-gradient(150deg,#12304c,#081623 70%);
@@ -101,15 +101,16 @@
   .brand-txt{display:grid;line-height:1.1;min-width:0}
   .brand-txt strong{color:#fff;font-size:14.5px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
   .brand-txt small{color:#8ea3b8;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;margin-top:3px;white-space:nowrap}
-  .head-nav{display:flex;gap:6px;margin-left:auto}
+  .head-nav{display:none;gap:6px;margin-left:auto}
+  @media (min-width:1400px){.head-nav{display:flex}}
   .head-nav a{
     color:#c3d0de;text-decoration:none;font-size:13.5px;font-weight:600;
     padding:9px 12px;border-radius:8px;white-space:nowrap;
   }
   .head-nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
-  .head-cta{display:flex;gap:9px;align-items:center}
+  .head-cta{display:flex;gap:9px;align-items:center;margin-left:auto}
   .head-cta .btn{height:40px;padding:0 15px;font-size:13px}
-  @media (max-width:1240px){.head-nav{display:none}}
+  @media (min-width:1400px){.head-cta{margin-left:0}}
   @media (max-width:720px){
     .brand-txt small{display:none}
     .head-cta .btn-ghost{display:none}
@@ -130,15 +131,69 @@
     .head-cta .btn{padding:0 13px;font-size:12.5px}
   }
 
-  /* ---------- 1-pc sample / retail shop link ---------- */
-  .retail-bar{
-    display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
-    background:linear-gradient(90deg,#e9b04a,#f6d79b 55%,#e9b04a);
-    color:#2a1b02;text-decoration:none;font-size:12.5px;font-weight:800;
-    letter-spacing:.045em;padding:7px 14px;text-align:center;line-height:1.25;
+  /* ---------- 1PC RETAIL SHOP banner (click-driving) ---------- */
+  .rshop-band{
+    position:relative;display:flex;align-items:center;justify-content:center;gap:18px;
+    padding:16px 24px 17px;overflow:hidden;text-decoration:none;cursor:pointer;
+    background:
+      radial-gradient(780px 230px at 30% 0%,rgba(233,176,74,.24),transparent 72%),
+      linear-gradient(100deg,#06101c 0%,#10283d 48%,#06101c 100%);
+    border-top:1px solid rgba(233,176,74,.62);
+    border-bottom:1px solid rgba(233,176,74,.62);
+    animation:rshopGlow 2.8s ease-in-out infinite;
   }
-  .retail-bar b{font-weight:900}
-  .retail-bar:hover{background:linear-gradient(90deg,#f0bd60,#ffe1a6 55%,#f0bd60)}
+  .rshop-band:hover{
+    background:
+      radial-gradient(780px 230px at 30% 0%,rgba(233,176,74,.36),transparent 72%),
+      linear-gradient(100deg,#081726 0%,#16354f 48%,#081726 100%);
+  }
+  /* travelling light streak */
+  .rshop-band::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.30) 47%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.30) 53%,transparent 60%);
+    transform:translateX(-110%);
+    animation:rshopSweep 3.8s cubic-bezier(.45,.05,.55,.95) infinite;
+  }
+  .rshop-badge{
+    position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;
+    padding:5px 11px;border-radius:999px;background:linear-gradient(180deg,#ff5a4e,#e0271a);
+    color:#fff;-webkit-text-fill-color:#fff;font-size:11px;font-weight:900;
+    letter-spacing:.16em;text-transform:uppercase;
+    box-shadow:0 0 0 3px rgba(255,74,58,.16),0 8px 18px rgba(224,39,26,.42);
+    animation:rshopBlink 1.6s ease-in-out infinite;
+  }
+  .rshop-txt{position:relative;z-index:1;display:grid;gap:4px;justify-items:center;min-width:0;text-align:center}
+  .rshop-title{
+    display:block;font-size:clamp(21px,3.1vw,38px);font-weight:900;line-height:1.05;
+    letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;
+    background:linear-gradient(100deg,#ffe9b8 0%,#e9b04a 30%,#fff8e4 50%,#e9b04a 70%,#ffe9b8 100%);
+    background-size:210% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(233,176,74,.35));
+    animation:rshopSheen 4.2s linear infinite;
+  }
+  .rshop-sub{
+    display:block;font-size:11.5px;font-weight:800;letter-spacing:.2em;
+    text-transform:uppercase;color:#e5d3ab;opacity:.95;
+  }
+  .rshop-cta{
+    position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;
+    padding:13px 24px;border-radius:999px;white-space:nowrap;
+    background:linear-gradient(180deg,#ffdd90,#f0bd60 48%,#d99a25);color:#2a1b02;
+    font-size:14.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;
+    box-shadow:0 10px 26px rgba(233,176,74,.46),inset 0 1px 0 rgba(255,255,255,.72);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .rshop-arrow{display:inline-block;font-size:16px;line-height:1;animation:rshopArrow 1.15s ease-in-out infinite}
+  .rshop-band:hover .rshop-cta{transform:translateY(-1px) scale(1.035);box-shadow:0 0 0 4px rgba(233,176,74,.22),0 16px 34px rgba(233,176,74,.62),inset 0 1px 0 rgba(255,255,255,.8)}
+  @keyframes rshopSweep{0%{transform:translateX(-110%)}62%,100%{transform:translateX(110%)}}
+  @keyframes rshopGlow{
+    0%,100%{box-shadow:inset 0 0 0 1px rgba(233,176,74,.10),inset 0 0 0 rgba(233,176,74,0)}
+    50%{box-shadow:inset 0 0 30px rgba(233,176,74,.20),inset 0 0 0 1px rgba(233,176,74,.30)}
+  }
+  @keyframes rshopSheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  @keyframes rshopArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+  @keyframes rshopBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.95)}}
   .head-cta .btn-retail{
     background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;
     box-shadow:0 8px 20px rgba(220,157,44,.3);border-color:rgba(255,255,255,.28);
@@ -146,11 +201,16 @@
   }
   .head-cta .btn-retail:hover{box-shadow:0 12px 26px rgba(220,157,44,.42)}
   .btn-retail .rs{display:none}
+  @media (max-width:900px){
+    .rshop-band{flex-direction:column;gap:9px;padding:13px 16px 14px;text-align:center}
+    .rshop-title{white-space:normal;font-size:clamp(20px,6vw,27px);line-height:1.12}
+    .rshop-sub{font-size:10.5px;letter-spacing:.16em}
+    .rshop-cta{width:100%;max-width:340px;justify-content:center;padding:12px 18px;font-size:13px}
+  }
   @media (max-width:820px){
     .btn-retail .rt{display:none}
     .btn-retail .rs{display:inline}
     .head-cta .btn-retail{padding:0 11px;font-size:11px}
-    .retail-bar{font-size:11.5px;padding:6px 10px;gap:5px}
   }
   @media (max-width:420px){
     .head-cta .btn-tg{display:none}
@@ -1257,8 +1317,13 @@
 </head>
 <body>
 
-<a class="retail-bar" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener">
-  <b>Single piece sample orders available</b> · 1-PC SAMPLE / RETAIL SHOP →
+<a class="rshop-band" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="1PC Retail Shop Open — shop single pieces, click to visit the retail shop">
+  <span class="rshop-badge">NEW</span>
+  <span class="rshop-txt">
+    <span class="rshop-title">1PC RETAIL SHOP OPEN</span>
+    <span class="rshop-sub">Shop Single Pieces</span>
+  </span>
+  <span class="rshop-cta">Click to Visit <span class="rshop-arrow" aria-hidden="true">→</span></span>
 </a>
 
 <header class="head">
@@ -1280,7 +1345,7 @@
       <a href="#why">Why us</a>
     </nav>
     <div class="head-cta">
-      <a class="btn btn-retail" id="head-retail" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener" title="Single piece sample orders available — retail shop"><span class="rt">1-PC SAMPLE / RETAIL SHOP →</span><span class="rs">1-PC SAMPLE →</span></a>
+      <a class="btn btn-retail" id="head-retail" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener noreferrer" title="1PC Retail Shop — shop single pieces"><span class="rt">RETAIL SHOP →</span><span class="rs">SHOP →</span></a>
       <a class="btn btn-ghost" id="head-ch" href="https://whatsapp.com/channel/0029Vb8d6IXEawdnFjE8M02m" target="_blank" rel="noopener">Channel</a>
       <a class="btn btn-tg" id="head-tg" href="https://t.me/premiumkoreaexport" target="_blank" rel="noopener">Telegram</a>
       <a class="btn btn-wa" id="head-wa" href="https://wa.me/821094697255" target="_blank" rel="noopener">WhatsApp</a>
