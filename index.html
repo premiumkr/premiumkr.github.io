@@ -3021,7 +3021,7 @@
       title:"Mega Apparel Deal — Brand New Non-Brand Stocklot",
       badge:"MOQ 1,000 pcs · up to 100,000 pcs",
       price:"From USD 0.45", unit:"/ pc",
-      meta:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport · 🎁 FREE BONUS: 50,000 pcs + 50 pairs Nike sneakers · 100,000 pcs + 1 smartphone (Global Version) &amp; 100 pairs Nike sneakers",
+      meta:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport",
       // 2026-12-10 (Mr worldwide): free bonus promotion — 50,000 pcs + 50 pairs Nike sneakers,
       // 100,000 pcs + 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers. The gift is
       // free stock shipped inside the same container, never billed, and not offered at the 1,000 pcs MOQ.
@@ -3423,7 +3423,7 @@
           var q = qm ? Number(qm[1].replace(/,/g, "")) : 0;
           return '<button class="mtier" type="button" data-q="' + q + '" aria-pressed="false">'
             + '<span>' + r[0] + '</span><strong>USD ' + r[1] + ' / ' + unit + '</strong><em>' + r[2] + '</em>'
-            + (r[3] ? '<i class="mtier-gift">\ud83c\udf81 ' + r[3] + '</i>' : '')
+            + (r[4] ? '<i class="mtier-gift">\ud83c\udf81 ' + r[4] + '</i>' : '')
             + '</button>';
         }).join("")
       + '<p class="mtiers-note">Tap a quantity — the unit price and total in Order &amp; Payment switch automatically.</p>';
