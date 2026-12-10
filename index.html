@@ -2140,6 +2140,7 @@
           <strong id="calc-total">USD 0</strong>
           <em id="calc-count">Choose a product and a quantity</em>
           <em id="calc-ship">Inc. DHL door delivery</em>
+          <em id="calc-payterm">💳 Payment: T/T</em>
         </div>
         <div class="calc-dhl" id="calc-addr" role="group" aria-labelledby="calc-addr-title">
           <b id="calc-addr-title">📦 DHL Delivery Address</b>
@@ -4205,6 +4206,7 @@
   var addrHint = document.getElementById("calc-addr-hint");
   var addrNote = document.getElementById("calc-addr-note");
   var shipEl = document.getElementById("calc-ship");
+  var paytermEl = document.getElementById("calc-payterm");
   var calcPiBtn = document.getElementById("calc-pi");
   var waNudged = false;
   var ttWanted = false;
@@ -4245,7 +4247,7 @@
     return "";
   }
   function calcUpdate(){
-    var total = 0, dhl = 0, pairs = 0, cifPcs = 0, intl = 0, lines = [], cifBits = [], items = [];
+    var total = 0, dhl = 0, pairs = 0, cifPcs = 0, intl = 0, lines = [], cifBits = [], items = [], seaSel = 0, ttSel = 0;
     rowEls.forEach(function(row, i){
       var p = PRODS[i];
       var q = Math.max(0, Math.min(p.max, parseInt(QTY[i] || 0, 10) || 0));
@@ -4269,6 +4271,7 @@
       });
       if(q > 0 && !belowMoq){
         total += line;
+        if(p.pay === "sea") seaSel += 1; else ttSel += 1;
         lines.push("• " + p.name + (p.code ? " (" + p.code + ")" : "") + (isLot(p) ? "" : " 1TB") + " — " + q.toLocaleString("en-US") + " " + p.unitShort + " × " + money(u) + "/" + p.unit + " = " + money(line) + (p.ship ? " · " + p.ship : ""));
         var giftTxt = giftLine(p, q);
         if(giftTxt) lines.push("  🎁 Free bonus: " + giftTxt);
@@ -4286,6 +4289,15 @@
       ? bits.join(" + ") + " · " + lines.length + " item" + (lines.length > 1 ? "s" : "")
       : "Choose a product and a quantity";
     if(shipEl) shipEl.textContent = shipNote(dhl, pairs + cifPcs, intl);
+    if(paytermEl){
+      paytermEl.textContent = (seaSel && ttSel)
+        ? "💳 Payment: T/T deposit with the order, balance against the B/L copy for containers and bulk lots · T/T before dispatch for phones and small lots"
+        : seaSel
+          ? "💳 Payment: T/T deposit with the order, balance against the B/L copy after loading"
+          : ttSel
+            ? "💳 Payment: T/T in USD before dispatch"
+            : "💳 Payment: T/T — containers and bulk lots: deposit, balance against the B/L copy";
+    }
     if(addrNote){
       addrNote.textContent = (pairs + cifPcs + intl)
         ? ((intl && !dhl && !pairs && !cifPcs)
