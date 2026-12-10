@@ -502,6 +502,10 @@
   .card-cat{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7c90}
   .card-title{margin:0;font-size:16.5px;line-height:1.38;font-weight:800;letter-spacing:-.012em;color:#0a1826}
   .card-meta{font-size:13px;line-height:1.45;color:var(--muted);font-weight:600}
+  /* 2026-12-10 free bonus promotion (mega apparel) */
+  .card-gift{display:flex;gap:8px;align-items:flex-start;margin-top:1px;padding:9px 11px;border-radius:11px;background:linear-gradient(135deg,#fff7e0,#fbe4a8);border:1px solid #e7c463;color:#5b3f00;font-size:12px;line-height:1.45;font-weight:700}
+  .card-gift .g-ico{font-size:14px;line-height:1.25;flex:0 0 auto}
+  .card-gift b{font-weight:900;color:#7d4f00}
   .card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
   .price{font-size:clamp(25px,3.6vw,31px);font-weight:900;letter-spacing:-.035em;line-height:1;color:#0a1826}
   .price small{font-size:13px;font-weight:800;color:#4b5c70;letter-spacing:0}
@@ -765,6 +769,8 @@
   .prow-band.wrap{white-space:normal;max-width:100%;flex:1 1 100%;text-align:left}
   .prow-moq{margin:8px 0 0;font-size:11.5px;line-height:1.45;font-weight:750;color:#8a5a10;background:#fdf5e3;border:1px solid #f1e0b8;border-radius:8px;padding:6px 9px}
   .prow-moq[hidden]{display:none}
+  .prow-gift{margin:8px 0 0;font-size:11.5px;line-height:1.5;font-weight:800;color:#6b4a00;background:linear-gradient(135deg,#fff8e4,#fdecc0);border:1px solid #eed48a;border-radius:9px;padding:7px 10px}
+  .prow-gift[hidden]{display:none}
   @keyframes rowGlow{0%,55%{box-shadow:0 0 0 3px rgba(233,176,74,.55)}100%{box-shadow:0 0 0 3px rgba(233,176,74,0)}}
   .prow.is-linked{border-color:#dc9d2c;animation:rowGlow 1.7s ease-out 2}
   .prow-controls{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:11px}
@@ -1057,6 +1063,14 @@
   .m-price strong{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;line-height:1}
   .m-price span{font-size:13px;color:var(--muted);font-weight:700}
   .m-meta{margin:8px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+  .m-gift{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff7e2,#fbe4a9);border:1px solid #e6c359}
+  .m-gift[hidden]{display:none}
+  .m-gift b.h{display:block;font-size:10.5px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#8a6516;margin:0 0 7px}
+  .m-gift ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  .m-gift li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.45}
+  .m-gift li span{font-weight:850;color:#0a1826;white-space:nowrap}
+  .m-gift li em{font-style:normal;font-weight:700;color:#6b4c05}
+  .m-gift p.f{margin:8px 0 0;font-size:11.5px;line-height:1.5;font-weight:650;color:#7a5a12}
   .mtiers{margin:13px 0 0;padding:12px 14px 10px;border:1px solid #ecdcae;border-radius:14px;background:linear-gradient(180deg,#fdfaef,#faf2dc)}
   .mtiers-head{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9a7c1f;margin:0 0 7px}
   .mtier{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;width:100%;padding:6px 0;border-top:1px solid #f0e5c4;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;font:inherit}
@@ -1064,6 +1078,7 @@
   .mtier span{font-size:13px;font-weight:700;color:#26364a}
   .mtier strong{font-size:13.5px;font-weight:800;color:#0a1826;white-space:nowrap}
   .mtier em{font-style:normal;font-size:12px;font-weight:700;color:#8b7a3a;white-space:nowrap}
+  .mtier .mtier-gift{grid-column:1/-1;font-style:normal;font-size:11.5px;font-weight:850;color:#8a5a00;margin-top:2px}
   .mtier:hover strong,.mtier[aria-pressed="true"] strong{color:#8a6a00}
   .mtier[aria-pressed="true"]{border-radius:8px;background:rgba(201,162,39,.10)}
   .mtiers-note{margin:7px 0 0;font-size:11.5px;line-height:1.5;color:#8b7a3a;font-weight:600}
@@ -1550,7 +1565,7 @@
       </div>
       <div class="hot-strip" id="hot-strip" hidden>
         <span class="tag">🔥 Today</span>
-        <p><b>Today's hot promotion</b> — 100,000 pcs of brand-new apparel at USD 0.45/pc, the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot and USD 250/pc for the 100 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
+        <p><b>Today's hot promotion</b> — brand-new non-brand apparel with a free bonus: <b>100,000 pcs at USD 0.45/pc</b> ships with <b>1 flagship smartphone (Global Version) + 100 pairs of Nike sneakers free</b>, and <b>50,000 pcs at USD 0.80/pc</b> ships with <b>50 pairs of Nike sneakers free</b>. Also live: the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot and USD 250/pc for the 100 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter catalog by category"></div>
       <div class="grid" id="grid"></div>
@@ -2007,6 +2022,7 @@
       <div>
         <div class="m-price"><strong id="m-price"></strong><span id="m-unit"></span></div>
         <p class="m-meta" id="m-meta"></p>
+        <div class="m-gift" id="m-gift" hidden></div>
         <div class="mtiers" id="m-tiers" hidden></div>
         <div class="mord" id="m-ord" hidden>
           <div class="mord-head"><b>Order &amp; Payment</b><span id="m-ord-ship"></span></div>
@@ -3005,8 +3021,18 @@
       title:"Mega Apparel Deal — Brand New Non-Brand Stocklot",
       badge:"MOQ 1,000 pcs · up to 100,000 pcs",
       price:"From USD 0.45", unit:"/ pc",
-      meta:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport",
-      tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",0],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",1]],
+      meta:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport · 🎁 FREE BONUS: 50,000 pcs + 50 pairs Nike sneakers · 100,000 pcs + 1 smartphone (Global Version) &amp; 100 pairs Nike sneakers",
+      // 2026-12-10 (Mr worldwide): free bonus promotion — 50,000 pcs + 50 pairs Nike sneakers,
+      // 100,000 pcs + 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers. The gift is
+      // free stock shipped inside the same container, never billed, and not offered at the 1,000 pcs MOQ.
+      gift:{
+        card:"<b>FREE BONUS</b> — 100,000 pcs: <b>+ 1 Smartphone (Global Version)</b> &amp; <b>100 Nike Pairs</b> · 50,000 pcs: <b>+ 50 Nike Pairs</b>",
+        rows:[["100,000 pcs · 1 × 40FT HC","+ 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers — free"],
+              ["50,000 pcs · 1 × 20FT","+ 50 pairs Nike sneakers — free"],
+              ["1,000 pcs (MOQ)","No bonus — the free gift starts at 50,000 pcs"]],
+        note:"Free bonus stock, not billed. It is loaded with your apparel order in the same container and listed on the invoice as USD 0. Promotion valid while current bonus stock lasts — confirmed on WhatsApp with the order."
+      },
+      tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",0],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0,"+ 50 Pairs Nike Sneakers FREE"],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",1,"+ 1 Smartphone &amp; 100 Pairs Nike FREE"]],
       calc:true, calcModel:13, calcLabel:"🧮 Order &amp; Pay · Mega Apparel",
       buyLink:"?order=mega-apparel",
       poster:A+"poster-mega-apparel.jpg",
@@ -3030,6 +3056,9 @@
         ["1,000 pcs (MOQ)","USD 1.50 / pc — USD 1,500 total"],
         ["50,000 pcs · 1 × 20FT","USD 0.80 / pc — USD 40,000 total"],
         ["100,000 pcs · 1 × 40FT HC","USD 0.45 / pc — USD 45,000 total"],
+        ["🎁 Free bonus · 100,000 pcs","+ 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers — free, USD 0 on the invoice"],
+        ["🎁 Free bonus · 50,000 pcs","+ 50 pairs Nike sneakers — free, USD 0 on the invoice"],
+        ["🎁 Free bonus · 1,000 pcs","No bonus — the free gift starts at 50,000 pcs"],
         ["Quantity","1,000 pcs MOQ · 100,000 pcs available (1 × 40FT HC)"],
         ["Unit price","USD 1.50 / pc at 1,000 pcs · USD 0.45 / pc at 100,000 pcs"],
         ["Order value","USD 1,500 at 1,000 pcs · USD 45,000 at 100,000 pcs"],
@@ -3040,8 +3069,8 @@
         ["Condition","Brand new, non-brand"],
         ["Origin","Ready to ship from Korea"]
       ],
-      msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal (brand new non-brand stocklot from Korea, MOQ 1,000 pcs, up to 100,000 pcs in 1 x 40FT HC). Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000) CIF any seaport. The quantity I need is: . Please send me the stock details, photos and the shipping schedule.",
-      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. Tap a quantity above and the unit price and total update automatically. Prices and quantities are confirmed on WhatsApp before any order is placed."
+      msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal (brand new non-brand stocklot from Korea, MOQ 1,000 pcs, up to 100,000 pcs in 1 x 40FT HC). Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000) CIF any seaport. Your free bonus promotion: 50,000 pcs + 50 pairs Nike sneakers free, 100,000 pcs + 1 flagship smartphone (Global Version) and 100 pairs Nike sneakers free. The quantity I need is: . Please send me the stock details, photos and the shipping schedule.",
+      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. 🎁 Free bonus: 50,000 pcs + 50 pairs Nike sneakers · 100,000 pcs + 1 smartphone (Global Version) & 100 pairs Nike sneakers — free stock, USD 0 on the invoice. Tap a quantity above and the unit price and total update automatically. Prices, bonus stock and quantities are confirmed on WhatsApp before any order is placed."
     },
 
     {
@@ -3261,6 +3290,7 @@
       +   '<span class="card-cat">'+it.cat+'</span>'
       +   '<h3 class="card-title">'+it.title+'</h3>'
       +   '<span class="card-meta">'+it.meta+'</span>'
+      +   (it.gift ? '<div class="card-gift"><span class="g-ico" aria-hidden="true">\ud83c\udf81</span><span class="g-tx">'+it.gift.card+'</span></div>' : '')
       +   (it.buyLink ? '<a class="card-calc" href="'+it.buyLink+'" data-buy-link aria-label="'+(it.ctaLabel ? 'Open the buyer promotion and apply for ' : 'Open the Order and Pay calculator for ')+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+'">'+(it.ctaLabel || '🧮 Order &amp; Pay')+'<span class="arw" aria-hidden="true">→</span></a>' : '')
       +   '<button class="card-share" type="button" data-share-link="'+it.id+'" aria-label="Copy the share link that shows the '+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+' thumbnail">🔗 Copy Link</button>'
       +   '<div class="card-foot">'
@@ -3340,6 +3370,19 @@
   var mUnit = document.getElementById("m-unit");
   var mMeta = document.getElementById("m-meta");
   var mTiers = document.getElementById("m-tiers");
+  var mGift = document.getElementById("m-gift");
+  /* Free bonus block (mega apparel 50,000 / 100,000 pcs) — same copy on the card,
+     the item modal and the Order & Payment calculator. */
+  function giftHTML(it){
+    var g = it && it.gift;
+    if(!g) return "";
+    var h = '<b class="h">\ud83c\udf81 Free bonus promotion</b>';
+    if(g.rows && g.rows.length){
+      h += '<ul>' + g.rows.map(function(r){ return '<li><span>' + r[0] + '</span><em>' + r[1] + '</em></li>'; }).join("") + '</ul>';
+    }
+    if(g.note) h += '<p class="f">' + g.note + '</p>';
+    return h;
+  }
   var mSpecs = document.getElementById("m-specs");
   var mPromo = document.getElementById("m-promo");
   var mNote = document.getElementById("m-note");
@@ -3379,7 +3422,9 @@
           var qm = /^([0-9,]+)/.exec(r[0]);
           var q = qm ? Number(qm[1].replace(/,/g, "")) : 0;
           return '<button class="mtier" type="button" data-q="' + q + '" aria-pressed="false">'
-            + '<span>' + r[0] + '</span><strong>USD ' + r[1] + ' / ' + unit + '</strong><em>' + r[2] + '</em></button>';
+            + '<span>' + r[0] + '</span><strong>USD ' + r[1] + ' / ' + unit + '</strong><em>' + r[2] + '</em>'
+            + (r[3] ? '<i class="mtier-gift">\ud83c\udf81 ' + r[3] + '</i>' : '')
+            + '</button>';
         }).join("")
       + '<p class="mtiers-note">Tap a quantity — the unit price and total in Order &amp; Payment switch automatically.</p>';
   }
@@ -3393,6 +3438,7 @@
     mPrice.innerHTML = it.price;
     mUnit.textContent = it.unit;
     mMeta.innerHTML = it.meta;
+    if(mGift){ mGift.innerHTML = giftHTML(it); mGift.hidden = !it.gift; }
     renderTierChart(it);
     mSpecs.innerHTML = it.specs.map(function(s){
       return "<li><b>"+s[0]+"</b><span>"+s[1]+"</span></li>";
@@ -3821,12 +3867,15 @@
   var MEGA = {
     kind:"mega",
     name:"Mega Apparel Deal",
-    sub:"Brand new non-brand stocklot · MOQ 1,000 pcs · up to 100,000 pcs (1 × 40FT HC) · CIF any seaport",
+    sub:"Brand new non-brand stocklot · MOQ 1,000 pcs · up to 100,000 pcs (1 × 40FT HC) · CIF any seaport · 🎁 free bonus from 50,000 pcs",
     moq:1000, max:100000, step:1000,
     unit:"pc", unitShort:"pcs",
     quick:[1000,50000,100000],
-    quickLabels:["1,000 pcs · $1.50/pc","50,000 pcs · $0.80/pc","100,000 pcs · $0.45/pc"],
+    quickLabels:["1,000 pcs · $1.50/pc","50,000 pcs · $0.80/pc + 🎁 50 Nike","100,000 pcs · $0.45/pc + 🎁 1 phone & 100 Nike"],
     tiers:[{min:1000,p:1.5},{min:50000,p:0.8},{min:100000,p:0.45}],
+    giftTiers:[{min:100000,t:"+ 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers — free"},
+               {min:50000,t:"+ 50 pairs Nike sneakers — free"}],
+    gift:"🎁 FREE BONUS — 50,000 pcs: + 50 pairs Nike sneakers · 100,000 pcs: + 1 flagship smartphone (Global Version) &amp; 100 pairs Nike sneakers. Free stock, not billed — loaded with your order in the same container.",
     ladder:"1,000 pcs (MOQ) USD 1.50 · 50,000 pcs (1 × 20FT) USD 0.80 · 100,000 pcs (1 × 40FT HC) USD 0.45 /pc · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"apparel"
   };
@@ -4159,6 +4208,7 @@
       +   '<div class="prow-sum"><span class="unit" data-unit>From ' + money(basePrice(p)) + ' / ' + p.unit + '</span><strong class="line" data-line>USD 0</strong></div>'
       + '</div>'
       + (isShoe ? '<p class="prow-moq" data-moq hidden></p>' : '')
+      + (p.gift ? '<p class="prow-gift">' + p.gift + '</p>' : '')
       + '</div>';
   }
 
@@ -4166,6 +4216,11 @@
 
   var rowEls = [].slice.call(rowsEl.querySelectorAll(".prow"));
 
+  function giftLine(p, q){
+    if(!p || !p.giftTiers || !(q > 0)) return "";
+    for(var i = 0; i < p.giftTiers.length; i++){ if(q >= p.giftTiers[i].min) return p.giftTiers[i].t; }
+    return "";
+  }
   function calcUpdate(){
     var total = 0, dhl = 0, pairs = 0, cifPcs = 0, intl = 0, lines = [], cifBits = [], items = [];
     rowEls.forEach(function(row, i){
@@ -4192,6 +4247,8 @@
       if(q > 0 && !belowMoq){
         total += line;
         lines.push("• " + p.name + (p.code ? " (" + p.code + ")" : "") + (isLot(p) ? "" : " 1TB") + " — " + q.toLocaleString("en-US") + " " + p.unitShort + " × " + money(u) + "/" + p.unit + " = " + money(line) + (p.ship ? " · " + p.ship : ""));
+        var giftTxt = giftLine(p, q);
+        if(giftTxt) lines.push("  🎁 Free bonus: " + giftTxt);
         items.push(piLineFor(p, q, u, line));
         var uLabel = p.unitShort === "bales" ? (q === 1 ? " bale" : " bales") : p.unitShort === "containers" ? (q === 1 ? " container" : " containers") : (q === 1 ? " pc" : " pcs");
         if(p.shipMode === "cif"){ if(p.unitShort === "pairs"){ pairs += q; } else { cifPcs += q; cifBits.push((p.cifLabel || (p.kind === "polo" ? "polo" : p.kind === "hoka" ? "running shoes" : p.kind === "pads" ? "sanitary pads" : "jersey")) + " " + q.toLocaleString("en-US") + uLabel); } } else if(p.shipMode === "intl"){ intl += q; } else { dhl += q; }
@@ -4971,6 +5028,8 @@
     } else {
       var p = ordProd(), u = unitFor(p, q);
       L.push("• " + p.name + " — " + q.toLocaleString("en-US") + " " + p.unitShort + " × " + money(u) + "/" + p.unit + " = " + ordMoney(q * u) + (p.ship ? " · " + p.ship : ""));
+      var g2 = giftLine(p, q);
+      if(g2) L.push("Free bonus: " + g2);
       L.push("Total: " + ordMoney(q * u) + (p.ship ? " (" + p.ship + ")" : ""));
     }
     L.push("");
