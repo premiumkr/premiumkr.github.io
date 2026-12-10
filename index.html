@@ -502,6 +502,9 @@
   .card-cat{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7c90}
   .card-title{margin:0;font-size:16.5px;line-height:1.38;font-weight:800;letter-spacing:-.012em;color:#0a1826}
   .card-meta{font-size:13px;line-height:1.45;color:var(--muted);font-weight:600}
+  /* payment chip under the card meta — container & bulk lots pay a deposit, then the balance on the B/L copy */
+  .card-pay{display:inline-block;margin-top:9px;padding:4px 9px;border-radius:8px;font-size:11.5px;font-weight:800;
+    letter-spacing:.03em;color:#6d4400;background:linear-gradient(180deg,#fff7e6,#ffecc9);border:1px solid rgba(233,176,74,.72)}
   /* 2026-12-10 free bonus promotion (mega apparel) */
   .card-gift{display:flex;gap:8px;align-items:flex-start;margin-top:1px;padding:9px 11px;border-radius:11px;background:linear-gradient(135deg,#fff7e0,#fbe4a8);border:1px solid #e7c463;color:#5b3f00;font-size:12px;line-height:1.45;font-weight:700}
   .card-gift .g-ico{font-size:14px;line-height:1.25;flex:0 0 auto}
@@ -538,7 +541,7 @@
   .band p{margin:7px 0 0;color:#a9bccd;font-size:13.5px;line-height:1.55}
 
   /* ---------- how / why ---------- */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
   .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
   .step-n{
     width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
@@ -552,6 +555,7 @@
   .why-item p{margin:0;font-size:12.5px;line-height:1.58;color:var(--muted)}
   .why-item .dot{width:26px;height:26px;border-radius:8px;background:#eef3f8;display:grid;place-items:center;margin-bottom:11px}
   .why-item .dot svg{width:14px;height:14px}
+  @media (max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:900px){.steps{grid-template-columns:1fr}.why{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:520px){.why{grid-template-columns:1fr}}
 
@@ -1886,7 +1890,7 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">How to order</span>
-        <h2>Three messages from enquiry to loading</h2>
+        <h2>Four steps from enquiry to loading</h2>
       </div>
       <div class="steps">
         <div class="step">
@@ -1901,8 +1905,13 @@
         </div>
         <div class="step">
           <div class="step-n">3</div>
+          <h4>Pay the deposit</h4>
+          <p>Containers and bulk lots: T/T deposit with the order, the balance against the B/L copy after loading. Phones, watches, AirPods and small lots: T/T before dispatch.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
           <h4>It ships</h4>
-          <p>Containers leave Korean ports CIF; phones and small lots go DHL Express Worldwide with tracking shared on WhatsApp.</p>
+          <p>Containers leave Korean ports CIF — the B/L copy, loading photos and container number reach you on WhatsApp the day we load. Phones and small lots go DHL Express Worldwide with tracking shared on WhatsApp.</p>
         </div>
       </div>
     </div>
@@ -2062,7 +2071,7 @@
             <div class="calc-tt-actions">
               <button class="btn btn-copy" id="m-ord-copy" type="button">📋 Copy Bank Details</button>
             </div>
-            <p class="calc-note">Payment: T/T in USD. Send the transfer slip on WhatsApp and we issue the invoice and load your order.</p>
+            <p class="calc-note">Payment: T/T in USD — containers and bulk lots: T/T deposit with the order, balance against the B/L copy after loading; phones, watches, AirPods and small lots: T/T before dispatch. Send the transfer slip on WhatsApp and we issue the invoice and load your order.</p>
           </div>
           <button class="btn btn-pi btn-block pi-cta" id="m-ord-pi" type="button" disabled>🧾 Generate Proforma Invoice (PI)</button>
           <p class="calc-pi-note">Buyer details go onto a printable PROFORMA INVOICE with our bank information.</p>
@@ -2171,7 +2180,7 @@
             <button class="btn btn-copy" id="calc-copy" type="button">📋 Copy Bank Details</button>
             <a class="btn btn-wa" id="calc-wa" href="#" target="_blank" rel="noopener">💬 Send Order &amp; Payment Slip on WhatsApp</a>
           </div>
-          <p class="calc-note">Payment: T/T in USD. The apps above send USD to this same account — copy the bank details into the app. Send the transfer slip on WhatsApp and we issue the invoice and load your order.</p>
+          <p class="calc-note">Payment: T/T in USD — containers and bulk lots: T/T deposit with the order, balance against the B/L copy after loading; phones, watches, AirPods and small lots: T/T before dispatch. The apps above send USD to this same account — copy the bank details into the app. Send the transfer slip on WhatsApp and we issue the invoice and load your order.</p>
         </div>
       </div>
     </div>
@@ -2386,7 +2395,7 @@
       price:"From USD 0.80", unit:"/ kg",
       fromLabel:"Lowest bulk price · 4 × 20FT",
       meta:"Existing warehouse stock · drinking glasses, glass cups, wine glasses, juice glasses, liquor glasses · 20,000 KG per 20FT · 4 × 20FT available (80,000 KG) · 1 × 20FT USD 20,000 · 4 × 20FT USD 64,000 · CIF any seaport",
-      calc:true, calcModel:28, calcLabel:"🧮 Order &amp; Pay · Glassware",
+      calc:true, calcModel:28, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Glassware",
       buyLink:"?order=glassware",
       poster:A+"unified-glassware.jpg",
       photos:["d-glass-01","d-glass-02","d-glass-03","d-glass-04","d-glass-05","d-glass-06","d-glass-07","d-glass-08","d-glass-09","d-glass-10","d-glass-11"],
@@ -2399,7 +2408,7 @@
         ["Container","20FT container = 20,000 KG (20 tons) · total available 4 × 20FT = 80,000 KG"],
         ["Condition","Existing warehouse stock · export cartons on pallets"],
         ["Origin","Republic of Korea"],
-        ["Terms","CIF any seaport · T/T"],
+        ["Terms","CIF any seaport · T/T deposit with the order, balance against the B/L copy"],
         ["Shipping","CIF any seaport · ocean freight to your nearest port"]
       ],
       msg:"Hello, I am interested in your assorted glassware stock sale — 80,000 KG available in 4 × 20FT containers (20,000 KG per 20FT), existing warehouse stock, drinking glasses, glass cups, wine glasses, juice glasses and liquor glasses. Your price tiers: 1 × 20FT (20,000 KG) USD 20,000 (USD 1.00/kg), 2 × 20FT (40,000 KG) USD 38,000 (USD 0.95/kg), 3 × 20FT (60,000 KG) USD 54,000 (USD 0.90/kg), 4 × 20FT (80,000 KG) USD 64,000 (USD 0.80/kg) — CIF any seaport. The quantity I need is: . Please confirm the item mix and the loading schedule.",
@@ -2414,7 +2423,7 @@
       price:"USD 0.87", unit:"/ KG",
       fromLabel:"Lowest bulk price · 3 × 20FT",
       meta:"45,000 KGS in 3 × 20FT containers · approx. 200,000 pcs per 20FT (approx. 600,000 pcs in 3 × 20FT) · 9 product groups · mixed stock lot · export packing · ready for immediate shipment · 1 × 20FT USD 15,000 · 2 × 20FT USD 28,000 · 3 × 20FT USD 39,000 · CIF any seaport",
-      calc:true, calcModel:27, calcLabel:"🧮 Order &amp; Pay · General Merchandise",
+      calc:true, calcModel:27, pay:"sea", calcLabel:"🧮 Order &amp; Pay · General Merchandise",
       buyLink:"?order=general-merchandise",
       poster:A+"unified-general-merchandise.jpg",
       photos:["d-sundries-01","d-sundries-02","d-sundries-03","d-sundries-04","d-sundries-05","d-sundries-06","d-sundries-07","d-sundries-08","d-sundries-09","d-sundries-10","d-sundries-11","d-sundries-12","d-sundries-13","d-sundries-14","d-sundries-15","d-sundries-16"],
@@ -2431,7 +2440,7 @@
         ["1 × 20FT · 15,000 KGS","USD 15,000 · USD 1.00 / KG"],
         ["2 × 20FT · 30,000 KGS","USD 28,000 · USD 0.93 / KG"],
         ["3 × 20FT · 45,000 KGS","USD 39,000 · USD 0.87 / KG"],
-        ["Terms","CIF any seaport · T/T"],
+        ["Terms","CIF any seaport · T/T deposit with the order, balance against the B/L copy"],
         ["Origin","Republic of Korea"],
         ["Container","20FT container · 15,000 KGS each · approx. 200,000 pcs each"],
         ["QUANTITY","approx. 200,000 pcs per 20FT · 3 × 20FT = approx. 600,000 pcs"],
@@ -2485,7 +2494,7 @@
       fromLabel:"Unit price",
       meta:"1,000 pcs set · men's 360 pcs · women's 440 pcs · kids' 200 pcs · MOQ 1,000 pcs · 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport",
       tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",1],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",0]],
-      calc:true, calcModel:29, calcLabel:"🧮 Order &amp; Pay · Clothing 1,000 pcs",
+      calc:true, calcModel:29, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Clothing 1,000 pcs",
       buyLink:"?order=family-apparel-1000",
       poster:A+"unified-family-apparel-1000.jpg",
       photos:["d-kfam-01","d-kfam-02","d-kfam-03","d-kfam-04","d-kfam-05","d-kfam-06","d-kfam-07","d-kfam-08","d-kfam-09","d-kfam-10","d-kfam-11","d-kfam-12","d-kfam-13","d-kfam-14"],
@@ -2501,7 +2510,7 @@
         ["Order value","USD 1,500 for 1,000 pcs"],
         ["MOQ","1,000 pcs"],
         ["Condition","Brand new stock · ready to ship from Seoul, Korea"],
-        ["Terms","T/T · CIF any seaport"]
+        ["Terms","T/T deposit with the order, balance against the B/L copy · CIF any seaport"]
       ],
       msg:"Hello, I am interested in your Korean men's, women's & kids' clothing set — 1,000 pcs (men's 360, women's 440, kids' 200) at USD 1.50/pc, USD 1,500 total, MOQ 1,000 pcs, CIF any seaport. Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000). Please send the style and size breakdown and photos of the current stock.",
       note:"1,000 pcs set from Seoul stock · men's 360 pcs (shirts · pants · outerwear · t-shirts) · women's 440 pcs (shirts · dresses · one-piece dresses · skirts · pants · t-shirts) · kids' 200 pcs (shirts · dresses · pants) · USD 1.50 / pc · USD 1,500 total at 1,000 pcs · MOQ 1,000 pcs · volume: 50,000 pcs USD 0.80 / pc (USD 40,000) · 100,000 pcs USD 0.45 / pc (USD 45,000) · CIF any seaport. Tap a quantity above and the price and total update automatically, or issue a Proforma Invoice."
@@ -2515,7 +2524,7 @@
       price:"USD 0.80", unit:"/ pc",
       fromLabel:"Unit price",
       meta:"50,000 pcs · 1 × 20FT container · Take All (no split) · men's, women's &amp; kids' mixed apparel · brand new · USD 0.80 / pc · CIF any seaport", 
-      calc:true, calcModel:24, calcLabel:"🧮 Order &amp; Pay · Apparel 50,000 pcs",
+      calc:true, calcModel:24, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Apparel 50,000 pcs",
       buyLink:"?order=family-apparel",
       poster:A+"unified-family-apparel.jpg",
       photos:["d-family-01","d-family-02","d-family-03","d-family-04","d-family-05","d-family-06","d-family-07","d-family-08","d-family-09"],
@@ -2542,7 +2551,7 @@
       price:"USD 2.00", unit:"/ pc",
       fromLabel:"Unit price",
       meta:"8,000 pcs · Take All (no split) · men's suits (jackets &amp; two-piece sets) · brand new · USD 2.00 / pc · CIF any seaport", 
-      calc:true, calcModel:25, calcLabel:"🧮 Order &amp; Pay · Men's Suits",
+      calc:true, calcModel:25, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Men's Suits",
       buyLink:"?order=mens-suits",
       poster:A+"unified-mens-suits.jpg",
       photos:["d-suit-01","d-suit-02","d-suit-03","d-suit-04","d-suit-05","d-suit-06","d-suit-07","d-suit-08","d-suit-09","d-suit-10","d-suit-11","d-suit-12"],
@@ -2603,7 +2612,7 @@
       price:"From USD 0.80", unit:"/ pair",
       fromLabel:"Lowest bulk price",
       meta:"50,000 pairs in stock · 140,000 pairs = 1 × 20FT container · 500 pairs / bag · crew, ankle &amp; Everyday Plus · white &amp; black · CIF any seaport",
-      calc:true, calcModel:22, calcLabel:"🧮 Order &amp; Pay · Nike Socks",
+      calc:true, calcModel:22, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Nike Socks",
       buyLink:"?order=nike-socks",
       poster:A+"unified-nike-socks.jpg",
       photos:["d-socks-01","d-socks-02","d-socks-03","d-socks-04","d-socks-05","d-socks-06","d-socks-07","d-socks-08","d-socks-09","d-socks-10","d-socks-11","d-socks-12","d-socks-13","d-socks-14","d-socks-15","d-socks-16","d-socks-17","d-socks-18"],
@@ -2621,7 +2630,7 @@
         ["140,000 pairs (1 × 20FT)","USD 0.80 / pair — 140,000 pairs = USD 112,000"],
         ["Packing","500 pairs / bag · 280 bags per 20FT container"],
         ["Shipping","CIF any seaport"],
-        ["Payment","T/T"]
+        ["Payment","T/T deposit with the order, balance against the B/L copy"]
       ],
       msg:"Hello, I am interested in the Nike sports socks stocklot from Korea — 50,000 pairs in stock, up to 140,000 pairs (1 × 20FT container), white & black, crew / ankle / Everyday Plus styles, 500 pairs per bag. Your price tiers: 1,000 pairs USD 1.20/pair (USD 1,200), 5,000 pairs USD 1.10/pair (USD 5,500), 10,000 pairs USD 1.00/pair (USD 10,000), 50,000 pairs USD 0.90/pair (USD 45,000), 140,000 pairs (1 × 20FT) USD 0.80/pair (USD 112,000) — CIF any seaport. My quantity is: . Please confirm the style and size breakdown.",
       note:"Made in Korea · 50,000 pairs in stock, 140,000 pairs for a full 1 × 20FT container · 500 pairs / bag · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice."
@@ -2662,7 +2671,7 @@
       price:"USD 12,000", unit:"/ lot",
       fromLabel:"Full lot price · CIF",
       meta:"150,000 pcs · 30 bales (1,500 kg) · USD 12,000 full lot (USD 0.08/pc) · 1 × 20FT · CIF any seaport",
-      calc:true, calcModel:21, calcLabel:"🧮 Order &amp; Pay · Sanitary Pads",
+      calc:true, calcModel:21, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Sanitary Pads",
       buyLink:"?order=sanitary-pads",
       poster:A+"unified-sanitary-pads.jpg",
       photos:["d-pads-01","d-pads-02","d-pads-03","d-pads-04","d-pads-05","d-pads-06","d-pads-07","d-pads-08"],
@@ -2674,7 +2683,7 @@
         ["Unit price","USD 0.08 / pc · USD 400 / 50 kg bale · USD 8.00 / kg"],
         ["Total","USD 12,000 total — CIF any seaport"],
         ["Condition","Brand new, genuine Korean stock"],
-        ["Payment","T/T"]
+        ["Payment","T/T deposit with the order, balance against the B/L copy"]
       ],
       msg:"Hello, I am interested in the Korean sanitary pads (Made in Korea — Secretday, Yejimiin Organit, SOFY, Rael). Your offer: 150,000 pcs in 30 bales × 50 kg = 1,500 kg, USD 0.08/pc (USD 400 per 50 kg bale), USD 12,000 total, CIF any seaport, full lot only. Please confirm the current brand mix and the shipment schedule.",
       note:"Full lot only (no split) · 30 bales × 50 kg = 1,500 kg · USD 12,000 total CIF any seaport. Issue a Proforma Invoice from the order panel for the full bank details."
@@ -3033,7 +3042,7 @@
         note:"Free bonus stock, not billed. It is loaded with your apparel order in the same container and listed on the invoice as USD 0. Promotion valid while current bonus stock lasts — confirmed on WhatsApp with the order."
       },
       tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",0],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0,"+ 50 Pairs Nike Sneakers FREE"],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",1,"+ 1 Smartphone &amp; 100 Pairs Nike FREE"]],
-      calc:true, calcModel:13, calcLabel:"🧮 Order &amp; Pay · Mega Apparel",
+      calc:true, calcModel:13, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Mega Apparel",
       buyLink:"?order=mega-apparel",
       poster:A+"poster-mega-apparel.jpg",
       photos:[
@@ -3070,7 +3079,7 @@
         ["Origin","Ready to ship from Korea"]
       ],
       msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal (brand new non-brand stocklot from Korea, MOQ 1,000 pcs, up to 100,000 pcs in 1 x 40FT HC). Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000) CIF any seaport. Your free bonus promotion: 50,000 pcs + 50 pairs Nike sneakers free, 100,000 pcs + 1 flagship smartphone (Global Version) and 100 pairs Nike sneakers free. The quantity I need is: . Please send me the stock details, photos and the shipping schedule.",
-      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. 🎁 Free bonus: 50,000 pcs + 50 pairs Nike sneakers · 100,000 pcs + 1 smartphone (Global Version) & 100 pairs Nike sneakers — free stock, USD 0 on the invoice. Tap a quantity above and the unit price and total update automatically. Prices, bonus stock and quantities are confirmed on WhatsApp before any order is placed."
+      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. 🎁 Free bonus: 50,000 pcs + 50 pairs Nike sneakers · 100,000 pcs + 1 smartphone (Global Version) & 100 pairs Nike sneakers — free stock, USD 0 on the invoice. Tap a quantity above and the unit price and total update automatically. Prices, bonus stock and quantities are confirmed on WhatsApp before any order is placed. 💳 Payment: T/T deposit with the order, balance against the B/L copy after loading — you never tie up the whole container value up front."
     },
 
     {
@@ -3080,7 +3089,7 @@
       badge:"300,000 pcs",
       price:"From USD 0.20", unit:"/ pc",
       meta:"300,000 pcs · 2 × 20FT containers · 5,000 pcs USD 0.60 · 10,000 pcs USD 0.50 · 50,000 pcs USD 0.30 · 150,000+ pcs USD 0.20 /pc · CIF any seaport",
-      calc:true, calcModel:19, calcLabel:"🧮 Order &amp; Pay · Underwear",
+      calc:true, calcModel:19, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Underwear",
       buyLink:"?order=underwear",
       poster:A+"unified-underwear.jpg",
       photos:["d-uw-01","d-uw-02","d-uw-03","d-uw-04","d-uw-05","d-uw-06","d-uw-07","d-uw-08","d-uw-09","d-uw-10","d-uw-11","d-uw-12","d-uw-13","d-uw-14","d-uw-15","d-uw-16","d-uw-17","d-uw-18","d-uw-19"],
@@ -3113,7 +3122,7 @@
       price:"USD 0.45", unit:"/ pc",
       profit:"USD 60,000",
       meta:"600,000 pcs available · Seoul stock",
-      promo:true, promoKind:"dept-clearance",
+      promo:true, promoKind:"dept-clearance", pay:"sea",
       buyLink:"?order=dept-clearance", ctaLabel:"🤝 Promotion &amp; Apply",
       poster:A+"poster-dept-clearance.jpg",
       photos:["d-clear-women","d-clear-market","d-clear-warehouse","d-mega-container","d-clear-store"],
@@ -3138,7 +3147,7 @@
       price:"From USD 1.50", unit:"/ pc",
       meta:"MOQ 1,000 pcs · 1,000 pcs USD 2.20 / pc · 5,000 pcs USD 2.00 / pc · 10,000 pcs USD 1.80 / pc · 30,000 pcs (1 × 20FT) USD 1.50 / pc · CIF any seaport",
       tierChart:[["1,000 pcs · MOQ","2.20","USD 2,200",0],["5,000 pcs","2.00","USD 10,000",0],["10,000 pcs","1.80","USD 18,000",0],["30,000 pcs · 1 × 20FT","1.50","USD 45,000",1]],
-      calc:true, calcModel:15, calcLabel:"🧮 Order &amp; Pay · Denim",
+      calc:true, calcModel:15, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Denim",
       buyLink:"?order=denim",
       poster:A+"poster-denim.jpg",
       photos:["d-denim-13","d-denim-14","d-denim-15","d-denim-16","d-denim-17","d-denim-18","d-denim-19","d-denim-20","d-denim-21","d-denim-01","d-denim-02","d-denim-03","d-denim-04","d-denim-05","d-denim-06","d-denim-07","d-denim-08","d-denim-09","d-denim-10","d-denim-11","d-denim-12"],
@@ -3254,6 +3263,15 @@
   var NEW_IDS = ["air-force-1", "airpods-pro-2", "family-apparel-1000", "glassware", "general-merchandise", "mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
+  /* Payment terms.
+     Container & bulk sea-freight lots: T/T deposit with the order, balance against the B/L copy after loading.
+     Phones, watches, AirPods and small DHL lots: plain T/T.  (2026-12-10, Mr worldwide) */
+  var PAY_SEA = "T/T Deposit + Balance against B/L copy";
+  function payTermOf(o){ return (o && o.pay === "sea") ? PAY_SEA : "T/T"; }
+  function payChipHTML(it){
+    if(!it || it.custom || it.pay !== "sea") return "";
+    return '<span class="card-pay">💳 Payment: ' + PAY_SEA + '</span>';
+  }
   function cardFor(it, i){
     var n = it.photos ? it.photos.length : 0;
     var cats = it.cats.join(" ");
@@ -3290,6 +3308,7 @@
       +   '<span class="card-cat">'+it.cat+'</span>'
       +   '<h3 class="card-title">'+it.title+'</h3>'
       +   '<span class="card-meta">'+it.meta+'</span>'
+      +   payChipHTML(it)
       +   (it.gift ? '<div class="card-gift"><span class="g-ico" aria-hidden="true">\ud83c\udf81</span><span class="g-tx">'+it.gift.card+'</span></div>' : '')
       +   (it.buyLink ? '<a class="card-calc" href="'+it.buyLink+'" data-buy-link aria-label="'+(it.ctaLabel ? 'Open the buyer promotion and apply for ' : 'Open the Order and Pay calculator for ')+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+'">'+(it.ctaLabel || '🧮 Order &amp; Pay')+'<span class="arw" aria-hidden="true">→</span></a>' : '')
       +   '<button class="card-share" type="button" data-share-link="'+it.id+'" aria-label="Copy the share link that shows the '+it.title.replace(/&amp;/g,"and").replace(/"/g,"")+' thumbnail">🔗 Copy Link</button>'
@@ -3440,7 +3459,11 @@
     mMeta.innerHTML = it.meta;
     if(mGift){ mGift.innerHTML = giftHTML(it); mGift.hidden = !it.gift; }
     renderTierChart(it);
-    mSpecs.innerHTML = it.specs.map(function(s){
+    var specRows = it.specs.slice();
+    if(it.pay === "sea" && !specRows.some(function(s){ return /B\/L copy/i.test(s[0] + " " + s[1]); })){
+      specRows.push(["Payment", PAY_SEA + " — deposit with the order, balance against the B/L copy after loading · CIF any seaport"]);
+    }
+    mSpecs.innerHTML = specRows.map(function(s){
       return "<li><b>"+s[0]+"</b><span>"+s[1]+"</span></li>";
     }).join("");
     mNote.innerHTML = it.note || "";
@@ -3865,7 +3888,7 @@
   PRODS.push(SLIPPERS);
   var SLIPPERS_IDX = PRODS.length - 1;
   var MEGA = {
-    kind:"mega",
+    kind:"mega", pay:"sea",
     name:"Mega Apparel Deal",
     sub:"Brand new non-brand stocklot · MOQ 1,000 pcs · up to 100,000 pcs (1 × 40FT HC) · CIF any seaport · 🎁 free bonus from 50,000 pcs",
     moq:1000, max:100000, step:1000,
@@ -3882,7 +3905,7 @@
   PRODS.push(MEGA);
   var MEGA_IDX = PRODS.length - 1;
   var DEPT = {
-    kind:"dept",
+    kind:"dept", pay:"sea",
     name:"Department Store Clearance",
     sub:"600,000 pcs Seoul stock · 1 × 40FT HC minimum · CIF any seaport",
     moq:100000, max:600000, step:50000,
@@ -3895,7 +3918,7 @@
   PRODS.push(DEPT);
   var DEPT_IDX = PRODS.length - 1;
   var DENIM = {
-    kind:"denim",
+    kind:"denim", pay:"sea",
     name:"Denim Jeans Stocklot",
     sub:"Brand new stocklot · men's & women's · mixed sizes · baled · MOQ 1,000 pcs · 30,000 pcs (1 × 20FT) · CIF any seaport",
     moq:1000, max:30000, step:1000,
@@ -3948,7 +3971,7 @@
   PRODS.push(WATCHES);
   var WATCHES_IDX = PRODS.length - 1;
   var UNDERWEAR = {
-    kind:"underwear",
+    kind:"underwear", pay:"sea",
     name:"Korean Underwear Stocklot",
     sub:"Women's, men's & kids' · 300,000 pcs · 2 × 20FT containers · MOQ 5,000 pcs · CIF any seaport",
     moq:5000, max:300000, step:5000,
@@ -3976,7 +3999,7 @@
   PRODS.push(HOKA);
   var HOKA_IDX = PRODS.length - 1;
   var PADS = {
-    kind:"pads",
+    kind:"pads", pay:"sea",
     name:"Korean Sanitary Pads (Made in Korea)",
     sub:"150,000 pcs · 30 bales × 50 kg = 1,500 kg · USD 12,000 full lot · USD 0.08 / pc · CIF any seaport",
     moq:30, max:30, step:1,
@@ -3992,7 +4015,7 @@
   PRODS.push(PADS);
   var PADS_IDX = PRODS.length - 1;
   var SOCKS = {
-    kind:"socks",
+    kind:"socks", pay:"sea",
     name:"Nike Sports Socks (Made in Korea)",
     sub:"50,000 pairs in stock · 140,000 pairs = 1 × 20FT · 500 pairs / bag · crew, ankle & Everyday Plus · white & black · CIF any seaport",
     moq:1000, max:140000, step:500,
@@ -4022,7 +4045,7 @@
   PRODS.push(CLEATS);
   var CLEATS_IDX = PRODS.length - 1;
   var FAMILY = {
-    kind:"family",
+    kind:"family", pay:"sea",
     name:"Men's, Women's & Kids' Apparel Stocklot",
     sub:"50,000 pcs = 1 × 20FT container · Take All (no split) · brand new · USD 0.80 / pc · CIF any seaport",
     moq:50000, max:50000, step:50000,
@@ -4037,7 +4060,7 @@
   PRODS.push(FAMILY);
   var FAMILY_IDX = PRODS.length - 1;
   var SUITS = {
-    kind:"suits",
+    kind:"suits", pay:"sea",
     name:"Men's Suits Stocklot",
     sub:"8,000 pcs · Take All (no split) · brand new · USD 2.00 / pc · CIF any seaport",
     moq:8000, max:8000, step:8000,
@@ -4067,7 +4090,7 @@
   PRODS.push(DRESSSHOES);
   var DRESSSHOES_IDX = PRODS.length - 1;
   var SUNDRIES = {
-    kind:"sundries",
+    kind:"sundries", pay:"sea",
     name:"Mixed Household Goods & General Merchandise",
     sub:"20FT container unit · 15,000 KGS · approx. 200,000 pcs per 20FT · mixed stock lot · 9 product groups · CIF any seaport",
     moq:1, max:3, step:1,
@@ -4082,7 +4105,7 @@
   PRODS.push(SUNDRIES);
   var SUNDRIES_IDX = PRODS.length - 1;
   var GLASSWARE = {
-    kind:"glassware",
+    kind:"glassware", pay:"sea",
     name:"Assorted Glassware Stock Sale",
     sub:"20FT container unit · 20,000 KG per 20FT · existing warehouse stock · mixed glassware · CIF any seaport",
     moq:1, max:4, step:1,
@@ -4097,7 +4120,7 @@
   PRODS.push(GLASSWARE);
   var GLASSWARE_IDX = PRODS.length - 1;
   var CLOTHING1K = {
-    kind:"clothing1k",
+    kind:"clothing1k", pay:"sea",
     name:"Korean Men's, Women's & Kids' Clothing — 1,000 pcs",
     sub:"1,000 pcs set · men's 360 · women's 440 · kids' 200 · MOQ 1,000 pcs · USD 1.50 / pc · CIF any seaport",
     moq:1000, max:100000, step:1000,
@@ -4301,10 +4324,13 @@
   }
   function setOrderLink(){
     var block = addrBlock();
+    var seaPay = lastOrder.items.some(function(l){ return l.pay === "sea"; });
     var msg = "Hello, I would like to order:\n" + lastOrder.lines.join("\n")
       + "\nTotal: " + money(lastOrder.total) + " (" + shipNoteText(lastOrder.count, (lastOrder.pairs || 0) + (lastOrder.cif || 0), lastOrder.intl || 0) + ")"
       + (block ? "\n\n" + block : "")
-      + "\n\nI am sending the T/T payment slip in this chat. Please confirm the order and send the invoice.";
+      + (seaPay
+        ? "\n\nPayment: T/T deposit now, balance against the B/L copy after loading. Please confirm the order and send the invoice for the deposit."
+        : "\n\nI am sending the T/T payment slip in this chat. Please confirm the order and send the invoice.");
     waBtn.href = wa(msg);
   }
   function addrIsBlank(){ return !addrEls.some(addrFilled); }
@@ -5003,6 +5029,7 @@
       for(var i = 0; i < steps.length; i++){ if(q < steps[i].min){ next = steps[i]; break; } }
       if(next && q) parts.push("at " + next.min.toLocaleString("en-US") + " " + us + " the unit price is " + money(next.p) + " /" + p.unit);
       if(p.ship) parts.push(p.ship);
+      parts.push("Payment: " + payTermOf(p));
       ordNoteEl.hidden = !parts.length;
       ordNoteEl.textContent = parts.join(" · ");
     }
@@ -5034,7 +5061,9 @@
     }
     L.push("");
     L.push("Item: " + link);
-    L.push("I am sending the T/T payment slip in this chat. Please confirm the order and send the invoice.");
+    L.push((!st.quote && p && p.pay === "sea")
+      ? "Payment: T/T deposit now, balance against the B/L copy after loading. Please confirm the order and send the invoice for the deposit."
+      : "I am sending the T/T payment slip in this chat. Please confirm the order and send the invoice.");
     return "Hello, I would like to order:\n" + L.join("\n");
   }
   if(ordTiers) ordTiers.addEventListener("click", function(e){
@@ -5189,8 +5218,17 @@
       unitPrice: (ov && typeof ov.unitPrice === "number") ? ov.unitPrice : u,
       unit: (ov && ov.unit) ? ov.unit : p.unit,
       amount: amount,
-      shipMode: p.shipMode || "dhl"
+      shipMode: p.shipMode || "dhl",
+      pay: p.pay || ""
     };
+  }
+  /* Container & bulk lots: T/T deposit, balance against the B/L copy. Phones and small lots: plain T/T. */
+  function piPayText(items){
+    var sea = false;
+    (items || []).forEach(function(l){ if(l.pay === "sea") sea = true; });
+    return sea
+      ? "T/T — deposit with the order, balance against the B/L copy after loading"
+      : "T/T (Telegraphic Transfer)";
   }
   function piShipLabel(mode){
     if(mode === "dhl") return "DHL Express";
@@ -5273,7 +5311,7 @@
       + '<p class="pis-total">Total Amount: ' + usdTotal(piState.total) + '</p>'
       + '<div class="pis-rule thin"></div>'
       + '<div class="pis-block"><h4>Delivery Terms</h4><p>Delivery to: ' + esc(where || "-") + '<br>Shipping Method: ' + esc(piShipSummary(piState.items)) + '</p></div>'
-      + '<div class="pis-block"><h4>Payment Terms</h4><p>Payment Method: T/T (Telegraphic Transfer)</p></div>'
+      + '<div class="pis-block"><h4>Payment Terms</h4><p>Payment Method: ' + esc(piPayText(piState.items)) + '</p></div>'
       + '<div class="pis-block"><h4>Bank Information</h4><p>'
       +   'Bank Name: HANA BANK (Mokdong Nam Branch)<br>'
       +   'SWIFT Code: KOEXKRSE<br>'
@@ -5320,7 +5358,7 @@
     L.push("");
     L.push("Delivery to: " + (where || "-"));
     L.push("Shipping Method: " + piShipSummary(piState.items));
-    L.push("Payment Method: T/T (Telegraphic Transfer)");
+    L.push("Payment Method: " + piPayText(piState.items));
     L.push("");
     L.push("BANK INFORMATION");
     L.push("Bank Name: HANA BANK (Mokdong Nam Branch)");
