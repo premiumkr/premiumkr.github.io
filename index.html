@@ -1276,6 +1276,10 @@
   .b-value{margin-top:auto;display:flex;align-items:baseline;gap:7px;padding-top:2px}
   .b-value b{font-size:clamp(17px,1.9vw,21px);font-weight:900;letter-spacing:-.03em;color:#ffd77a;line-height:1}
   .b-value span{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c2d2e1}
+  .bundle.b-tap-card{cursor:pointer;transition:border-color .2s ease,background .2s ease}
+  .bundle.b-tap-card:hover,.bundle.b-tap-card:focus-within{border-color:rgba(246,215,155,.6);background:linear-gradient(180deg,rgba(255,214,120,.10),rgba(255,255,255,.05))}
+  .bundle .b-open{margin:0;font-size:10.5px;line-height:1.45;font-weight:800;color:#ffd77a}
+  .bundle .b-open a{color:#ffd77a}
 
   .promo-foot{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:clamp(12px,1.8vw,18px) clamp(16px,2.4vw,28px) clamp(14px,2vw,20px)}
   .promo-cta{display:flex;flex-wrap:wrap;gap:9px;flex:0 0 auto}
@@ -1607,22 +1611,22 @@
         </div>
 
         <div class="bundle-grid">
-          <article class="bundle b1">
+          <article class="bundle b1 b-tap-card" data-open-item="mega-apparel">
             <span class="bundle-n"><i aria-hidden="true">1</i> In the container</span>
             <h3>100,000 pcs brand-new non-brand apparel</h3>
             <p class="b-sub">Men's, women's &amp; kids' stocklot from Seoul — brand new, never worn, no brand labels.</p>
             <div class="bundle-photos three">
-              <a href="assets/d-mega-lot-01.jpg" data-lightbox data-cap="The actual category mix in the lot — men's, women's and kids' non-brand apparel in our Seoul stock room">
+              <a href="?item=mega-apparel" data-item-link="mega-apparel" data-photo="d-mega-lot-01" aria-label="Open the full offer sheet — the category mix in the 100,000 pcs lot">
                 <img src="assets/d-mega-lot-01-thumb.jpg" alt="Category mix of the non-brand apparel lot — men's, women's and kids' pieces" width="400" height="400" loading="lazy" decoding="async">
-                <span class="b-zoom" aria-hidden="true">⤢</span><span class="b-tag">Category mix</span>
+                <span class="b-zoom" aria-hidden="true">📄</span><span class="b-tag">Category mix</span>
               </a>
-              <a href="assets/man-shirts-01.jpg" data-lightbox data-cap="Men's shirts from the lot — 10,000 pcs of the 40,000 men's pieces">
+              <a href="?item=mega-apparel" data-item-link="mega-apparel" data-photo="man-shirts-01" aria-label="Open the full offer sheet — men's shirts from the lot">
                 <img src="assets/man-shirts-01-thumb.jpg" alt="Men's shirts from the apparel lot" width="400" height="400" loading="lazy" decoding="async">
-                <span class="b-zoom" aria-hidden="true">⤢</span>
+                <span class="b-zoom" aria-hidden="true">📄</span>
               </a>
-              <a href="assets/woman-dress-01.jpg" data-lightbox data-cap="Women's dresses from the lot — part of the 60,000 women's pieces">
+              <a href="?item=mega-apparel" data-item-link="mega-apparel" data-photo="woman-dress-01" aria-label="Open the full offer sheet — women's dresses from the lot">
                 <img src="assets/woman-dress-01-thumb.jpg" alt="Women's dresses from the apparel lot" width="400" height="400" loading="lazy" decoding="async">
-                <span class="b-zoom" aria-hidden="true">⤢</span>
+                <span class="b-zoom" aria-hidden="true">📄</span>
               </a>
             </div>
             <ul class="b-pack">
@@ -1631,6 +1635,7 @@
               <li><b>Kids mix</b><span>adjustable</span></li>
             </ul>
             <p class="b-sub">Men — shirts 10,000 · pants 8,000 · outer 12,000 · tee 10,000<br>Women — shirts 10,000 · dress 8,000 · one-piece 9,000 · skirts 10,000 · pants 8,000 · outer 7,000 · tee 8,000</p>
+            <p class="b-open">📄 Tap a photo — or this box — for the full offer sheet: the 45-cent specs, the container packing, the USD 13,000 buyer benefits and Order &amp; Pay.</p>
             <div class="b-value"><b>USD 45,000</b><span>order value</span></div>
           </article>
 
@@ -1696,30 +1701,6 @@
       </figure>
     </div>
   </section>
-  <script>
-  (function(){
-    var lb = document.getElementById("promo-lightbox");
-    if(!lb) return;
-    var img = document.getElementById("plb-img"), cap = document.getElementById("plb-cap"), x = lb.querySelector(".plb-x");
-    function close(){
-      lb.hidden = true; img.removeAttribute("src"); cap.textContent = "";
-      document.body.style.overflow = "";
-    }
-    function open(a){
-      img.src = a.getAttribute("href");
-      var c = a.getAttribute("data-cap") || "";
-      img.alt = c; cap.textContent = c;
-      lb.hidden = false; document.body.style.overflow = "hidden";
-      try { x.focus({preventScroll:true}); } catch(err){}
-    }
-    document.addEventListener("click", function(ev){
-      var a = ev.target.closest ? ev.target.closest("a[data-lightbox]") : null;
-      if(a){ ev.preventDefault(); open(a); return; }
-      if(!lb.hidden && (ev.target === lb || (ev.target.closest && ev.target.closest(".plb-x")))) close();
-    });
-    document.addEventListener("keydown", function(ev){ if(ev.key === "Escape" && !lb.hidden) close(); });
-  })();
-  </script>
 
   <section class="section cm-sec" id="commission" hidden>
     <div class="wrap">
@@ -3788,7 +3769,7 @@
         }).join("")
       + '<p class="mtiers-note">Tap a quantity — the unit price and total in Order &amp; Payment switch automatically.</p>';
   }
-  function openItem(i){
+  function openItem(i, photo){
     var it = ITEMS[i];
     current = it;
     lastFocus = document.activeElement;
@@ -3845,6 +3826,11 @@
     }
 
     setSlide(0);
+    if(photo && it.photos){
+      for(var pk = 0; pk < it.photos.length; pk++){
+        if(it.photos[pk] === photo){ setSlide(pk + 1); break; }
+      }
+    }
     ordRender(it);
     if(mWa){
       if(it.promo){ mWa.innerHTML = "🤝 Apply &amp; Discuss on WhatsApp"; mWa.href = wa(PROMO_MSG); }
@@ -3870,7 +3856,7 @@
       for(var v=0; v<vs.length; v++){ vs[v].pause(); }
     }
     if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
-    if(!silent) ovShut();
+    if(silent) ovDrop("item"); else ovShut();
   }
 
   function bindCardGrid(el){
@@ -4040,7 +4026,7 @@
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     if(lbLast && lbLast.focus) lbLast.focus({preventScroll:true});
-    if(!silent) ovShut();
+    if(silent) ovDrop("lightbox"); else ovShut();
   }
   whTiles.forEach(function(t, i){ t.addEventListener("click", function(){ lbOpen(i, WH); }); });
   lb.addEventListener("click", function(e){ if(e.target.closest("[data-lb-close]")) lbClose(); });
@@ -4060,43 +4046,108 @@
   });
   shipTiles.forEach(function(t, i){ t.addEventListener("click", function(){ lbOpen(i, SH); }); });
 
-  /* ---------- overlay history: phone / browser Back closes the overlay ---------- */
-  var ovName = null, ovDepth = 0, ovSelfClose = false;
-  function ovOpen(name, url){
-    ovName = name;
+  /* ---------- #mega-promo zoom lightbox (bundle 2 / 3 photos) — Back closes it too ---------- */
+  var plb = document.getElementById("promo-lightbox");
+  var plbImg = document.getElementById("plb-img");
+  var plbCap = document.getElementById("plb-cap");
+  function promoPhotoOpen(a){
+    if(!plb) return;
+    var src = a.getAttribute("href") || "";
+    var cap = a.getAttribute("data-cap") || "";
+    plbImg.src = src;
+    plbImg.alt = cap;
+    plbCap.textContent = cap;
+    plb.hidden = false;
+    document.body.style.overflow = "hidden";
+    ovOpen("photo");
+    var px = plb.querySelector(".plb-x");
+    if(px){ try { px.focus({preventScroll:true}); } catch(err){} }
+  }
+  function promoPhotoClose(silent){
+    if(!plb || plb.hidden) return;
+    plb.hidden = true;
+    plbImg.removeAttribute("src");
+    plbCap.textContent = "";
+    document.body.style.overflow = "";
+    if(silent) ovDrop("photo"); else ovShut();
+  }
+  if(plb){
+    document.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest("a[data-lightbox]") : null;
+      if(a){ if(e.preventDefault) e.preventDefault(); promoPhotoOpen(a); return; }
+      if(!plb.hidden && (e.target === plb || (e.target.closest && e.target.closest(".plb-x,figure")))) promoPhotoClose();
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && !plb.hidden) promoPhotoClose();
+    });
+  }
+
+  /* ---------- overlay history: phone / browser Back closes ONE open view ----------
+     Every modal, lightbox and calculator pushes its own history entry, so Back on a phone
+     closes that one view and stays on this page instead of leaving the site. Closing with
+     ✕ / Escape steps the same entry back, so the two stay in sync.
+     (2026-12-12, Mr worldwide: the #mega-promo photos dropped the visitor out of the site.) */
+  var ovStack = [];          // open views, bottom -> top
+  var ovReplaceNext = false; // the next ovOpen() reuses the current entry (one view replaces another)
+  var ovFromHistory = false; // we are hiding views because the user pressed Back / Forward
+
+  function ovKey(){ return ovStack.join(">"); }
+  function ovStateKey(){ var s = history.state; return (s && s.pkOverlay) ? String(s.pkOverlay) : ""; }
+  function ovWrite(push, url){
     try {
-      if(ovDepth === 0){ history.pushState({ pkOverlay: name }, "", url || undefined); ovDepth = 1; }
-      else { history.replaceState({ pkOverlay: name }, "", url || undefined); }
+      if(push) history.pushState({ pkOverlay: ovKey() }, "", url || undefined);
+      else history.replaceState({ pkOverlay: ovKey() }, "", url || undefined);
     } catch(err){}
   }
-  function ovShut(){
-    ovName = null;
-    if(ovDepth === 1){
-      ovDepth = 0; ovSelfClose = true;
-      try { history.back(); } catch(err){ ovSelfClose = false; }
-    }
-  }
-  window.addEventListener("popstate", function(){
-    if(ovSelfClose){
-      ovSelfClose = false;
-      ovDepth = 0;
-      if(ovName){ ovOpen(ovName); }
+  function ovOpen(name, url){
+    if(!name) return;
+    var at = ovStack.indexOf(name);
+    if(at !== -1){
+      if(at !== ovStack.length - 1) ovStack.length = at + 1;
+      if(url) ovWrite(false, url);
       return;
     }
-    ovDepth = 0;
-    var n = ovName;
-    ovName = null;
-    if(n === "item") closeModal(true);
-    else if(n === "calc") closeCalc(true);
-    else if(n === "proposal") closeProposal(true);
-    else if(n === "promo") closePromo(true);
-    else if(n === "pi"){
-      hidePI();
-      var par = piParent;
-      piParent = null;
-      if(par) ovOpen(par);
+    ovStack.push(name);
+    if(ovReplaceNext){ ovReplaceNext = false; ovWrite(false, url); return; }
+    ovWrite(true, url);
+  }
+  function ovDrop(name){          // a view closes because another one takes its place — no extra entry
+    if(ovFromHistory) return;
+    var at = ovStack.lastIndexOf(name);
+    if(at === -1) return;
+    ovStack.length = at;
+    ovReplaceNext = true;
+  }
+  function ovShut(){              // the user closed the top view: step its own history entry back
+    if(ovFromHistory || !ovStack.length) return;
+    var was = ovKey();            // the entry that belongs to this view
+    ovStack.pop();
+    ovReplaceNext = false;
+    if(ovStateKey() !== was) return;   // that entry is not ours, so there is nothing to step back into
+    try { history.back(); } catch(err){}
+  }
+  function ovHide(name){
+    if(name === "item") closeModal(true);
+    else if(name === "calc") closeCalc(true);
+    else if(name === "proposal") closeProposal(true);
+    else if(name === "promo") closePromo(true);
+    else if(name === "pi"){ hidePI(); piParent = null; }
+    else if(name === "lightbox") lbClose(true);
+    else if(name === "photo") promoPhotoClose(true);
+  }
+  window.addEventListener("popstate", function(){
+    if(ovStateKey() === ovKey()) return;   // the entry already matches the screen: this was our own close
+    var key = ovStateKey();
+    var want = key ? key.split(">") : [];
+    var had = ovKey();
+    ovFromHistory = true;
+    while(ovStack.length > want.length){ ovHide(ovStack.pop()); }
+    if(ovKey() !== want.slice(0, ovStack.length).join(">")){
+      while(ovStack.length){ ovHide(ovStack.pop()); }   // a different view than ours (Forward, edited URL)
     }
-    else if(n === "lightbox") lbClose(true);
+    ovFromHistory = false;
+    ovReplaceNext = false;
+    if(want.length > ovStack.length && had !== ovKey()){ ovWrite(false); }  // Forward cannot reopen: keep the entry honest
   });
   document.addEventListener("keydown", function(e){
     if(lb.getAttribute("aria-hidden") !== "false") return;
@@ -4916,7 +4967,7 @@
   function closeCalc(silent){
     calcEl.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    if(!silent) ovShut();
+    if(silent) ovDrop("calc"); else ovShut();
   }
   var calcOpenBtn = document.getElementById("calc-open");
   if(calcOpenBtn) calcOpenBtn.addEventListener("click", function(){ openCalc(-1); });
@@ -4984,7 +5035,7 @@
     proposalEl.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     if(proposalLast && proposalLast.focus) proposalLast.focus({preventScroll:true});
-    if(!silent) ovShut();
+    if(silent) ovDrop("proposal"); else ovShut();
   }
   function proposalVal(n){
     var el = proposalForm ? proposalForm.elements[n] : null;
@@ -5128,7 +5179,7 @@
     promoEl.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     if(promoLast && promoLast.focus) promoLast.focus({preventScroll:true});
-    if(!silent) ovShut();
+    if(silent) ovDrop("promo"); else ovShut();
   }
   if(promoEl){
     promoEl.addEventListener("click", function(e){ if(e.target.closest("[data-promo-close]")) closePromo(); });
@@ -5144,6 +5195,28 @@
       }
     });
   }
+
+  /* ---------- #mega-promo card 1 (100,000 pcs apparel): the card and its clothing photos open
+     the full mega-apparel offer sheet — specs, packing, USD 13,000 benefits and Order & Pay —
+     instead of a bare photo lightbox. (2026-12-12, Mr worldwide) ---------- */
+  (function(){
+    var pcard = document.querySelector("#mega-promo .bundle.b1");
+    if(!pcard) return;
+    var pidx = itemIndexById("mega-apparel");
+    if(pidx < 0) return;
+    function pgo(photo){ openItem(pidx, photo || ""); }
+    pcard.addEventListener("click", function(e){
+      var link = e.target.closest ? e.target.closest("a[data-item-link]") : null;
+      if(link){ if(e.preventDefault) e.preventDefault(); pgo(link.getAttribute("data-photo")); return; }
+      if(e.target.closest && e.target.closest("a,button")) return;   // the promo buttons keep their own job
+      pgo("");
+    });
+    pcard.addEventListener("keydown", function(e){
+      if(e.target !== pcard) return;
+      if(e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); pgo("");
+    });
+  })();
 
   /* ---------- direct order / pay links: #order, #pay, ?order=1, ?pay=1, ?buy=ip18:1 ---------- */
   var LINK_KEYS = {
@@ -5538,7 +5611,7 @@
   if(deepItemIdx >= 0 && calcEl.getAttribute("aria-hidden") === "false"){
     deepItemIdx = -1;                       /* ?buy= won: the calculator is already open */
   } else if(deepItemIdx >= 0){
-    try { history.replaceState(null, "", location.pathname); } catch(err){}
+    try { history.replaceState(history.state, "", location.pathname); } catch(err){}
     openItem(deepItemIdx);
   }
   window.addEventListener("hashchange", function(){
@@ -5790,11 +5863,8 @@
   function closePI(silent){
     if(piEl.getAttribute("aria-hidden") !== "false") return;
     hidePI();
-    if(silent) return;
-    var par = piParent;
     piParent = null;
-    if(par) ovOpen(par);
-    else ovShut();
+    if(silent) ovDrop("pi"); else ovShut();
   }
 
   if(piEl){
@@ -5894,7 +5964,7 @@
     if(btn.getAttribute("aria-expanded") === "true") return;
     e.preventDefault();
     setOpen(true, true);
-    try { history.replaceState(null, "", "#commission"); } catch(err){}
+    try { history.replaceState(history.state, "", "#commission"); } catch(err){}
   });
   if(String(location.hash || "") === "#commission") setOpen(true, false);
   window.__openCommission = function(){ setOpen(true, true); };
