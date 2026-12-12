@@ -1224,6 +1224,19 @@
   }
   .promo-bonus-line b{color:#ffd77a}
   .promo-bonus-line .pb-ico{font-size:17px;line-height:1}
+  .promo-benefits{
+    position:relative;z-index:1;display:grid;gap:8px;justify-self:start;margin-top:4px;padding:11px 12px;
+    border-radius:14px;max-width:min(100%,680px);
+    background:linear-gradient(96deg,rgba(255,214,120,.17),rgba(255,255,255,.04));
+    border:1px solid rgba(246,215,155,.6);box-shadow:0 12px 26px rgba(6,14,24,.22);
+  }
+  .promo-benefits header{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+  .promo-benefits header span{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#f6d79b}
+  .promo-benefits header b{font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:-.03em;line-height:1;color:#ffd77a}
+  .promo-benefits ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .promo-benefits li{display:grid;gap:2px;padding:7px 9px;border-radius:10px;background:rgba(8,18,30,.36);border:1px solid rgba(255,255,255,.15);min-width:0}
+  .promo-benefits li b{font-size:12.5px;font-weight:900;line-height:1.2;color:#fff}
+  .promo-benefits li span{font-size:10.5px;line-height:1.35;color:#ded2c2}
 
   .bundle-grid{
     position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -1286,6 +1299,8 @@
   }
   @media (max-width:760px){
     .bundle-grid{grid-template-columns:1fr;gap:8px}
+    .promo-benefits{max-width:100%}
+    .promo-benefits ul{grid-template-columns:1fr}
     .bundle-photos.three,.bundle-photos.five,.bundle-photos.one{height:158px}
     .promo-lead h2{max-width:100%}
     .promo-cta{flex:1 1 100%}
@@ -1557,9 +1572,10 @@
     </div>
   </div>
 
-  <!-- PINNED TOP PROMO: the full 1 × 40FT HC bundle — 100,000 pcs apparel + FREE 100 pairs of branded sneakers
-       (USD 6,000+ value) + FREE 1 smartphone. Photos open in a lightbox right here; the only call to action
-       is a WhatsApp inquiry (2026-12-12, Mr worldwide). -->
+  <!-- PINNED TOP PROMO: the full 1 × 40FT HC bundle — 100,000 pcs apparel + USD 13,000 total buyer
+       benefits (USD 4,500 cash commission + 100 pairs Nike / Adidas sneakers + 1 flagship smartphone).
+       Photos open in a lightbox right here; the calls to action are the order calculator and a WhatsApp
+       inquiry (2026-12-12, Mr worldwide). -->
   <section class="section promo-sec" id="mega-promo" aria-labelledby="promo-title">
     <div class="wrap">
       <div class="promo-card">
@@ -1568,17 +1584,25 @@
           <span class="promo-limited">Limited · while the bonus stock lasts</span>
         </div>
         <div class="promo-lead">
-          <span class="promo-kicker">1 × 40FT HC · 100,000 pcs · CIF any seaport</span>
-          <h2 id="promo-title">FREE 100 Pairs of Branded Sneakers <em>($6,000+ Value)</em> + 1 Smartphone</h2>
-          <p class="promo-sub">Free with every <b>1 × 40FT HC</b> order — <b>100,000 pcs</b> brand-new non-brand apparel at <b>USD 0.45 / pc</b>, <b>USD 45,000</b> total, CIF any seaport.</p>
+          <span class="promo-kicker">Special bulk purchase offer · Men's &amp; women's department store clothing · 1 × 40FT HC · CIF any seaport</span>
+          <h2 id="promo-title">BUY 100,000 PCS (USD 0.45/PC) — TAKE HOME <em>USD 13,000</em> IN TOTAL BUYER BENEFITS!</h2>
+          <p class="promo-sub">Brand-new non-brand apparel, <b>USD 45,000</b> total for one <b>1 × 40FT HC</b> container, CIF any seaport — plus <b>USD 4,500 cash commission</b>, <b>100 pairs of Nike / Adidas sneakers</b> and <b>1 flagship smartphone</b>, free with the order.</p>
           <div class="promo-price-line">
             <b>USD 45,000<small>100,000 pcs · 1 × 40FT HC · USD 0.45 / pc</small></b>
             <u>1 × 40FT HC</u>
             <u>CIF any seaport</u>
           </div>
+          <div class="promo-benefits" aria-label="Total buyer benefits: USD 13,000">
+            <header><span>🎁 Exclusive buyer benefits · total value</span><b>USD 13,000</b></header>
+            <ul>
+              <li><b>USD 4,500 cash</b><span>Commission to you — 10% of the USD 45,000 order value</span></li>
+              <li><b>100 pairs</b><span>Nike / Adidas sneakers — free</span></li>
+              <li><b>1 smartphone</b><span>Flagship, 1TB · Global Version — free</span></li>
+            </ul>
+          </div>
           <div class="promo-bonus-line">
             <span class="pb-ico" aria-hidden="true">🎁</span>
-            <span>Both gifts ship inside your container — <b>USD 0 on the invoice</b>, loaded and listed with the lot.</span>
+            <span><b>USD 45,000 clothing order + USD 13,000 buyer benefits</b> — the gifts ship inside your container, <b>USD 0 on the invoice</b>.</span>
           </div>
         </div>
 
@@ -1611,11 +1635,11 @@
           </article>
 
           <article class="bundle b2">
-            <span class="bundle-n"><i aria-hidden="true">2</i> Free gift · 100 Pairs</span>
-            <h3>Branded sneakers — 100 Pairs</h3>
-            <p class="b-sub"><b>USD 6,000+ value</b> · Nike, Jordan, adidas &amp; more · real boxed pairs from our stock — tap a photo to zoom.</p>
+            <span class="bundle-n"><i aria-hidden="true">2</i> Free benefit · 100 Pairs</span>
+            <h3>Nike / Adidas sneakers — 100 pairs</h3>
+            <p class="b-sub">Real boxed pairs from our stock — Nike, Jordan &amp; adidas · <b>free with the container</b> — tap a photo to zoom.</p>
             <div class="bundle-photos five">
-              <a href="assets/promo-sneakers/sneakers-01.jpg" data-lightbox data-cap="Free bonus stock — boxes of Nike Air Jordan and Air Force sneakers packed for the 100-pair gift">
+              <a href="assets/promo-sneakers/sneakers-01.jpg" data-lightbox data-cap="Bonus stock — boxes of Nike Air Jordan and Air Force sneakers packed for the 100-pair benefit">
                 <img src="assets/promo-sneakers/sneakers-01-thumb.jpg" alt="Boxes of Nike Air Jordan and Air Force sneakers packed for the free 100-pair bonus" width="480" height="853" loading="lazy" decoding="async">
                 <span class="b-zoom" aria-hidden="true">⤢</span><span class="b-tag">Real stock</span>
               </a>
@@ -1623,7 +1647,7 @@
                 <img src="assets/promo-sneakers/sneakers-02-thumb.jpg" alt="Branded sneakers packed in shipping cartons" width="480" height="640" loading="lazy" decoding="async">
                 <span class="b-zoom" aria-hidden="true">⤢</span>
               </a>
-              <a href="assets/promo-sneakers/sneakers-03.jpg" data-lightbox data-cap="Mixed branded pairs — Nike, adidas, Puma, Jordan — in the bonus stock">
+              <a href="assets/promo-sneakers/sneakers-03.jpg" data-lightbox data-cap="Mixed branded pairs — Nike, Jordan and adidas — in the bonus stock">
                 <img src="assets/promo-sneakers/sneakers-03-thumb.jpg" alt="Mixed branded sneakers in a carton" width="480" height="640" loading="lazy" decoding="async">
                 <span class="b-zoom" aria-hidden="true">⤢</span>
               </a>
@@ -1631,16 +1655,16 @@
                 <img src="assets/promo-sneakers/sneakers-04-thumb.jpg" alt="Nike and adidas sneakers wrapped and boxed" width="480" height="640" loading="lazy" decoding="async">
                 <span class="b-zoom" aria-hidden="true">⤢</span>
               </a>
-              <a href="assets/promo-sneakers/sneakers-05.jpg" data-lightbox data-cap="More bonus stock — 100 pairs of branded sneakers, USD 6,000+ value">
+              <a href="assets/promo-sneakers/sneakers-05.jpg" data-lightbox data-cap="More bonus stock — 100 pairs of Nike / Adidas sneakers, free with the container">
                 <img src="assets/promo-sneakers/sneakers-05-thumb.jpg" alt="Sneaker boxes ready for loading" width="480" height="640" loading="lazy" decoding="async">
                 <span class="b-zoom" aria-hidden="true">⤢</span>
               </a>
             </div>
-            <div class="b-value"><b>USD 6,000+</b><span>bonus value · free</span></div>
+            <div class="b-value"><b>100 pairs</b><span>free · Nike / Adidas</span></div>
           </article>
 
           <article class="bundle b3">
-            <span class="bundle-n"><i aria-hidden="true">3</i> Free gift · 1 Smartphone</span>
+            <span class="bundle-n"><i aria-hidden="true">3</i> Free benefit · 1 Smartphone</span>
             <h3>1 flagship smartphone</h3>
             <p class="b-sub">1 pc · iPhone 18 / 17 / 16 Pro Max or Galaxy S26 / S25 Ultra · <b>1TB · Global Version</b>, factory sealed.</p>
             <div class="bundle-photos one">
@@ -1656,10 +1680,10 @@
         <div class="promo-foot">
           <div class="promo-cta">
             <a class="btn btn-gold btn-lg" href="?order=mega-apparel&amp;q=100000">🧮 Order 100,000 pcs · USD 45,000</a>
-            <a class="btn btn-wa btn-lg" href="https://wa.me/821094697255?text=Hello%2C%20I%20am%20interested%20in%20your%201x40FT%20HC%20non-brand%20apparel%20lot%20%E2%80%94%20100%2C000%20pcs%20at%20USD%200.45%2Fpc%20%28USD%2045%2C000%29%20with%20the%20free%20100%20pairs%20of%20branded%20sneakers%20and%201%20smartphone.%20My%20country%20and%20port%3A%20" target="_blank" rel="noopener">💬 Ask about this container</a>
+            <a class="btn btn-wa btn-lg" href="https://wa.me/821094697255?text=Hello%2C%20I%20am%20interested%20in%20your%201x40FT%20HC%20non-brand%20apparel%20lot%20%E2%80%94%20100%2C000%20pcs%20at%20USD%200.45%2Fpc%20%28USD%2045%2C000%29%20with%20the%20USD%2013%2C000%20buyer%20benefits%3A%20USD%204%2C500%20cash%20commission%20%2B%20100%20pairs%20of%20Nike%2FAdidas%20sneakers%20%2B%201%20smartphone.%20My%20country%20and%20port%3A%20" target="_blank" rel="noopener">💬 Ask about this container</a>
             <a class="btn btn-outline btn-lg" href="?item=mega-apparel&amp;q=100000">📄 Full offer sheet &amp; specs</a>
           </div>
-          <p class="promo-fine">CIF any seaport · Payment: T/T Deposit + Balance against B/L copy · the bonus stock ships inside your container, USD 0 on the invoice · category mix and kids' ratio adjustable. Sourcing agent or group admin? <a href="#commission" data-promo-commission>Earn 10% commission</a>.</p>
+          <p class="promo-fine">CIF any seaport · Payment: T/T Deposit + Balance against B/L copy · the USD 4,500 cash commission and the free gifts are confirmed in writing with the order · the gifts ship inside your container, USD 0 on the invoice · category mix and kids' ratio adjustable. Sourcing agent or group admin? <a href="#commission" data-promo-commission>Earn 10% commission</a>.</p>
         </div>
       </div>
     </div>
@@ -1831,7 +1855,7 @@
       </div>
       <div class="hot-strip" id="hot-strip" hidden>
         <span class="tag">🔥 Today</span>
-        <p><b>Today's hot promotion</b> — brand-new non-brand apparel with a free bonus: <b>100,000 pcs at USD 0.45/pc (1 × 40FT HC · USD 45,000)</b> ships with <b>FREE 100 Pairs of branded sneakers (USD 6,000+ value) + 1 flagship smartphone (Global Version)</b>. Real boxed photos are pinned at the top of this page. Also live: the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot and USD 250/pc for the 100 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
+        <p><b>Today's hot promotion</b> — brand-new non-brand apparel with <b>USD 13,000 in total buyer benefits</b>: <b>100,000 pcs at USD 0.45/pc (1 × 40FT HC · USD 45,000)</b> ships with <b>USD 4,500 cash commission (10% of the order value) + 100 pairs of Nike / Adidas sneakers + 1 flagship smartphone (Global Version)</b>. Real boxed photos are pinned at the top of this page. Also live: the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot and USD 250/pc for the 100 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter catalog by category"></div>
       <div class="grid" id="grid"></div>
@@ -3338,17 +3362,18 @@
       badge:"MOQ 1,000 pcs · up to 100,000 pcs",
       price:"From USD 0.45", unit:"/ pc",
       meta:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport · 1 × 40FT HC: men 40,000 · women 60,000 · 1 × 20FT: men 20,000 · women 30,000, or men 18,000 · women 22,000 · kids 10,000",
-      // 2026-12-10 (Mr worldwide): free bonus promotion — 50,000 pcs + 50 pairs Nike sneakers,
-      // 100,000 pcs + 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers. The gift is
-      // free stock shipped inside the same container, never billed, and not offered at the 1,000 pcs MOQ.
+      // 2026-12-12 (Mr worldwide): USD 13,000 total buyer benefits on the 100,000 pcs / 1 × 40FT HC
+      // container — USD 4,500 cash commission (10% of the USD 45,000 order) + 1 flagship smartphone
+      // (Global Version) + 100 pairs of Nike / Adidas sneakers. The gifts are free stock shipped inside
+      // the same container, never billed, and not offered at the 1,000 pcs MOQ.
       gift:{
-        card:"<b>FREE BONUS · USD 6,000+ value</b> — 100,000 pcs: <b>+ 1 Smartphone (Global Version)</b> &amp; <b>100 Pairs Branded Sneakers</b> · 50,000 pcs: <b>+ 50 Pairs Branded Sneakers</b>",
-        rows:[["100,000 pcs · 1 × 40FT HC","+ 1 flagship smartphone (Global Version) + 100 pairs branded sneakers (Nike, Jordan, adidas &amp; more) — <b>USD 6,000+ value</b>, free"],
+        card:"<b>USD 13,000 TOTAL BUYER BENEFITS</b> — 100,000 pcs: <b>USD 4,500 cash commission</b> (10% of the order) + <b>1 Smartphone (Global Version)</b> + <b>100 pairs of Nike / Adidas sneakers</b> · 50,000 pcs: <b>+ 50 pairs branded sneakers</b>",
+        rows:[["100,000 pcs · 1 × 40FT HC","<b>USD 4,500 cash commission</b> (10% of the USD 45,000 order) + 1 flagship smartphone (Global Version) + 100 pairs of Nike / Adidas sneakers — <b>USD 13,000 total buyer benefits</b>"],
               ["50,000 pcs · 1 × 20FT","+ 50 pairs branded sneakers — free"],
-              ["1,000 pcs (MOQ)","No bonus — the free gift starts at 50,000 pcs"]],
-        note:"Free bonus stock, not billed. The real boxed pairs are in the photo gallery above — loaded with your apparel order in the same container and listed on the invoice as USD 0. The 100 pairs are worth USD 6,000+ at retail. Promotion valid while the current bonus stock lasts — confirmed on WhatsApp with the order."
+              ["1,000 pcs (MOQ)","No bonus — the free benefit starts at 50,000 pcs"]],
+        note:"USD 13,000 in buyer benefits on the 100,000 pcs container: USD 4,500 cash commission (10% of the USD 45,000 order value), plus 100 pairs of Nike / Adidas sneakers and 1 flagship smartphone (1TB · Global Version) as free stock. The gifts are loaded with your apparel order in the same container and listed on the invoice as USD 0. Valid while the current bonus stock lasts — confirmed in writing on WhatsApp with the order."
       },
-      tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",0],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0,"+ 50 Pairs Sneakers FREE"],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",1,"+ 1 Phone &amp; 100 Pairs · USD 6,000+"]],
+      tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",0],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0,"+ 50 Pairs Sneakers FREE"],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",1,"USD 13,000 Buyer Benefits"]],
       calc:true, calcModel:13, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Mega Apparel",
       buyLink:"?order=mega-apparel&q=100000",
       poster:A+"poster-mega-apparel.jpg",
@@ -3374,9 +3399,9 @@
         ["1,000 pcs (MOQ)","USD 1.50 / pc — USD 1,500 total"],
         ["50,000 pcs · 1 × 20FT","USD 0.80 / pc — USD 40,000 total"],
         ["100,000 pcs · 1 × 40FT HC","USD 0.45 / pc — USD 45,000 total"],
-        ["🎁 Free bonus · 100,000 pcs","+ 1 flagship smartphone (Global Version) + 100 pairs branded sneakers (Nike, Jordan, adidas &amp; more) — <b>USD 6,000+ value</b>, free, USD 0 on the invoice"],
-        ["🎁 Free bonus · 50,000 pcs","+ 50 pairs branded sneakers — free, USD 0 on the invoice"],
-        ["🎁 Free bonus · 1,000 pcs","No bonus — the free gift starts at 50,000 pcs"],
+        ["🎁 Buyer benefits · 100,000 pcs","<b>USD 13,000 total</b> — USD 4,500 cash commission (10% of the order value) + 1 flagship smartphone (Global Version) + 100 pairs of Nike / Adidas sneakers"],
+        ["🎁 Buyer benefits · 50,000 pcs","+ 50 pairs branded sneakers — free, USD 0 on the invoice"],
+        ["🎁 Buyer benefits · 1,000 pcs","No bonus — the free benefit starts at 50,000 pcs"],
         ["Quantity","1,000 pcs MOQ · 100,000 pcs available (1 × 40FT HC)"],
         ["Unit price","USD 1.50 / pc at 1,000 pcs · USD 0.45 / pc at 100,000 pcs"],
         ["Order value","USD 1,500 at 1,000 pcs · USD 45,000 at 100,000 pcs"],
@@ -3389,8 +3414,8 @@
         ["Condition","Brand new, non-brand"],
         ["Origin","Ready to ship from Korea"]
       ],
-      msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal (brand new non-brand stocklot from Korea, MOQ 1,000 pcs, up to 100,000 pcs in 1 x 40FT HC). Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000) CIF any seaport. Your free bonus promotion: 50,000 pcs + 50 pairs branded sneakers free, 100,000 pcs + 1 flagship smartphone (Global Version) and 100 pairs branded sneakers (USD 6,000+ value) free. Packing: 1 x 40FT HC = men 40,000 + women 60,000; 1 x 20FT = men 20,000 + women 30,000, or men 18,000 + women 22,000 + kids 10,000. The quantity I need is: . Please send me the stock details, photos and the shipping schedule.",
-      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. 📦 Packing: 1 × 40FT HC = men 40,000 + women 60,000 · 1 × 20FT = men 20,000 + women 30,000, or men 18,000 + women 22,000 + kids 10,000. This is the standard container ratio — the category mix is adjusted to the buyer's order, kids' apparel included. 🎁 Free bonus: 50,000 pcs + 50 pairs branded sneakers · 100,000 pcs + 1 smartphone (Global Version) & 100 pairs branded sneakers worth USD 6,000+ at retail — free stock, USD 0 on the invoice. Tap a quantity above and the unit price and total update automatically. Prices, bonus stock and quantities are confirmed on WhatsApp before any order is placed. 💳 Payment: T/T deposit with the order, balance against the B/L copy after loading — you never tie up the whole container value up front."
+      msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal (brand new non-brand stocklot from Korea, MOQ 1,000 pcs, up to 100,000 pcs in 1 x 40FT HC). Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000) CIF any seaport. Your buyer benefits on 100,000 pcs: USD 13,000 total — USD 4,500 cash commission (10% of the order value), 1 flagship smartphone (Global Version) and 100 pairs of Nike / Adidas sneakers, free; 50,000 pcs: 50 pairs branded sneakers free. Packing: 1 x 40FT HC = men 40,000 + women 60,000; 1 x 20FT = men 20,000 + women 30,000, or men 18,000 + women 22,000 + kids 10,000. The quantity I need is: . Please send me the stock details, photos and the shipping schedule.",
+      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. 📦 Packing: 1 × 40FT HC = men 40,000 + women 60,000 · 1 × 20FT = men 20,000 + women 30,000, or men 18,000 + women 22,000 + kids 10,000. This is the standard container ratio — the category mix is adjusted to the buyer's order, kids' apparel included. 🎁 Buyer benefits: USD 13,000 on the 100,000 pcs container — USD 4,500 cash commission (10% of the order value) + 1 smartphone (1TB · Global Version) + 100 pairs of Nike / Adidas sneakers, free stock at USD 0 on the invoice · 50,000 pcs: 50 pairs branded sneakers. Tap a quantity above and the unit price and total update automatically. Prices, benefits and quantities are confirmed on WhatsApp before any order is placed. 💳 Payment: T/T deposit with the order, balance against the B/L copy after loading — you never tie up the whole container value up front."
     },
 
     {
@@ -3706,7 +3731,7 @@
   function giftHTML(it){
     var g = it && it.gift;
     if(!g) return "";
-    var h = '<b class="h">\ud83c\udf81 Free bonus promotion</b>';
+    var h = '<b class="h">\ud83c\udf81 Buyer benefits</b>';
     if(g.rows && g.rows.length){
       h += '<ul>' + g.rows.map(function(r){ return '<li><span>' + r[0] + '</span><em>' + r[1] + '</em></li>'; }).join("") + '</ul>';
     }
@@ -4201,15 +4226,15 @@
   var MEGA = {
     kind:"mega", pay:"sea",
     name:"Mega Apparel Deal",
-    sub:"Brand new non-brand stocklot · MOQ 1,000 pcs · up to 100,000 pcs (1 × 40FT HC) · CIF any seaport · 🎁 free bonus from 50,000 pcs",
+    sub:"Brand new non-brand stocklot · MOQ 1,000 pcs · up to 100,000 pcs (1 × 40FT HC) · CIF any seaport · 🎁 USD 13,000 buyer benefits on 100,000 pcs",
     moq:1000, max:100000, step:1000,
     unit:"pc", unitShort:"pcs",
     quick:[1000,50000,100000],
-    quickLabels:["1,000 pcs · $1.50/pc","50,000 pcs · $0.80/pc + 🎁 50 pairs","100,000 pcs · $0.45/pc + 🎁 1 phone & 100 pairs"],
+    quickLabels:["1,000 pcs · $1.50/pc","50,000 pcs · $0.80/pc + 🎁 50 pairs","100,000 pcs · $0.45/pc + 🎁 $13,000 benefits"],
     tiers:[{min:1000,p:1.5},{min:50000,p:0.8},{min:100000,p:0.45}],
-    giftTiers:[{min:100000,t:"+ 1 flagship smartphone (Global Version) + 100 pairs branded sneakers worth USD 6,000+ — free"},
+    giftTiers:[{min:100000,t:"+ USD 13,000 total buyer benefits — USD 4,500 cash commission (10% of the order value) + 1 flagship smartphone (Global Version) + 100 pairs of Nike / Adidas sneakers"},
                {min:50000,t:"+ 50 pairs branded sneakers — free"}],
-    gift:"🎁 FREE BONUS — 50,000 pcs: + 50 pairs branded sneakers · 100,000 pcs: + 1 flagship smartphone (Global Version) &amp; 100 pairs branded sneakers (USD 6,000+ value). Free stock, not billed — loaded with your order in the same container.",
+    gift:"🎁 BUYER BENEFITS — 100,000 pcs: USD 13,000 total — USD 4,500 cash commission (10% of the order value) + 1 flagship smartphone (Global Version) + 100 pairs of Nike / Adidas sneakers · 50,000 pcs: + 50 pairs branded sneakers. The gifts are free stock, not billed — loaded with your order in the same container.",
     ladder:"1,000 pcs (MOQ) USD 1.50 · 50,000 pcs (1 × 20FT) USD 0.80 · 100,000 pcs (1 × 40FT HC) USD 0.45 /pc · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"apparel"
   };
