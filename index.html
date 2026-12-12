@@ -2573,6 +2573,11 @@
   function wa(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
 
   var A = "assets/";
+  /* Asset cache-bust: when a photo's bytes are replaced under the same file name, bump its
+     number here so phones load the new file straight away instead of the cached copy
+     (2026-12-12 — Arc'teryx photo 5 label re-shot). */
+  var ASSET_V = {"d-arcteryx-05":2};
+  function assetURL(p, sfx){ var v = ASSET_V[p]; return v ? A + p + sfx + "?v=" + v : A + p + sfx; }
   /* Deep-link quantity: ?order=mega-apparel&q=100000 (or ?item=<id>&q=...) opens that
      item's calculator already set to the promised quantity, so the pinned promo's
      Order button lands on 100,000 pcs / USD 45,000 (2026-12-12, Mr worldwide). */
@@ -3807,7 +3812,7 @@
 
     gallery = [{src:A+"unified-"+it.id+".jpg", thumb:A+"unified-"+it.id+"-thumb.jpg", label:"Offer sheet — "+decode(it.title)}]
       .concat(it.photos.map(function(p,k){
-        return {src:A+p+".jpg", thumb:A+p+"-thumb.jpg", label:"Stock photo "+(k+1)+" — "+decode(it.title)};
+        return {src:assetURL(p,".jpg"), thumb:assetURL(p,"-thumb.jpg"), label:"Stock photo "+(k+1)+" — "+decode(it.title)};
       }));
 
     mThumbs.innerHTML = gallery.map(function(g,k){
