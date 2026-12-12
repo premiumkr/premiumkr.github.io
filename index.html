@@ -1178,6 +1178,100 @@
   .newgrid .price small{font-size:12px;white-space:nowrap}
   @media (max-width:520px){.newgrid .price{font-size:clamp(22px,6vw,28px)}}
 
+  /* ---------- PINNED TOP PROMO (45-cent apparel + FREE 100 pairs sneakers) ---------- */
+  .promo-sec{padding:22px 0 0}
+  .promo-card{
+    position:relative;overflow:hidden;border-radius:24px;color:#fff;
+    border:1px solid rgba(233,176,74,.55);
+    background:
+      radial-gradient(120% 130% at 92% -14%,rgba(233,176,74,.30),transparent 58%),
+      linear-gradient(132deg,#7c1111 0%,#3d0c0c 40%,#0a1826 100%);
+    box-shadow:0 26px 60px rgba(10,24,38,.30),inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  .promo-card::after{
+    content:"";position:absolute;inset:auto -18% -55% auto;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(233,176,74,.18),transparent 70%);pointer-events:none;
+  }
+  .promo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px clamp(16px,2.4vw,28px) 0;position:relative;z-index:1}
+  .promo-pin{
+    display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;
+    background:linear-gradient(180deg,#f6d79b,#e9b04a);color:#2a1b02;
+    font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+    box-shadow:0 8px 18px rgba(233,176,74,.42);
+  }
+  .promo-limited{
+    display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;
+    background:rgba(255,80,70,.16);border:1px solid rgba(255,120,110,.6);color:#ffd9d5;
+    font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+    animation:promoPulse 2.4s ease-in-out infinite;
+  }
+  .promo-limited::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff5a4d;box-shadow:0 0 10px rgba(255,90,77,.9)}
+  @keyframes promoPulse{0%,100%{opacity:1}50%{opacity:.62}}
+  .promo-grid{
+    position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;
+    gap:clamp(16px,2.4vw,32px);padding:clamp(14px,2vw,22px) clamp(16px,2.4vw,28px) clamp(18px,2.4vw,26px);align-items:start;
+  }
+  .promo-body{display:flex;flex-direction:column;gap:11px;min-width:0}
+  .promo-kicker{font-size:10.5px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#f6d79b}
+  .promo-body h2{margin:0;font-size:clamp(22px,3.1vw,35px);line-height:1.08;letter-spacing:-.03em;font-weight:900;color:#fff}
+  .promo-body h2 em{font-style:normal;color:#ffd77a}
+  .promo-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+  .promo-tier{
+    display:flex;flex-direction:column;gap:4px;padding:12px 13px 13px;border-radius:14px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(246,215,155,.45);
+  }
+  .promo-tier.alt{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+  .promo-tier .pt-q{font-size:10.5px;font-weight:900;letter-spacing:.10em;text-transform:uppercase;color:#f0d8ac}
+  .promo-tier .pt-p{font-size:clamp(26px,3.4vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1;color:#fff}
+  .promo-tier .pt-p small{font-size:12px;font-weight:800;letter-spacing:0;color:#d8c6a8;margin-left:4px}
+  .promo-tier .pt-t{font-size:11.5px;font-weight:700;color:#c9d6e4}
+  .promo-tier .pt-g{font-size:11.5px;line-height:1.45;font-weight:750;color:#ffe6b4;margin-top:4px}
+  .promo-tier .pt-g b{color:#fff}
+  .promo-value{
+    display:flex;align-items:center;gap:12px;margin-top:4px;padding:11px 14px;border-radius:14px;
+    background:linear-gradient(96deg,rgba(255,214,120,.22),rgba(255,214,120,.06));
+    border:1px dashed rgba(255,214,120,.75);
+  }
+  .promo-value .pv-ico{font-size:22px;line-height:1;flex:0 0 auto}
+  .promo-value .pv-tx{font-size:12.5px;line-height:1.4;color:#ffe9c2;font-weight:700}
+  .promo-value .pv-tx b{display:block;font-size:clamp(17px,2.1vw,21px);font-weight:900;letter-spacing:-.02em;color:#ffd77a}
+  .promo-terms{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0}
+  .promo-terms li{
+    font-size:11.5px;font-weight:750;color:#e3ecf5;padding:5px 10px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  }
+  .promo-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+  .promo-actions .btn{flex:0 0 auto}
+  .promo-agent{margin:2px 0 0;font-size:11.5px;line-height:1.5;color:#cbb9a4}
+  .promo-agent a{color:#ffd77a;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(255,215,122,.5)}
+  .promo-media{display:grid;grid-template-columns:1.32fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;min-width:0;height:clamp(290px,32vw,400px)}
+  .promo-media a{display:block;position:relative;overflow:hidden;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:#0c1f31}
+  .promo-media a.main{grid-row:span 2}
+  .promo-media img{width:100%;height:100%;object-fit:cover;transition:transform .38s ease}
+  .promo-media a:hover img{transform:scale(1.035)}
+  .promo-media a.main img{object-position:50% 40%}
+  .promo-media .pm-tag{
+    position:absolute;left:8px;bottom:8px;z-index:2;border-radius:999px;padding:4px 9px;
+    max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background:rgba(8,18,30,.82);border:1px solid rgba(246,215,155,.6);color:#ffe6b4;
+    font-size:9.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .promo-media .pm-hero-tag{top:8px;left:8px;bottom:auto;background:linear-gradient(180deg,#f6d79b,#e9b04a);color:#2a1b02;border-color:transparent}
+  @media (max-width:860px){
+    .promo-grid{grid-template-columns:1fr;gap:14px}
+    .promo-media{grid-template-columns:repeat(3,1fr);height:236px}
+    .promo-media a.main{grid-row:auto;grid-column:span 2}
+    .promo-media a.main img{object-position:50% 38%}
+    .promo-media .pm-hero-tag{font-size:9px;padding:3px 7px}
+  }
+  @media (max-width:560px){
+    .promo-prices{grid-template-columns:1fr}
+    .promo-actions .btn{flex:1 1 100%;min-width:0}
+    .promo-media{height:196px;gap:6px}
+    .promo-media .pm-tag{font-size:8.5px;padding:3px 6px;letter-spacing:.04em}
+    .promo-value{gap:9px;padding:10px 12px}
+  }
+
   /* ---------- PINNED #1 FLAGSHIP (Smartphones) — always above NEW ARRIVALS ---------- */
   .flag-sec{padding:24px 0 0}
   .flag-wrap{
@@ -1435,6 +1529,77 @@
     </div>
   </div>
 
+  <!-- PINNED TOP PROMO: 45-cent non-brand apparel + FREE 100 pairs branded sneakers ($6,000+ value) + 1 smartphone.
+       Always the first offer block on the page, above the pinned smartphones (2026-12-12, Mr worldwide). -->
+  <section class="section promo-sec" id="mega-promo" aria-labelledby="promo-title">
+    <div class="wrap">
+      <div class="promo-card">
+        <div class="promo-head">
+          <span class="promo-pin">📌 Pinned · #1 promotion</span>
+          <span class="promo-limited">Limited · while the bonus stock lasts</span>
+        </div>
+        <div class="promo-grid">
+          <div class="promo-body">
+            <span class="promo-kicker">Non-brand apparel stocklot · 1 × 40FT HC · 100,000 pcs</span>
+            <h2 id="promo-title">USD 0.45 / pc — 100,000 pcs ships with <em>100 pairs of branded sneakers</em> + 1 smartphone, FREE</h2>
+            <div class="promo-prices">
+              <div class="promo-tier">
+                <span class="pt-q">1 × 40FT HC · 100,000 pcs</span>
+                <b class="pt-p">USD 0.45<small>/ pc</small></b>
+                <span class="pt-t">USD 45,000 order value</span>
+                <span class="pt-g">🎁 + 100 pairs branded sneakers <b>USD 6,000+ value</b> + 1 smartphone (Global Version)</span>
+              </div>
+              <div class="promo-tier alt">
+                <span class="pt-q">1 × 20FT · 50,000 pcs</span>
+                <b class="pt-p">USD 0.80<small>/ pc</small></b>
+                <span class="pt-t">USD 40,000 order value</span>
+                <span class="pt-g">🎁 + 50 pairs branded sneakers FREE</span>
+              </div>
+            </div>
+            <div class="promo-value">
+              <span class="pv-ico" aria-hidden="true">🎁</span>
+              <span class="pv-tx"><b>USD 6,000+ FREE bonus value</b>Real boxed stock — Nike, Jordan, adidas &amp; more · shipped inside your container, USD 0 on the invoice</span>
+            </div>
+            <ul class="promo-terms">
+              <li>CIF any seaport</li>
+              <li>💳 T/T Deposit + Balance against B/L copy</li>
+              <li>40FT HC mix: Men 40,000 · Women 60,000</li>
+              <li>Brand new · Seoul stock</li>
+            </ul>
+            <div class="promo-actions">
+              <a class="btn btn-gold btn-lg" href="?order=mega-apparel" data-buy-link>🧮 Order &amp; Pay · 100,000 pcs</a>
+              <a class="btn btn-outline btn-lg" href="?item=mega-apparel">📷 Photos, specs &amp; packing</a>
+              <a class="btn btn-wa btn-lg" href="https://wa.me/821094697255?text=Hello%2C%20I%20am%20interested%20in%20your%20non-brand%20apparel%201x40FT%20HC%20%28100%2C000%20pcs%29%20at%20USD%200.45%2Fpc%20with%20the%20FREE%20100%20pairs%20of%20branded%20sneakers%20%28USD%206%2C000%2B%20value%29%20and%201%20smartphone.%20My%20country%20and%20port%3A%20" target="_blank" rel="noopener">💬 WhatsApp</a>
+            </div>
+            <p class="promo-agent">Sourcing agent or wholesale group admin? Introduce a buyer and earn <a href="#commission" data-promo-commission>10% commission</a>.</p>
+          </div>
+          <div class="promo-media">
+            <a class="main" href="?item=mega-apparel" aria-label="Real boxed stock of the free branded sneakers — see the photos and order the 100,000 pcs apparel lot">
+              <span class="pm-tag pm-hero-tag">Real bonus stock</span>
+              <img src="assets/promo-sneakers/sneakers-01.jpg" alt="Boxes of Nike Air Jordan and Air Force sneakers packed for the free 100-pair bonus" width="1080" height="1920" loading="lazy" decoding="async">
+            </a>
+            <a href="?item=mega-apparel" aria-label="Branded sneaker boxes — Nike, Jordan, adidas — included free with 100,000 pcs">
+              <img src="assets/promo-sneakers/sneakers-02-thumb.jpg" alt="Branded sneaker boxes packed in the stock room" width="480" height="640" loading="lazy" decoding="async">
+              <span class="pm-tag">100 PAIRS</span>
+            </a>
+            <a href="?item=mega-apparel" aria-label="Boxes of branded sneakers mixed with the apparel stocklot">
+              <img src="assets/promo-sneakers/sneakers-03-thumb.jpg" alt="Mixed branded sneakers in a shipping carton" width="480" height="640" loading="lazy" decoding="async">
+              <span class="pm-tag">$6,000+</span>
+            </a>
+            <a href="?item=mega-apparel" aria-label="Real sneaker stock photos of the free bonus">
+              <img src="assets/promo-sneakers/sneakers-04-thumb.jpg" alt="Nike and adidas sneakers wrapped and boxed" width="480" height="640" loading="lazy" decoding="async">
+              <span class="pm-tag">NIKE</span>
+            </a>
+            <a href="?item=mega-apparel" aria-label="More real photos of the free branded sneakers">
+              <img src="assets/promo-sneakers/sneakers-05-thumb.jpg" alt="Sneaker boxes ready for loading" width="480" height="640" loading="lazy" decoding="async">
+              <span class="pm-tag">ADIDAS</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section cm-sec" id="commission" hidden>
     <div class="wrap">
       <div class="sec-head">
@@ -1569,7 +1734,7 @@
       </div>
       <div class="hot-strip" id="hot-strip" hidden>
         <span class="tag">🔥 Today</span>
-        <p><b>Today's hot promotion</b> — brand-new non-brand apparel with a free bonus: <b>100,000 pcs at USD 0.45/pc</b> ships with <b>1 flagship smartphone (Global Version) + 100 pairs of Nike sneakers free</b>, and <b>50,000 pcs at USD 0.80/pc</b> ships with <b>50 pairs of Nike sneakers free</b>. Also live: the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot and USD 250/pc for the 100 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
+        <p><b>Today's hot promotion</b> — brand-new non-brand apparel with a free bonus: <b>100,000 pcs at USD 0.45/pc</b> ships with <b>1 flagship smartphone (Global Version) + 100 pairs of branded sneakers worth USD 6,000+</b>, and <b>50,000 pcs at USD 0.80/pc</b> ships with <b>50 pairs free</b>. Real boxed photos are pinned at the top of this page. Also live: the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot and USD 250/pc for the 100 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter catalog by category"></div>
       <div class="grid" id="grid"></div>
@@ -3066,17 +3231,19 @@
       // 100,000 pcs + 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers. The gift is
       // free stock shipped inside the same container, never billed, and not offered at the 1,000 pcs MOQ.
       gift:{
-        card:"<b>FREE BONUS</b> — 100,000 pcs: <b>+ 1 Smartphone (Global Version)</b> &amp; <b>100 Nike Pairs</b> · 50,000 pcs: <b>+ 50 Nike Pairs</b>",
-        rows:[["100,000 pcs · 1 × 40FT HC","+ 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers — free"],
-              ["50,000 pcs · 1 × 20FT","+ 50 pairs Nike sneakers — free"],
+        card:"<b>FREE BONUS · USD 6,000+ value</b> — 100,000 pcs: <b>+ 1 Smartphone (Global Version)</b> &amp; <b>100 Pairs Branded Sneakers</b> · 50,000 pcs: <b>+ 50 Pairs Branded Sneakers</b>",
+        rows:[["100,000 pcs · 1 × 40FT HC","+ 1 flagship smartphone (Global Version) + 100 pairs branded sneakers (Nike, Jordan, adidas &amp; more) — <b>USD 6,000+ value</b>, free"],
+              ["50,000 pcs · 1 × 20FT","+ 50 pairs branded sneakers — free"],
               ["1,000 pcs (MOQ)","No bonus — the free gift starts at 50,000 pcs"]],
-        note:"Free bonus stock, not billed. It is loaded with your apparel order in the same container and listed on the invoice as USD 0. Promotion valid while current bonus stock lasts — confirmed on WhatsApp with the order."
+        note:"Free bonus stock, not billed. The real boxed pairs are in the photo gallery above — loaded with your apparel order in the same container and listed on the invoice as USD 0. The 100 pairs are worth USD 6,000+ at retail. Promotion valid while the current bonus stock lasts — confirmed on WhatsApp with the order."
       },
-      tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",0],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0,"+ 50 Pairs Nike Sneakers FREE"],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",1,"+ 1 Smartphone &amp; 100 Pairs Nike FREE"]],
+      tierChart:[["1,000 pcs · MOQ","1.50","USD 1,500",0],["50,000 pcs · 1 × 20FT","0.80","USD 40,000",0,"+ 50 Pairs Sneakers FREE"],["100,000 pcs · 1 × 40FT HC","0.45","USD 45,000",1,"+ 1 Phone &amp; 100 Pairs · USD 6,000+"]],
       calc:true, calcModel:13, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Mega Apparel",
       buyLink:"?order=mega-apparel",
       poster:A+"poster-mega-apparel.jpg",
       photos:[
+        "promo-sneakers/sneakers-01","promo-sneakers/sneakers-02","promo-sneakers/sneakers-03",
+        "promo-sneakers/sneakers-04","promo-sneakers/sneakers-05",
         "man-shirts-01","man-shirts-02","man-shirts-03",
         "man-pants-01","man-pants-02","man-pants-03",
         "man-outer-01","man-outer-02","man-outer-03",
@@ -3096,8 +3263,8 @@
         ["1,000 pcs (MOQ)","USD 1.50 / pc — USD 1,500 total"],
         ["50,000 pcs · 1 × 20FT","USD 0.80 / pc — USD 40,000 total"],
         ["100,000 pcs · 1 × 40FT HC","USD 0.45 / pc — USD 45,000 total"],
-        ["🎁 Free bonus · 100,000 pcs","+ 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers — free, USD 0 on the invoice"],
-        ["🎁 Free bonus · 50,000 pcs","+ 50 pairs Nike sneakers — free, USD 0 on the invoice"],
+        ["🎁 Free bonus · 100,000 pcs","+ 1 flagship smartphone (Global Version) + 100 pairs branded sneakers (Nike, Jordan, adidas &amp; more) — <b>USD 6,000+ value</b>, free, USD 0 on the invoice"],
+        ["🎁 Free bonus · 50,000 pcs","+ 50 pairs branded sneakers — free, USD 0 on the invoice"],
         ["🎁 Free bonus · 1,000 pcs","No bonus — the free gift starts at 50,000 pcs"],
         ["Quantity","1,000 pcs MOQ · 100,000 pcs available (1 × 40FT HC)"],
         ["Unit price","USD 1.50 / pc at 1,000 pcs · USD 0.45 / pc at 100,000 pcs"],
@@ -3111,8 +3278,8 @@
         ["Condition","Brand new, non-brand"],
         ["Origin","Ready to ship from Korea"]
       ],
-      msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal (brand new non-brand stocklot from Korea, MOQ 1,000 pcs, up to 100,000 pcs in 1 x 40FT HC). Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000) CIF any seaport. Your free bonus promotion: 50,000 pcs + 50 pairs Nike sneakers free, 100,000 pcs + 1 flagship smartphone (Global Version) and 100 pairs Nike sneakers free. Packing: 1 x 40FT HC = men 40,000 + women 60,000; 1 x 20FT = men 20,000 + women 30,000, or men 18,000 + women 22,000 + kids 10,000. The quantity I need is: . Please send me the stock details, photos and the shipping schedule.",
-      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. 📦 Packing: 1 × 40FT HC = men 40,000 + women 60,000 · 1 × 20FT = men 20,000 + women 30,000, or men 18,000 + women 22,000 + kids 10,000. This is the standard container ratio — the category mix is adjusted to the buyer's order, kids' apparel included. 🎁 Free bonus: 50,000 pcs + 50 pairs Nike sneakers · 100,000 pcs + 1 smartphone (Global Version) & 100 pairs Nike sneakers — free stock, USD 0 on the invoice. Tap a quantity above and the unit price and total update automatically. Prices, bonus stock and quantities are confirmed on WhatsApp before any order is placed. 💳 Payment: T/T deposit with the order, balance against the B/L copy after loading — you never tie up the whole container value up front."
+      msg:"Hello, I saw your catalog and I am interested in the Mega Apparel Deal (brand new non-brand stocklot from Korea, MOQ 1,000 pcs, up to 100,000 pcs in 1 x 40FT HC). Your volume prices: 1,000 pcs USD 1.50/pc (USD 1,500), 50,000 pcs USD 0.80/pc (USD 40,000), 100,000 pcs USD 0.45/pc (USD 45,000) CIF any seaport. Your free bonus promotion: 50,000 pcs + 50 pairs branded sneakers free, 100,000 pcs + 1 flagship smartphone (Global Version) and 100 pairs branded sneakers (USD 6,000+ value) free. Packing: 1 x 40FT HC = men 40,000 + women 60,000; 1 x 20FT = men 20,000 + women 30,000, or men 18,000 + women 22,000 + kids 10,000. The quantity I need is: . Please send me the stock details, photos and the shipping schedule.",
+      note:"MOQ 1,000 pcs · 100,000 pcs available (1 × 40FT HC) · volume price: 1,000 pcs USD 1.50 / pc · 50,000 pcs USD 0.80 / pc · 100,000 pcs USD 0.45 / pc · CIF any seaport. 📦 Packing: 1 × 40FT HC = men 40,000 + women 60,000 · 1 × 20FT = men 20,000 + women 30,000, or men 18,000 + women 22,000 + kids 10,000. This is the standard container ratio — the category mix is adjusted to the buyer's order, kids' apparel included. 🎁 Free bonus: 50,000 pcs + 50 pairs branded sneakers · 100,000 pcs + 1 smartphone (Global Version) & 100 pairs branded sneakers worth USD 6,000+ at retail — free stock, USD 0 on the invoice. Tap a quantity above and the unit price and total update automatically. Prices, bonus stock and quantities are confirmed on WhatsApp before any order is placed. 💳 Payment: T/T deposit with the order, balance against the B/L copy after loading — you never tie up the whole container value up front."
     },
 
     {
@@ -3331,7 +3498,7 @@
         + '</article>';
     }
     var priced = /USD/.test(it.price);
-    return '<article class="card'+(it.isNew ? ' is-new' : '')+'" '+open+'>'
+    return '<article class="card'+(it.isNew ? ' is-new' : '')+'"'+(it.id === "mega-apparel" ? ' id="mega-apparel"' : '')+' '+open+'>'
       + '<div class="card-media">'
       +   (it.isNew ? '<span class="new-flag">New</span>' : '')
       +   (it.hot ? '<span class="hot-flag">Hot deal</span>' : '')
@@ -3927,11 +4094,11 @@
     moq:1000, max:100000, step:1000,
     unit:"pc", unitShort:"pcs",
     quick:[1000,50000,100000],
-    quickLabels:["1,000 pcs · $1.50/pc","50,000 pcs · $0.80/pc + 🎁 50 Nike","100,000 pcs · $0.45/pc + 🎁 1 phone & 100 Nike"],
+    quickLabels:["1,000 pcs · $1.50/pc","50,000 pcs · $0.80/pc + 🎁 50 pairs","100,000 pcs · $0.45/pc + 🎁 1 phone & 100 pairs"],
     tiers:[{min:1000,p:1.5},{min:50000,p:0.8},{min:100000,p:0.45}],
-    giftTiers:[{min:100000,t:"+ 1 flagship smartphone (Global Version) + 100 pairs Nike sneakers — free"},
-               {min:50000,t:"+ 50 pairs Nike sneakers — free"}],
-    gift:"🎁 FREE BONUS — 50,000 pcs: + 50 pairs Nike sneakers · 100,000 pcs: + 1 flagship smartphone (Global Version) &amp; 100 pairs Nike sneakers. Free stock, not billed — loaded with your order in the same container.",
+    giftTiers:[{min:100000,t:"+ 1 flagship smartphone (Global Version) + 100 pairs branded sneakers worth USD 6,000+ — free"},
+               {min:50000,t:"+ 50 pairs branded sneakers — free"}],
+    gift:"🎁 FREE BONUS — 50,000 pcs: + 50 pairs branded sneakers · 100,000 pcs: + 1 flagship smartphone (Global Version) &amp; 100 pairs branded sneakers (USD 6,000+ value). Free stock, not billed — loaded with your order in the same container.",
     ladder:"1,000 pcs (MOQ) USD 1.50 · 50,000 pcs (1 × 20FT) USD 0.80 · 100,000 pcs (1 × 40FT HC) USD 0.45 /pc · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"apparel"
   };
@@ -5566,6 +5733,15 @@
       }, 60);
     }
   }
+  document.querySelectorAll("[data-promo-commission]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      if(btn.getAttribute("aria-expanded") !== "true"){ btn.click(); }
+      setTimeout(function(){
+        try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(err){ sec.scrollIntoView(); }
+      }, 320);
+    });
+  });
   btn.addEventListener("click", function(){
     setOpen(btn.getAttribute("aria-expanded") !== "true", true);
   });
