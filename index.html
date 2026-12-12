@@ -2576,7 +2576,7 @@
   /* Asset cache-bust: when a photo's bytes are replaced under the same file name, bump its
      number here so phones load the new file straight away instead of the cached copy
      (2026-12-12 — Arc'teryx photo 5 label re-shot). */
-  var ASSET_V = {"d-arcteryx-05":2};
+  var ASSET_V = {"d-arcteryx-05":2, "unified-glassware":2, "unified-general-merchandise":2};
   function assetURL(p, sfx){ var v = ASSET_V[p]; return v ? A + p + sfx + "?v=" + v : A + p + sfx; }
   /* Deep-link quantity: ?order=mega-apparel&q=100000 (or ?item=<id>&q=...) opens that
      item's calculator already set to the promised quantity, so the pinned promo's
@@ -2703,7 +2703,7 @@
       meta:"Existing warehouse stock · drinking glasses, glass cups, wine glasses, juice glasses, liquor glasses · 20,000 KG per 20FT · 4 × 20FT available (80,000 KG) · 1 × 20FT USD 20,000 · 4 × 20FT USD 64,000 · CIF any seaport",
       calc:true, calcModel:28, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Glassware",
       buyLink:"?order=glassware",
-      poster:A+"unified-glassware.jpg",
+      poster:assetURL("unified-glassware",".jpg"),
       photos:["d-glass-01","d-glass-02","d-glass-03","d-glass-04","d-glass-05","d-glass-06","d-glass-07","d-glass-08","d-glass-09","d-glass-10","d-glass-11"],
       specs:[
         ["1 × 20FT · 20,000 KG","USD 20,000 · USD 1.00 / KG"],
@@ -2731,7 +2731,7 @@
       meta:"45,000 KGS in 3 × 20FT containers · approx. 200,000 pcs per 20FT (approx. 600,000 pcs in 3 × 20FT) · 9 product groups · mixed stock lot · export packing · ready for immediate shipment · 1 × 20FT USD 15,000 · 2 × 20FT USD 28,000 · 3 × 20FT USD 39,000 · CIF any seaport",
       calc:true, calcModel:27, pay:"sea", calcLabel:"🧮 Order &amp; Pay · General Merchandise",
       buyLink:"?order=general-merchandise",
-      poster:A+"unified-general-merchandise.jpg",
+      poster:assetURL("unified-general-merchandise",".jpg"),
       photos:["d-sundries-01","d-sundries-02","d-sundries-03","d-sundries-04","d-sundries-05","d-sundries-06","d-sundries-07","d-sundries-08","d-sundries-09","d-sundries-10","d-sundries-11","d-sundries-12","d-sundries-13","d-sundries-14","d-sundries-15","d-sundries-16"],
       videos:[
         {src:A+"videos/vid-household-01.mp4", poster:A+"videos/vid-household-01-poster.jpg", cap:"Household stock wrapped and labelled in bales — packed for export loading"},
@@ -3643,7 +3643,7 @@
       + '<div class="card-media">'
       +   (it.isNew ? '<span class="new-flag">New</span>' : '')
       +   (it.hot ? '<span class="hot-flag">Hot deal</span>' : '')
-      +   '<img class="ph" src="'+A+'unified-'+it.id+'.jpg" alt="'+it.title.replace(/&amp;/g,"and")+(it.profit ? ' — offer sheet with the buyer profit' : ' — offer sheet with the lowest bulk price')+'" loading="lazy" width="1080" height="1350" decoding="async">'
+      +   '<img class="ph" src="'+assetURL("unified-"+it.id,".jpg")+'" alt="'+it.title.replace(/&amp;/g,"and")+(it.profit ? ' — offer sheet with the buyer profit' : ' — offer sheet with the lowest bulk price')+'" loading="lazy" width="1080" height="1350" decoding="async">'
       + '</div>'
       + '<div class="card-body">'
       +   '<span class="card-cat">'+it.cat+'</span>'
@@ -3810,7 +3810,7 @@
     mNote.innerHTML = it.note || "";
     mAsk.textContent = it.ask || "model mix · size curve · loading photos · shipping to your port";
 
-    gallery = [{src:A+"unified-"+it.id+".jpg", thumb:A+"unified-"+it.id+"-thumb.jpg", label:"Offer sheet — "+decode(it.title)}]
+    gallery = [{src:assetURL("unified-"+it.id,".jpg"), thumb:assetURL("unified-"+it.id,"-thumb.jpg"), label:"Offer sheet — "+decode(it.title)}]
       .concat(it.photos.map(function(p,k){
         return {src:assetURL(p,".jpg"), thumb:assetURL(p,"-thumb.jpg"), label:"Stock photo "+(k+1)+" — "+decode(it.title)};
       }));
