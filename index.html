@@ -5202,9 +5202,11 @@
   (function(){
     var pcard = document.querySelector("#mega-promo .bundle.b1");
     if(!pcard) return;
-    var pidx = itemIndexById("mega-apparel");
-    if(pidx < 0) return;
-    function pgo(photo){ openItem(pidx, photo || ""); }
+    function pgo(photo){
+      var i = itemIndexById("mega-apparel");   // resolved on tap: ITEMS / ITEM_ALIAS are set up later in this script
+      if(i < 0) return;
+      openItem(i, photo || "");
+    }
     pcard.addEventListener("click", function(e){
       var link = e.target.closest ? e.target.closest("a[data-item-link]") : null;
       if(link){ if(e.preventDefault) e.preventDefault(); pgo(link.getAttribute("data-photo")); return; }
@@ -5590,7 +5592,7 @@
   function itemIndexById(id){
     var want = String(id == null ? "" : id).trim().toLowerCase();
     if(!want) return -1;
-    if(ITEM_ALIAS[want]) want = ITEM_ALIAS[want];
+    if(ITEM_ALIAS && ITEM_ALIAS[want]) want = ITEM_ALIAS[want];
     for(var i = 0; i < ITEMS.length; i++){ if(ITEMS[i].id === want) return i; }
     return -1;
   }
