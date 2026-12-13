@@ -1287,6 +1287,20 @@
   .promo-fine{margin:0;flex:1 1 260px;min-width:0;font-size:11px;line-height:1.55;color:#c9b8a6}
   .promo-fine a{color:#ffd77a;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(255,215,122,.5)}
 
+  /* real warehouse / packing / container-loading videos inside the pinned promo (2026-12-13) */
+  .promo-vids{position:relative;z-index:1;margin:0 clamp(16px,2.4vw,28px);padding:clamp(11px,1.5vw,15px);border-radius:16px;background:rgba(4,12,22,.5);border:1px solid rgba(246,215,155,.45)}
+  .pv-head{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:0 0 11px}
+  .pv-head b{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#ffd77a}
+  .pv-head b::before{content:"▶";font-size:8.5px;line-height:1;color:#ff5a4d}
+  .pv-head span{font-size:10.5px;color:#dccbb6}
+  .pv-grid{columns:3;column-gap:9px}
+  .pv-grid .vid{display:block;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin:0 0 9px;background:#04101c;border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden}
+  .pv-grid .vid video{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#000}
+  .pv-grid .vid figcaption{padding:7px 9px;font-size:10.5px;line-height:1.45;color:#dbe6f0;background:#07182a}
+  .pv-note{margin:10px 0 0;font-size:10.5px;line-height:1.5;color:#c9b8a6}
+  @media (max-width:980px){.pv-grid{columns:2}}
+  @media (max-width:560px){.pv-grid{columns:1}.pv-grid .vid{margin-bottom:8px}}
+
   /* promo photo lightbox */
   .plb{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(4,10,18,.93)}
   .plb[hidden]{display:none}
@@ -1680,6 +1694,70 @@
             </div>
             <div class="b-value"><b>1 pc</b><span>free · 1TB global version</span></div>
           </article>
+        </div>
+
+        <div class="promo-vids">
+          <div class="pv-head">
+            <b>Real Warehouse, Packing &amp; Container Loading Videos (9)</b>
+            <span>Filmed at our Korea warehouse — tap any clip to play</span>
+          </div>
+          <div class="pv-grid">
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-01-poster.jpg" aria-label="Cartons going into the 40FT HC by hand at the container door">
+                <source src="assets/videos/promo-video-01.mp4" type="video/mp4">
+              </video>
+              <figcaption>Cartons going in by hand at the container door</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-02-poster.jpg" aria-label="Sorting floor — apparel cartons staged across the warehouse">
+                <source src="assets/videos/promo-video-02.mp4" type="video/mp4">
+              </video>
+              <figcaption>Sorting floor — the apparel cartons staged across the warehouse</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-03-poster.jpg" aria-label="Bales packed to the roof inside a 40FT container">
+                <source src="assets/videos/promo-video-03.mp4" type="video/mp4">
+              </video>
+              <figcaption>Bales packed to the roof inside a 40FT container</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-04-poster.jpg" aria-label="Walking the warehouse floor — sorted lots ready for loading">
+                <source src="assets/videos/promo-video-04.mp4" type="video/mp4">
+              </video>
+              <figcaption>Walking the warehouse floor — sorted lots ready for loading</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-05-poster.jpg" aria-label="Cartons at the yard — container and truck loading">
+                <source src="assets/videos/promo-video-05.mp4" type="video/mp4">
+              </video>
+              <figcaption>Cartons at the yard — container and truck loading</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-06-poster.jpg" aria-label="40FT HC fully loaded and sealed, cartons floor to ceiling">
+                <source src="assets/videos/promo-video-06.mp4" type="video/mp4">
+              </video>
+              <figcaption>40FT HC fully loaded and sealed — cartons floor to ceiling</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-07-poster.jpg" aria-label="Stock room — folded and wrapped apparel on the racks">
+                <source src="assets/videos/promo-video-07.mp4" type="video/mp4">
+              </video>
+              <figcaption>Stock room — folded and wrapped apparel on the racks</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-08-poster.jpg" aria-label="Sales floor — brand-new men's and women's apparel on the racks">
+                <source src="assets/videos/promo-video-08.mp4" type="video/mp4">
+              </video>
+              <figcaption>Sales floor — brand-new men's and women's apparel on the racks</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline muted preload="metadata" poster="assets/videos/promo-video-09-poster.jpg" aria-label="Carton stacks at the dock, packed and waiting for the container">
+                <source src="assets/videos/promo-video-09.mp4" type="video/mp4">
+              </video>
+              <figcaption>Carton stacks at the dock — packed and waiting for the container</figcaption>
+            </figure>
+          </div>
+          <p class="pv-note">Nine silent clips from the same stock the 40FT HC is loaded from — sorting, packing and container loading. No music, no captions: what the warehouse looked like on the day.</p>
         </div>
 
         <div class="promo-foot">
@@ -3381,6 +3459,19 @@
         "d-mega-lot-01","d-mega-lot-02","d-mega-lot-03",
         "d-mega-lot-04","d-mega-lot-05","d-mega-lot-06","d-mega-lot-07","d-mega-lot-08","d-mega-lot-09","d-mega-lot-10","d-mega-lot-11","d-mega-lot-12","d-mega-lot-13","d-mega-lot-14","d-mega-lot-15","d-mega-lot-16","d-mega-lot-17","d-mega-lot-18","d-mega-lot-19","d-mega-lot-20"
       ],
+      // 2026-12-13: the 9 real warehouse / packing / container-loading clips filmed on this stock
+      // (silent, no captions) — same files as the gallery in the pinned promo section.
+      videos:[
+        {src:A+"videos/promo-video-01.mp4", poster:A+"videos/promo-video-01-poster.jpg", muted:true, cap:"Cartons going in by hand at the container door"},
+        {src:A+"videos/promo-video-02.mp4", poster:A+"videos/promo-video-02-poster.jpg", muted:true, cap:"Sorting floor — the apparel cartons staged across the warehouse"},
+        {src:A+"videos/promo-video-03.mp4", poster:A+"videos/promo-video-03-poster.jpg", muted:true, cap:"Bales packed to the roof inside a 40FT container"},
+        {src:A+"videos/promo-video-04.mp4", poster:A+"videos/promo-video-04-poster.jpg", muted:true, cap:"Walking the warehouse floor — sorted lots ready for loading"},
+        {src:A+"videos/promo-video-05.mp4", poster:A+"videos/promo-video-05-poster.jpg", muted:true, cap:"Cartons at the yard — container and truck loading"},
+        {src:A+"videos/promo-video-06.mp4", poster:A+"videos/promo-video-06-poster.jpg", muted:true, cap:"40FT HC fully loaded and sealed — cartons floor to ceiling"},
+        {src:A+"videos/promo-video-07.mp4", poster:A+"videos/promo-video-07-poster.jpg", muted:true, cap:"Stock room — folded and wrapped apparel on the racks"},
+        {src:A+"videos/promo-video-08.mp4", poster:A+"videos/promo-video-08-poster.jpg", muted:true, cap:"Sales floor — brand-new men's and women's apparel on the racks"},
+        {src:A+"videos/promo-video-09.mp4", poster:A+"videos/promo-video-09-poster.jpg", muted:true, cap:"Carton stacks at the dock — packed and waiting for the container"}
+      ],
       specs:[
         ["1,000 pcs (MOQ)","USD 1.50 / pc — USD 1,500 total"],
         ["50,000 pcs · 1 × 20FT","USD 0.80 / pc — USD 40,000 total"],
@@ -3812,7 +3903,7 @@
         + '<div class="vids-grid'+(it.videos.length>1?' two':'')+'">'
         + it.videos.map(function(v,k){
             return '<figure class="vid">'
-              + '<video controls playsinline preload="metadata" poster="'+v.poster+'" aria-label="'+decode(it.title)+' — product video '+(k+1)+'">'
+              + '<video controls playsinline'+(v.muted?' muted':'')+' preload="metadata" poster="'+v.poster+'" aria-label="'+decode(it.title)+' — product video '+(k+1)+'">'
               +   '<source src="'+v.src+'" type="video/mp4">'
               +   'Your browser does not support the video tag.'
               + '</video>'
