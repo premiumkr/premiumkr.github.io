@@ -88,7 +88,7 @@
     backdrop-filter:saturate(160%) blur(10px);
     border-bottom:1px solid rgba(255,255,255,.09);
   }
-  .head-in{display:flex;align-items:center;gap:18px;height:66px;width:min(1720px,100% - 32px);margin-inline:auto}
+  .head-in{display:flex;align-items:center;gap:18px;height:66px;width:min(1400px,100% - 32px);margin-inline:auto}
   .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0;flex:0 0 auto}
   .brand-mark{
     width:40px;height:40px;flex:0 0 40px;border-radius:12px;
@@ -217,48 +217,22 @@
     .head-cta .btn-retail{padding:0 9px;font-size:10.5px;letter-spacing:.02em}
   }
 
-  /* ---------- EC21 verified-company card (hero, beside the PREMIUM KOREA EXPORT wordmark) ---------- */
-  .ec21-card{
-    display:inline-flex;align-items:center;flex-wrap:wrap;gap:11px 11px;max-width:100%;
-    padding:11px 13px;border-radius:14px;cursor:pointer;text-align:left;
-    border:1px solid rgba(233,176,74,.48);
-    background:
-      linear-gradient(180deg,rgba(233,176,74,.20),rgba(233,176,74,.04)),
-      linear-gradient(180deg,#0e263c,#081a2c);
-    box-shadow:0 16px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10);
-    transition:border-color .18s ease,box-shadow .18s ease,transform .16s ease;
+  /* ---------- hero banner: the integrated PREMIUM KOREA EXPORT logo + EC21 verified strip ---------- */
+  .hero-banner{
+    display:block;width:100%;margin:0 0 clamp(14px,1.8vw,20px);padding:0;border:0;
+    background:transparent;cursor:pointer;text-align:left;line-height:0;
+    border-radius:clamp(10px,1.3vw,16px);overflow:hidden;
+    box-shadow:0 20px 48px rgba(0,0,0,.40);
+    transition:transform .18s ease,box-shadow .18s ease;
   }
-  .ec21-card:hover{border-color:rgba(233,176,74,.88);box-shadow:0 20px 44px rgba(0,0,0,.46),0 0 0 3px rgba(233,176,74,.15),inset 0 1px 0 rgba(255,255,255,.16)}
-  .ec21-card:active{transform:translateY(1px)}
+  .hero-banner img{display:block;width:100%;height:auto}
+  .hero-banner:hover{transform:translateY(-2px);box-shadow:0 26px 60px rgba(0,0,0,.48),0 0 0 1px rgba(233,176,74,.55)}
+  .hero-banner:active{transform:translateY(1px)}
+  .hero-banner:focus-visible{outline:3px solid rgba(233,176,74,.9);outline-offset:4px}
   .ec21-flag{flex:0 0 auto;display:block;width:32px;height:21px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 3px 9px rgba(0,0,0,.42)}
   .ec21-flag svg{display:block;width:100%;height:100%}
   .ec21-logo{flex:0 0 auto;display:block;height:26px;width:auto;border-radius:3px;background:#fff;padding:2.5px 3.5px;box-shadow:0 2px 9px rgba(0,0,0,.34)}
-  .ec21-txt{display:grid;gap:4px;min-width:max-content;line-height:1.08}
-  .ec21-txt b{font-size:14px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#ffe9b8;white-space:nowrap}
-  .ec21-txt small{font-size:12px;font-weight:750;letter-spacing:.05em;color:#a9bccd;white-space:nowrap}
-  .ec21-cta{
-    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    height:34px;padding:0 13px;border-radius:999px;white-space:nowrap;
-    background:linear-gradient(180deg,#ffdd90,#efb955 48%,#d9971f);color:#2a1b02;
-    font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
-    box-shadow:0 8px 18px rgba(233,176,74,.36),inset 0 1px 0 rgba(255,255,255,.62);
-  }
-  .ec21-desk{display:none}
-  @media (max-width:900px){
-    .ec21-mob{margin:2px 0 clamp(14px,1.8vw,20px);max-width:100%}
-  }
-  @media (min-width:901px){
-    .ec21-desk{display:inline-flex;justify-self:start}
-    .ec21-mob{display:none}
-  }
-  @media (max-width:560px){
-    .ec21-card{display:flex;flex-wrap:wrap;gap:10px 11px;width:100%;padding:13px 14px}
-    .ec21-flag{width:30px;height:20px}
-    .ec21-logo{height:26px}
-    .ec21-txt b{font-size:14px;letter-spacing:.04em}
-    .ec21-txt small{font-size:12px}
-    .ec21-cta{flex:1 1 100%;height:40px;font-size:13.5px;letter-spacing:.06em}
-  }
+  @media (max-width:560px){.ec21-flag{width:30px;height:20px}}
 
   /* EC21 verification modal — the official EC21 company page capture */
   .ec21m{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:clamp(8px,2vw,22px);background:rgba(4,11,20,.84);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -320,21 +294,6 @@
   }
   .chips li::before{content:"✓";color:var(--gold);font-weight:900;font-size:11px}
   .hero-visual{display:grid;justify-items:center;gap:14px}
-  .hero-logo{display:flex;align-items:center;gap:clamp(14px,1.7vw,22px);height:clamp(120px,12.2vw,152px);margin:0 0 clamp(12px,1.6vw,18px)}
-  .hero-emblem{height:100%;width:auto;flex:0 0 auto;filter:drop-shadow(0 16px 34px rgba(0,0,0,.5))}
-  .hero-wordmark{display:grid;gap:8px;min-width:0}
-  .hero-wordmark b{
-    display:block;font-size:clamp(24px,2.9vw,34px);font-weight:850;line-height:1;
-    letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;
-    color:#e9b04a;
-    background:linear-gradient(180deg,#fbe3b0 0%,#e9b04a 52%,#c8891f 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .hero-wordmark i{
-    display:block;font-style:normal;font-size:clamp(10px,1.02vw,12.5px);font-weight:750;
-    letter-spacing:.26em;text-transform:uppercase;color:#c9a45c;white-space:nowrap;
-    border-top:1px solid rgba(233,176,74,.45);padding-top:9px;
-  }
   .trust-panel{
     width:min(100%,452px);padding:18px 18px 16px;border-radius:22px;
     background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.028));
@@ -1660,28 +1619,12 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="hero-logo">
-          <img class="hero-emblem" src="assets/brand-emblem.png" alt="" width="450" height="450" fetchpriority="high">
-          <span class="hero-wordmark">
-            <b>Premium Korea Export</b>
-            <i>Stocklot &amp; Wholesale · Seoul</i>
-          </span>
-        </div>
-        <button class="ec21-card ec21-mob" type="button" data-ec21-open aria-haspopup="dialog" aria-label="Verified Company on EC21 — open the official EC21 company page capture">
-          <span class="ec21-flag" aria-hidden="true"><svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect width="30" height="20" fill="#ffffff"/><g fill="#0b0b0b"><g transform="translate(6.4 4.3) rotate(-45)"><rect x="-2.4" y="-1.15" width="4.8" height="0.72"/><rect x="-2.4" y="0" width="4.8" height="0.72"/><rect x="-2.4" y="1.15" width="4.8" height="0.72"/></g><g transform="translate(23.6 4.3) rotate(45)"><rect x="-2.4" y="-1.15" width="4.8" height="0.72"/><rect x="-2.4" y="0" width="2.05" height="0.72"/><rect x="0.35" y="0" width="2.05" height="0.72"/><rect x="-2.4" y="1.15" width="4.8" height="0.72"/></g><g transform="translate(6.4 15.7) rotate(45)"><rect x="-2.4" y="-1.15" width="2.05" height="0.72"/><rect x="0.35" y="-1.15" width="2.05" height="0.72"/><rect x="-2.4" y="0" width="4.8" height="0.72"/><rect x="-2.4" y="1.15" width="2.05" height="0.72"/><rect x="0.35" y="1.15" width="2.05" height="0.72"/></g><g transform="translate(23.6 15.7) rotate(-45)"><rect x="-2.4" y="-1.15" width="2.05" height="0.72"/><rect x="0.35" y="-1.15" width="2.05" height="0.72"/><rect x="-2.4" y="0" width="2.05" height="0.72"/><rect x="0.35" y="0" width="2.05" height="0.72"/><rect x="-2.4" y="1.15" width="2.05" height="0.72"/><rect x="0.35" y="1.15" width="2.05" height="0.72"/></g></g><g transform="translate(15 10)"><circle r="5" fill="#0047a0"/><path d="M10 10A5 5 0 0 1 20 10A2.5 2.5 0 0 0 15 10A2.5 2.5 0 0 1 10 10Z" fill="#cd2e3a"/></g></svg></span>
-          <img class="ec21-logo" src="assets/ec21-logo.png" alt="EC21" width="185" height="63" loading="lazy" decoding="async">
-          <span class="ec21-txt"><b>Verified Company</b><small>EC21 · Korea</small></span>
-          <span class="ec21-cta">Click here <span aria-hidden="true">↗</span></span>
+        <button class="hero-banner" type="button" data-ec21-open aria-haspopup="dialog" aria-label="Verified Company on EC21 — open the official EC21 company page capture">
+          <img src="assets/hero-ec21-banner.jpg" alt="Premium Korea Export — Stocklot &amp; Wholesale, Seoul. Verified Company on EC21 Korea." width="1672" height="941" fetchpriority="high" decoding="async">
         </button>
         <h1 class="hero-line">Exporting Worldwide from South Korea Since 1996 · Top-Quality Wholesale Stock</h1>
       </div>
       <div class="hero-visual">
-        <button class="ec21-card ec21-desk" type="button" data-ec21-open aria-haspopup="dialog" aria-label="Verified Company on EC21 — open the official EC21 company page capture">
-          <span class="ec21-flag" aria-hidden="true"><svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect width="30" height="20" fill="#ffffff"/><g fill="#0b0b0b"><g transform="translate(6.4 4.3) rotate(-45)"><rect x="-2.4" y="-1.15" width="4.8" height="0.72"/><rect x="-2.4" y="0" width="4.8" height="0.72"/><rect x="-2.4" y="1.15" width="4.8" height="0.72"/></g><g transform="translate(23.6 4.3) rotate(45)"><rect x="-2.4" y="-1.15" width="4.8" height="0.72"/><rect x="-2.4" y="0" width="2.05" height="0.72"/><rect x="0.35" y="0" width="2.05" height="0.72"/><rect x="-2.4" y="1.15" width="4.8" height="0.72"/></g><g transform="translate(6.4 15.7) rotate(45)"><rect x="-2.4" y="-1.15" width="2.05" height="0.72"/><rect x="0.35" y="-1.15" width="2.05" height="0.72"/><rect x="-2.4" y="0" width="4.8" height="0.72"/><rect x="-2.4" y="1.15" width="2.05" height="0.72"/><rect x="0.35" y="1.15" width="2.05" height="0.72"/></g><g transform="translate(23.6 15.7) rotate(-45)"><rect x="-2.4" y="-1.15" width="2.05" height="0.72"/><rect x="0.35" y="-1.15" width="2.05" height="0.72"/><rect x="-2.4" y="0" width="2.05" height="0.72"/><rect x="0.35" y="0" width="2.05" height="0.72"/><rect x="-2.4" y="1.15" width="2.05" height="0.72"/><rect x="0.35" y="1.15" width="2.05" height="0.72"/></g></g><g transform="translate(15 10)"><circle r="5" fill="#0047a0"/><path d="M10 10A5 5 0 0 1 20 10A2.5 2.5 0 0 0 15 10A2.5 2.5 0 0 1 10 10Z" fill="#cd2e3a"/></g></svg></span>
-          <img class="ec21-logo" src="assets/ec21-logo.png" alt="EC21" width="185" height="63" loading="lazy" decoding="async">
-          <span class="ec21-txt"><b>Verified Company</b><small>EC21 · Korea</small></span>
-          <span class="ec21-cta">Click here <span aria-hidden="true">↗</span></span>
-        </button>
         <div class="trust-panel">
           <div class="trust-head">
             <span class="trust-kicker">Trade &amp; logistics</span>
