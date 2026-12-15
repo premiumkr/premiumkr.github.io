@@ -1180,30 +1180,9 @@
     .panel-actions .btn-ch{order:2}
     .specs li{grid-template-columns:104px 1fr}
   }
-  /* ---------- NEW ARRIVALS spotlight (right under the HOT NEWS bar) ---------- */
-  .new-sec{padding:30px 0 10px}
-  .new-wrap{
-    position:relative;border-radius:22px;padding:clamp(18px,2.4vw,26px);
-    background:linear-gradient(150deg,#0a1826,#12293c 62%,#0a1826);
-    border:1px solid #1d3a53;box-shadow:0 22px 46px rgba(10,24,38,.20);
-    overflow:hidden;
-  }
-  .new-wrap::after{
-    content:"";position:absolute;inset:-40% -10% auto auto;width:340px;height:340px;border-radius:50%;
-    background:radial-gradient(circle,rgba(233,176,74,.22),transparent 68%);pointer-events:none;
-  }
-  .new-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px;position:relative;z-index:1}
+  /* ---------- shared eyebrow label (pinned promo / flagship panels) ---------- */
   .new-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
   .new-eyebrow::before{content:"";width:18px;height:2px;background:var(--gold)}
-  .new-head h2{margin:9px 0 0;font-size:clamp(23px,3.3vw,32px);line-height:1.1;letter-spacing:-.02em;color:#fff;font-weight:850}
-  .new-head p{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:#a9bccd;max-width:62ch}
-  .new-head .btn{flex:0 0 auto}
-  .newgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:20px;position:relative;z-index:1}
-  @media (max-width:520px){.newgrid{grid-template-columns:1fr;gap:14px}}
-  .newgrid .card{box-shadow:0 16px 34px rgba(3,10,18,.28)}
-  .newgrid .price{font-size:clamp(21px,2.5vw,26px);letter-spacing:-.03em;white-space:nowrap}
-  .newgrid .price small{font-size:12px;white-space:nowrap}
-  @media (max-width:520px){.newgrid .price{font-size:clamp(22px,6vw,28px)}}
 
   /* ---------- PINNED TOP PROMO (45-cent apparel bundle: 100,000 pcs + FREE sneakers + smartphone) ---------- */
   .promo-sec{padding:22px 0 0}
@@ -1419,7 +1398,7 @@
     .plb img{max-height:74vh}
   }
 
-  /* ---------- PINNED #1 FLAGSHIP (Smartphones) — always above NEW ARRIVALS ---------- */
+  /* ---------- PINNED #1 FLAGSHIP (Smartphones + AirPods Pro 2) — right under the 45-cent promo ---------- */
   .flag-sec{padding:24px 0 0}
   .flag-wrap{
     position:relative;display:grid;grid-template-columns:minmax(230px,330px) 1fr;
@@ -1950,7 +1929,7 @@
     </div>
   </section>
 
-  <!-- PINNED #1 FLAGSHIP: Smartphones — always the first offer on the page, above NEW ARRIVALS -->
+  <!-- PINNED #1 FLAGSHIP: Smartphones, then AirPods Pro 2 — the catalog follows immediately -->
   <section class="section flag-sec" id="flagship" aria-labelledby="flag-title">
     <div class="wrap">
       <div class="flag-wrap" id="flag-wrap">
@@ -2005,23 +1984,8 @@
     </div>
   </section>
 
-  <!-- NEW ARRIVALS: today's fresh stock, always at the top of the product area -->
-  <section class="section new-sec" id="new-arrivals" aria-labelledby="new-title">
-    <div class="wrap">
-      <div class="new-wrap">
-        <div class="new-head">
-          <div>
-            <span class="new-eyebrow">Just landed · Korea stock</span>
-            <h2 id="new-title">✨ NEW ARRIVALS</h2>
-            <p>Today's fresh lots — photo-verified in our warehouse and ready to load. Same prices and same order buttons as the full catalog below.</p>
-          </div>
-          <a class="btn btn-gold" href="#catalog">See all offers</a>
-        </div>
-        <div class="newgrid" id="new-grid"></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- 2026-12-15: the NEW ARRIVALS spotlight was removed — it repeated the whole catalog
+       right above it. The page now runs 45-cent promo → phones → AirPods / Apple Watch → catalog. -->
   <section class="section" id="catalog">
     <div class="wrap">
       <div class="sec-head">
@@ -2796,44 +2760,6 @@
   }
   var ITEMS = [
     {
-      id:"smartphones",
-      cat:"Smartphone · iPhone &amp; Galaxy", cats:["mobile"],
-      title:"iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 256GB / 512GB / 1TB",
-      badge:"5 models · 3 capacities",
-      price:"From USD 550", unit:"/ pc · 20+ pcs",
-      buyLink:"?order=smartphones",
-      meta:"256GB / 512GB / 1TB · Global Version · Global Unlocked (non-US / non-JP / non-HK) · A3717 / A3526 / A3296 / SM-S948B/DS / SM-S938B/DS · brand new, factory sealed · MOQ 1 pc · tier 1–20+ pcs · Including air delivery",
-      flagSub:"256GB / 512GB / 1TB · brand new, factory sealed · MOQ 1 pc · tier 1–20+ pcs · Including air delivery",
-      poster:A+"poster-smartphone-pricelist2.jpg",
-      photos:["d-phone-01","d-phone-02","d-phone-03","d-phone-04","d-phone-05","d-phone-06","d-phone-07","d-phone-08","d-phone-09","d-phone-10","d-phone-11","d-phone-12","d-phone-13","d-phone-14","d-phone-15","d-phone-16","d-phone-17","d-phone-18","d-galaxy-01","d-galaxy-02"],
-      videos:[
-        {src:A+"videos/vid-smartphone.mp4", poster:A+"videos/vid-smartphone-poster.jpg", cap:"iPhone 18 Pro Max &amp; Galaxy S26 Ultra — sealed retail boxes filmed on our stock floor in Korea"}
-      ],
-      specs:[
-        ["iPhone 18 Pro Max · A3717","<b>256GB</b> 1 pc USD 1,450 · 5 pcs USD 1,250 · 10 pcs USD 1,050 · 20 pcs USD 900<br><b>512GB</b> 1 pc USD 1,500 · 5 pcs USD 1,300 · 10 pcs USD 1,100 · 20 pcs USD 950<br><b>1TB</b> 1 pc USD 1,600 · 5 pcs USD 1,400 · 10 pcs USD 1,200 · 20 pcs USD 1,050"],
-        ["iPhone 17 Pro Max · A3526","<b>256GB</b> 1 pc USD 1,100 · 5 pcs USD 900 · 10 pcs USD 750 · 20 pcs USD 650<br><b>512GB</b> 1 pc USD 1,200 · 5 pcs USD 1,000 · 10 pcs USD 850 · 20 pcs USD 700<br><b>1TB</b> 1 pc USD 1,300 · 5 pcs USD 1,100 · 10 pcs USD 950 · 20 pcs USD 850"],
-        ["iPhone 16 Pro Max · A3296","<b>256GB</b> 1 pc USD 900 · 5 pcs USD 750 · 10 pcs USD 650 · 20 pcs USD 550<br><b>512GB</b> 1 pc USD 950 · 5 pcs USD 800 · 10 pcs USD 700 · 20 pcs USD 600<br><b>1TB</b> 1 pc USD 1,050 · 5 pcs USD 900 · 10 pcs USD 800 · 20 pcs USD 700"],
-        ["Galaxy S26 Ultra · SM-S948B/DS","<b>256GB</b> 1 pc USD 950 · 5 pcs USD 850 · 10 pcs USD 750 · 20 pcs USD 650<br><b>512GB</b> 1 pc USD 1,000 · 5 pcs USD 900 · 10 pcs USD 800 · 20 pcs USD 700<br><b>1TB</b> 1 pc USD 1,100 · 5 pcs USD 1,000 · 10 pcs USD 900 · 20 pcs USD 800"],
-        ["Galaxy S25 Ultra · SM-S938B/DS","<b>256GB</b> 1 pc USD 850 · 5 pcs USD 750 · 10 pcs USD 650 · 20 pcs USD 550<br><b>512GB</b> 1 pc USD 900 · 5 pcs USD 800 · 10 pcs USD 700 · 20 pcs USD 600<br><b>1TB</b> 1 pc USD 1,000 · 5 pcs USD 900 · 10 pcs USD 800 · 20 pcs USD 700"],
-        ["Capacity","256GB / 512GB / 1TB — every model in all three capacities"],
-        ["Price tiers","1–4 pcs · 5–9 pcs · 10–19 pcs · 20 pcs and up — the unit price follows the quantity"],
-        ["Apple display &amp; chip","6.9\" Super Retina XDR OLED · ProMotion 120Hz · A20 Pro / A19 Pro / A18 Pro chip · 48MP Pro camera system"],
-        ["Samsung display &amp; chip","6.9\" QHD+ Dynamic AMOLED 2X · 120Hz · Snapdragon 8 Elite Gen 5 / 8 Elite · 200MP main camera · 5,000mAh"],
-        ["Version","Global Version · Global Unlocked (non-US / non-JP / non-HK)"],
-        ["Model numbers","A3717 · A3526 · A3296 · SM-S948B/DS · SM-S938B/DS"],
-        ["Condition","Brand New · Factory Sealed · 1 Nano-SIM + 1 eSIM"],
-        ["MOQ","1 pc — a single unit test order is fine"],
-        ["Shipping","Including air delivery"],
-        ["Bulk","Better prices above 20 pcs — ask on WhatsApp"],
-        ["Payment","T/T"]
-      ],
-      ordModels:[0,1,2,3,4],
-      msg:"Hello, I am interested in your smartphone wholesale price list — iPhone 18 Pro Max A3717, iPhone 17 Pro Max A3526, iPhone 16 Pro Max A3296, Galaxy S26 Ultra SM-S948B/DS, Galaxy S25 Ultra SM-S938B/DS, in 256GB / 512GB / 1TB, all Global Version · Global Unlocked (non-US / non-JP / non-HK), brand new and factory sealed. The model, capacity and quantity I need is: . Please confirm the unit price for that tier (prices including air delivery).",
-      note:"Five flagship models, each in 256GB / 512GB / 1TB — Global Version · Global Unlocked (non-US / non-JP / non-HK), brand new and factory sealed, 1 Nano-SIM + 1 eSIM. Pick a model, its capacity and the quantity in the calculator and the unit price and total update live: 1–4 pcs at the 1 pc price, 5–9 pcs at the 5 pcs price, 10–19 pcs at the 10 pcs price, 20 pcs and up at the 20 pcs price. MOQ 1 pc · Payment T/T · Including air delivery.",
-      calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
-    },
-
-    {
       id:"airpods",
       cat:"Others · Apple audio", cats:["mobile"],
       title:"Apple AirPods Pro 3 — Final Clearance",
@@ -2861,6 +2787,37 @@
       note:"MOQ 50 pcs · lowest bulk price USD 85/pc at 300 pcs (all stock) · retail/release price USD 280/pc · DHL door delivery is included. Use the 🧮 Order &amp; Pay calculator for a live total.",
       calc:true, calcModel:6, calcLabel:"🧮 Order &amp; Pay · AirPods",
       buyLink:"?order=airpods"
+    },
+
+    {
+      id:"watch-ultra3",
+      cat:"Smartphone · Apple Watch", cats:["mobile","hot"], hot:true,
+      title:"Apple Watch Ultra 3 — Brand New Sealed",
+      badge:"MOQ 1 pc",
+      price:"From USD 250", unit:"/ pc · 100+ pcs",
+      meta:"MOQ 1 pc · 1+ USD 600 · 10+ USD 480 · 50+ USD 320 · 100+ USD 250 /pc · DHL included",
+      calc:true, calcModel:7, calcLabel:"🧮 Order &amp; Pay · Watch",
+      buyLink:"?order=watch-ultra3",
+      poster:A+"poster-watch2.jpg",
+      photos:["d-watch-ultra3-01","d-watch-ultra3-02","d-watch-ultra3-03","d-watch-ultra3-04"],
+      videos:[
+        {src:A+"videos/vid-watch-unboxing.mp4", poster:A+"videos/vid-watch-unboxing-poster.jpg", cap:"Apple Watch Ultra 3 — sealed box opened on camera"},
+        {src:A+"videos/vid-watch-wrist.mp4", poster:A+"videos/vid-watch-wrist-poster.jpg", cap:"Apple Watch Ultra 3 — on the wrist, screen on"},
+        {src:A+"videos/vid-watch-stock.mp4", poster:A+"videos/vid-watch-stock-poster.jpg", cap:"Apple Watch Ultra 3 — cartons from the ready stock"}
+      ],
+      specs:[
+        ["MOQ · sample order","1 pc — USD 600 / pc"],
+        ["10–49 pcs","USD 480 / pc — 10 pcs = USD 4,800"],
+        ["50+ pcs","USD 320 / pc — 50 pcs = USD 16,000"],
+        ["100+ pcs","USD 250 / pc — 100 pcs = USD 25,000"],
+        ["Price tiers","1+ USD 600 · 10+ USD 480 · 50+ USD 320 · 100+ USD 250 /pc"],
+        ["Condition","Brand new, factory seal, unlocked · all carriers"],
+        ["Shipping","DHL 3 days door delivery included"],
+        ["Stock","Ready stock — first come, first served"]
+      ],
+      msg:"Hello, I am interested in the Apple Watch Ultra 3 (brand new, factory sealed, unlocked, all carriers). Your price tiers: 1 pc at USD 600/pc, 10+ pcs at USD 480/pc (10 pcs = USD 4,800), 50+ pcs at USD 320/pc (50 pcs = USD 16,000) and 100+ pcs at USD 250/pc (100 pcs = USD 25,000) — DHL 3 days door delivery included. My quantity is: . Please confirm the current stock and the delivery time to my country.",
+      ask:"photos of the actual units · colours and band sizes · DHL lead time to your country",
+      note:"MOQ is 1 pc. DHL 3-day door-to-door delivery is included in the prices above. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
@@ -2899,34 +2856,41 @@
     },
 
     {
-      id:"watch-ultra3",
-      cat:"Smartphone · Apple Watch", cats:["mobile","hot"], hot:true,
-      title:"Apple Watch Ultra 3 — Brand New Sealed",
-      badge:"MOQ 1 pc",
-      price:"From USD 250", unit:"/ pc · 100+ pcs",
-      meta:"MOQ 1 pc · 1+ USD 600 · 10+ USD 480 · 50+ USD 320 · 100+ USD 250 /pc · DHL included",
-      calc:true, calcModel:7, calcLabel:"🧮 Order &amp; Pay · Watch",
-      buyLink:"?order=watch-ultra3",
-      poster:A+"poster-watch2.jpg",
-      photos:["d-watch-ultra3-01","d-watch-ultra3-02","d-watch-ultra3-03","d-watch-ultra3-04"],
+      id:"smartphones",
+      cat:"Smartphone · iPhone &amp; Galaxy", cats:["mobile"],
+      title:"iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 256GB / 512GB / 1TB",
+      badge:"5 models · 3 capacities",
+      price:"From USD 550", unit:"/ pc · 20+ pcs",
+      buyLink:"?order=smartphones",
+      meta:"256GB / 512GB / 1TB · Global Version · Global Unlocked (non-US / non-JP / non-HK) · A3717 / A3526 / A3296 / SM-S948B/DS / SM-S938B/DS · brand new, factory sealed · MOQ 1 pc · tier 1–20+ pcs · Including air delivery",
+      flagSub:"256GB / 512GB / 1TB · brand new, factory sealed · MOQ 1 pc · tier 1–20+ pcs · Including air delivery",
+      poster:A+"poster-smartphone-pricelist2.jpg",
+      photos:["d-phone-01","d-phone-02","d-phone-03","d-phone-04","d-phone-05","d-phone-06","d-phone-07","d-phone-08","d-phone-09","d-phone-10","d-phone-11","d-phone-12","d-phone-13","d-phone-14","d-phone-15","d-phone-16","d-phone-17","d-phone-18","d-galaxy-01","d-galaxy-02"],
       videos:[
-        {src:A+"videos/vid-watch-unboxing.mp4", poster:A+"videos/vid-watch-unboxing-poster.jpg", cap:"Apple Watch Ultra 3 — sealed box opened on camera"},
-        {src:A+"videos/vid-watch-wrist.mp4", poster:A+"videos/vid-watch-wrist-poster.jpg", cap:"Apple Watch Ultra 3 — on the wrist, screen on"},
-        {src:A+"videos/vid-watch-stock.mp4", poster:A+"videos/vid-watch-stock-poster.jpg", cap:"Apple Watch Ultra 3 — cartons from the ready stock"}
+        {src:A+"videos/vid-smartphone.mp4", poster:A+"videos/vid-smartphone-poster.jpg", cap:"iPhone 18 Pro Max &amp; Galaxy S26 Ultra — sealed retail boxes filmed on our stock floor in Korea"}
       ],
       specs:[
-        ["MOQ · sample order","1 pc — USD 600 / pc"],
-        ["10–49 pcs","USD 480 / pc — 10 pcs = USD 4,800"],
-        ["50+ pcs","USD 320 / pc — 50 pcs = USD 16,000"],
-        ["100+ pcs","USD 250 / pc — 100 pcs = USD 25,000"],
-        ["Price tiers","1+ USD 600 · 10+ USD 480 · 50+ USD 320 · 100+ USD 250 /pc"],
-        ["Condition","Brand new, factory seal, unlocked · all carriers"],
-        ["Shipping","DHL 3 days door delivery included"],
-        ["Stock","Ready stock — first come, first served"]
+        ["iPhone 18 Pro Max · A3717","<b>256GB</b> 1 pc USD 1,450 · 5 pcs USD 1,250 · 10 pcs USD 1,050 · 20 pcs USD 900<br><b>512GB</b> 1 pc USD 1,500 · 5 pcs USD 1,300 · 10 pcs USD 1,100 · 20 pcs USD 950<br><b>1TB</b> 1 pc USD 1,600 · 5 pcs USD 1,400 · 10 pcs USD 1,200 · 20 pcs USD 1,050"],
+        ["iPhone 17 Pro Max · A3526","<b>256GB</b> 1 pc USD 1,100 · 5 pcs USD 900 · 10 pcs USD 750 · 20 pcs USD 650<br><b>512GB</b> 1 pc USD 1,200 · 5 pcs USD 1,000 · 10 pcs USD 850 · 20 pcs USD 700<br><b>1TB</b> 1 pc USD 1,300 · 5 pcs USD 1,100 · 10 pcs USD 950 · 20 pcs USD 850"],
+        ["iPhone 16 Pro Max · A3296","<b>256GB</b> 1 pc USD 900 · 5 pcs USD 750 · 10 pcs USD 650 · 20 pcs USD 550<br><b>512GB</b> 1 pc USD 950 · 5 pcs USD 800 · 10 pcs USD 700 · 20 pcs USD 600<br><b>1TB</b> 1 pc USD 1,050 · 5 pcs USD 900 · 10 pcs USD 800 · 20 pcs USD 700"],
+        ["Galaxy S26 Ultra · SM-S948B/DS","<b>256GB</b> 1 pc USD 950 · 5 pcs USD 850 · 10 pcs USD 750 · 20 pcs USD 650<br><b>512GB</b> 1 pc USD 1,000 · 5 pcs USD 900 · 10 pcs USD 800 · 20 pcs USD 700<br><b>1TB</b> 1 pc USD 1,100 · 5 pcs USD 1,000 · 10 pcs USD 900 · 20 pcs USD 800"],
+        ["Galaxy S25 Ultra · SM-S938B/DS","<b>256GB</b> 1 pc USD 850 · 5 pcs USD 750 · 10 pcs USD 650 · 20 pcs USD 550<br><b>512GB</b> 1 pc USD 900 · 5 pcs USD 800 · 10 pcs USD 700 · 20 pcs USD 600<br><b>1TB</b> 1 pc USD 1,000 · 5 pcs USD 900 · 10 pcs USD 800 · 20 pcs USD 700"],
+        ["Capacity","256GB / 512GB / 1TB — every model in all three capacities"],
+        ["Price tiers","1–4 pcs · 5–9 pcs · 10–19 pcs · 20 pcs and up — the unit price follows the quantity"],
+        ["Apple display &amp; chip","6.9\" Super Retina XDR OLED · ProMotion 120Hz · A20 Pro / A19 Pro / A18 Pro chip · 48MP Pro camera system"],
+        ["Samsung display &amp; chip","6.9\" QHD+ Dynamic AMOLED 2X · 120Hz · Snapdragon 8 Elite Gen 5 / 8 Elite · 200MP main camera · 5,000mAh"],
+        ["Version","Global Version · Global Unlocked (non-US / non-JP / non-HK)"],
+        ["Model numbers","A3717 · A3526 · A3296 · SM-S948B/DS · SM-S938B/DS"],
+        ["Condition","Brand New · Factory Sealed · 1 Nano-SIM + 1 eSIM"],
+        ["MOQ","1 pc — a single unit test order is fine"],
+        ["Shipping","Including air delivery"],
+        ["Bulk","Better prices above 20 pcs — ask on WhatsApp"],
+        ["Payment","T/T"]
       ],
-      msg:"Hello, I am interested in the Apple Watch Ultra 3 (brand new, factory sealed, unlocked, all carriers). Your price tiers: 1 pc at USD 600/pc, 10+ pcs at USD 480/pc (10 pcs = USD 4,800), 50+ pcs at USD 320/pc (50 pcs = USD 16,000) and 100+ pcs at USD 250/pc (100 pcs = USD 25,000) — DHL 3 days door delivery included. My quantity is: . Please confirm the current stock and the delivery time to my country.",
-      ask:"photos of the actual units · colours and band sizes · DHL lead time to your country",
-      note:"MOQ is 1 pc. DHL 3-day door-to-door delivery is included in the prices above. Use the 🧮 Order &amp; Pay calculator for a live total."
+      ordModels:[0,1,2,3,4],
+      msg:"Hello, I am interested in your smartphone wholesale price list — iPhone 18 Pro Max A3717, iPhone 17 Pro Max A3526, iPhone 16 Pro Max A3296, Galaxy S26 Ultra SM-S948B/DS, Galaxy S25 Ultra SM-S938B/DS, in 256GB / 512GB / 1TB, all Global Version · Global Unlocked (non-US / non-JP / non-HK), brand new and factory sealed. The model, capacity and quantity I need is: . Please confirm the unit price for that tier (prices including air delivery).",
+      note:"Five flagship models, each in 256GB / 512GB / 1TB — Global Version · Global Unlocked (non-US / non-JP / non-HK), brand new and factory sealed, 1 Nano-SIM + 1 eSIM. Pick a model, its capacity and the quantity in the calculator and the unit price and total update live: 1–4 pcs at the 1 pc price, 5–9 pcs at the 5 pcs price, 10–19 pcs at the 10 pcs price, 20 pcs and up at the 20 pcs price. MOQ 1 pc · Payment T/T · Including air delivery.",
+      calc:true, calcModel:0, calcLabel:"🧮 Order &amp; Pay · Smartphones"
     },
 
     {
@@ -3788,7 +3752,6 @@
   ];
 
   var grid = document.getElementById("grid");
-  var newGrid = document.getElementById("new-grid");
 
   /* ---------- per-item share links ----------
      Every offer has its own /order/<id>/ page whose Open Graph tags carry that
@@ -3863,7 +3826,6 @@
     } catch(err){}
   }
 
-  var NEW_IDS = ["tees", "arcteryx", "air-force-1", "airpods-pro-2", "family-apparel-1000", "glassware", "general-merchandise", "mens-dress-shoes", "family-apparel", "mens-suits", "football-shoes", "nike-socks", "hoka-running", "sanitary-pads"];
   var filters = document.getElementById("filters");
   var hotStrip = document.getElementById("hot-strip");
   /* Payment terms.
@@ -3925,15 +3887,6 @@
       + '</article>';
   }
   grid.innerHTML = ITEMS.map(cardFor).join("");
-  if(newGrid){
-    var newCards = [];
-    for(var nid = 0; nid < NEW_IDS.length; nid++){
-      for(var ni = 0; ni < ITEMS.length; ni++){
-        if(ITEMS[ni].id === NEW_IDS[nid]){ newCards.push(cardFor(ITEMS[ni], ni)); break; }
-      }
-    }
-    newGrid.innerHTML = newCards.join("");
-  }
   document.getElementById("stat-offers").textContent = String(ITEMS.filter(function(it){ return !it.custom; }).length);
 
   // ---- category filters ----
@@ -4169,7 +4122,6 @@
     });
   }
   bindCardGrid(grid);
-  if(newGrid) bindCardGrid(newGrid);
 
   /* ---------- pinned #1 flagship: Smartphones is always the first offer on the page ---------- */
   var flagWrap = document.getElementById("flag-wrap");
