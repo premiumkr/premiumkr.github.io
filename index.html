@@ -186,6 +186,22 @@
   }
   .rshop-arrow{display:inline-block;font-size:16px;line-height:1;animation:rshopArrow 1.15s ease-in-out infinite}
   .rshop-band:hover .rshop-cta{transform:translateY(-1px) scale(1.035);box-shadow:0 0 0 4px rgba(233,176,74,.22),0 16px 34px rgba(233,176,74,.62),inset 0 1px 0 rgba(255,255,255,.8)}
+  /* top commission band (same glow / blink animation, gold badge) */
+  .pband .rshop-badge{background:linear-gradient(180deg,#ffd66b,#e9a93a);color:#2a1b02;-webkit-text-fill-color:#2a1b02;box-shadow:0 0 0 3px rgba(233,176,74,.22),0 8px 18px rgba(220,157,44,.45)}
+  /* compact Retail Shop pill, now next to the Business Proposal button in the hotnews row */
+  .retail-jump{
+    display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 15px 0 14px;
+    border-radius:999px;border:1px solid #dc9d2c;text-decoration:none;
+    background:linear-gradient(180deg,#f6d58f,#e0a531);color:#2a1b02;
+    box-shadow:0 8px 20px rgba(220,157,44,.28);
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .retail-jump:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(220,157,44,.42)}
+  .retail-jump:active{transform:none}
+  .retail-jump .rj-ico{font-size:15px;line-height:1}
+  .retail-jump .rj-txt{display:grid;line-height:1.12;text-align:left}
+  .retail-jump b{font-size:12.5px;font-weight:850;letter-spacing:.01em;white-space:nowrap}
+  .retail-jump small{font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:#6b4a0c;white-space:nowrap}
   @keyframes rshopSweep{0%{transform:translateX(-110%)}62%,100%{transform:translateX(110%)}}
   @keyframes rshopGlow{
     0%,100%{box-shadow:inset 0 0 0 1px rgba(233,176,74,.10),inset 0 0 0 rgba(233,176,74,0)}
@@ -592,6 +608,29 @@
   .contact-line{font-size:12.5px;color:#8ea3b8;letter-spacing:.02em;text-align:center}
   @media (max-width:820px){.contact-card{grid-template-columns:1fr}}
 
+  /* ---------- partner / agent referral ---------- */
+  .ref-bar{background:#e8f3ec;border-bottom:1px solid #c7e3d1;color:#0d5c36;font-size:12.5px;font-weight:700;letter-spacing:.01em;padding:7px 0;text-align:right}
+  .ref-bar b{font-weight:900;color:#084326}
+  #partner{scroll-margin-top:84px}
+  .partner-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;box-shadow:var(--shadow)}
+  .partner-card h2{margin:8px 0 0;font-size:clamp(21px,2.6vw,28px);line-height:1.18;letter-spacing:-.02em}
+  .partner-desc{margin:11px 0 0;color:var(--ink);font-size:15px;line-height:1.55;font-weight:700}
+  .partner-sub{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.6;max-width:46ch}
+  .partner-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+  .partner-fields label,.partner-out-label{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .partner-out-label{margin-top:12px}
+  .partner-fields input{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;font:inherit;font-size:14.5px;color:var(--ink)}
+  .partner-fields input:focus,.partner-out input:focus{outline:none;border-color:#9ab4d4;background:#fff}
+  .partner-out{display:flex;gap:8px}
+  .partner-out input{flex:1 1 auto;min-width:0;height:44px;padding:0 12px;border:1px dashed #b9c7d8;border-radius:10px;background:#f3f7fb;font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink)}
+  .partner-out .btn{flex:0 0 auto;height:44px;padding:0 16px;font-size:13.5px}
+  .partner-out .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .partner-out .btn.is-copied{background:#0d6b3f;border-color:#0d6b3f;color:#fff}
+  .partner-retail{margin:9px 0 0;font-size:12px;color:var(--muted-2);line-height:1.55}
+  .partner-retail code{font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#33475e;word-break:break-all}
+  @media (max-width:820px){.partner-card{grid-template-columns:1fr;gap:18px}.ref-bar{text-align:left}}
+  @media (max-width:480px){.partner-fields{grid-template-columns:1fr}.partner-out{flex-wrap:wrap}.partner-out .btn{flex:1 1 100%}}
+
   /* ---------- footer ---------- */
   .foot{background:#081522;color:#93a6b9;padding:34px 0 40px;font-size:13px}
   .foot-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
@@ -963,10 +1002,10 @@
     .prop-grid{grid-template-columns:1fr}
     .prop-actions{grid-template-columns:1fr}
     .calc-head.prop-hero{padding:16px 16px 15px}
-    .prop-jump{width:100%;justify-content:center}
+    .prop-jump,.retail-jump{width:100%;justify-content:center}
     .prop-panel{max-height:calc(100dvh - 24px)}
   }
-  @media (max-width:400px){.prop-jump small{display:none}}
+  @media (max-width:400px){.prop-jump small,.retail-jump small{display:none}}
   .btn-pay{height:52px;font-size:16px;background:linear-gradient(180deg,#f0bd60,#dc9d2c);color:#2a1b02;box-shadow:0 10px 24px rgba(220,157,44,.3)}
   .btn-pay:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
   .calc-tt{border:1px dashed #c6d4e3;border-radius:12px;background:#f2f7fc;padding:13px 14px;display:grid;gap:9px}
@@ -1186,6 +1225,10 @@
 
   /* ---------- PINNED TOP PROMO (45-cent apparel bundle: 100,000 pcs + FREE sneakers + smartphone) ---------- */
   .promo-sec{padding:22px 0 0}
+  /* 2026-12-18: the 100,000 pcs USD 0.45/pc promo now sits inside the catalog grid, in the
+     middle of the apparel group — span the whole row and drop the outer padding. */
+  #grid > .promo-sec{grid-column:1 / -1;width:100%;min-width:0;padding:0}
+  #grid > .promo-sec > .wrap{width:100%;margin-inline:0}
   .promo-card{
     position:relative;overflow:hidden;border-radius:24px;color:#fff;
     border:1px solid rgba(233,176,74,.55);
@@ -1510,6 +1553,7 @@
   .pis-block h4::after{content:"";flex:1;height:1px;background:#c3c3c3}
   .pis-block p{margin:0;font-size:13px;line-height:1.6;color:#141414}
   .pis-sign{margin:26px 0 6px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:30px;letter-spacing:.01em;color:#0b2b52}
+  .pis-ref{margin:0 0 4px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#5a6b7d}
   .pi-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
   .pi-actions .btn{flex:1 1 200px}
   .btn-print{background:#0a1826;color:#fff}
@@ -1556,13 +1600,13 @@
 </head>
 <body>
 
-<a class="rshop-band" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Retail Shop Open — shop single pieces, click to visit the retail shop">
-  <span class="rshop-badge">NEW</span>
+<a class="rshop-band pband" id="partner-band" href="#partner" aria-label="10% Commission · Partner Link — jump to the Partner Link Generator">
+  <span class="rshop-badge">✨ 10%</span>
   <span class="rshop-txt">
-    <span class="rshop-title">RETAIL SHOP OPEN</span>
-    <span class="rshop-sub">Shop Single Pieces</span>
+    <span class="rshop-title">✨ 10% Commission · Partner Link</span>
+    <span class="rshop-sub">Share your link — earn 10% on every order · any product · any time</span>
   </span>
-  <span class="rshop-cta">Click to Visit <span class="rshop-arrow" aria-hidden="true">→</span></span>
+  <span class="rshop-cta">Get My Partner Link <span class="rshop-arrow" aria-hidden="true">→</span></span>
 </a>
 
 <header class="head">
@@ -1584,13 +1628,16 @@
       <a href="#why">Why us</a>
     </nav>
     <div class="head-cta">
-      <a class="btn btn-retail" id="head-retail" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener noreferrer" title="1PC Retail Shop — shop single pieces"><span class="rt">RETAIL SHOP →</span><span class="rs">SHOP →</span></a>
       <a class="btn btn-ghost" id="head-ch" href="https://whatsapp.com/channel/0029Vb8d6IXEawdnFjE8M02m" target="_blank" rel="noopener">Channel</a>
       <a class="btn btn-tg" id="head-tg" href="https://t.me/premiumkoreaexport" target="_blank" rel="noopener">Telegram</a>
       <a class="btn btn-wa" id="head-wa" href="https://wa.me/821094697255" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </header>
+
+<div class="ref-bar" id="ref-bar" hidden>
+  <div class="wrap">🤝 Referred by Partner: <b id="ref-bar-code"></b></div>
+</div>
 
 <main id="top">
 
@@ -1640,6 +1687,10 @@
           <span class="pj-ico" aria-hidden="true">🤝</span>
           <span class="pj-txt"><b>Business Proposal</b><small>Partnership &amp; investment</small></span>
         </a>
+        <a class="retail-jump" id="retail-jump" href="https://premiumcurated.pages.dev" target="_blank" rel="noopener noreferrer" title="Retail Shop Open — shop single pieces">
+          <span class="rj-ico" aria-hidden="true">🛍️</span>
+          <span class="rj-txt"><b>Retail Shop Open</b><small>Shop single pieces</small></span>
+        </a>
         <button class="hotnews-pill" id="hotnews-toggle" type="button" aria-expanded="false" aria-controls="commission">
           <span class="hn-dot" aria-hidden="true"></span>
           <span class="hn-fire" aria-hidden="true">🔥</span>
@@ -1651,8 +1702,135 @@
     </div>
   </div>
 
-  <!-- PINNED TOP PROMO: the full 1 × 40FT HC bundle — 100,000 pcs apparel + USD 13,000 total buyer
-       benefits (USD 4,500 cash commission + 100 pairs Nike / Adidas sneakers + 1 flagship smartphone).
+  <!-- 2026-12-18: Smartphones (MOQ 1 pc, air delivery included) is now the very first offer at the top;
+       the 100,000 pcs USD 0.45/pc promo moved down into the middle of the apparel group. -->
+  <section class="section flag-sec" id="flagship" aria-labelledby="flag-title">
+    <div class="wrap">
+      <div class="flag-wrap" id="flag-wrap">
+        <a class="flag-media" id="flag-media" href="?item=smartphones" aria-label="Smartphones — see the photos, specs and video for iPhone 18 / 17 / 16 Pro Max and Galaxy S26 / S25 Ultra">
+          <span class="flag-pin">📌 Pinned · #1 offer</span>
+          <img id="flag-img" src="assets/og-smartphones.jpg" alt="iPhone 18 / 17 / 16 Pro Max and Samsung Galaxy S26 / S25 Ultra boxes laid out in our Korea stock room" width="1200" height="900" fetchpriority="high" decoding="async">
+        </a>
+        <div class="flag-body">
+          <span class="new-eyebrow">Flagship · always first on this page</span>
+          <h2 id="flag-title">iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 256GB / 512GB / 1TB</h2>
+          <p class="flag-sub" id="flag-sub">256GB / 512GB / 1TB · brand new, factory sealed · MOQ 1 pc · tier 1–20+ pcs · Including air delivery</p>
+          <div class="flag-price"><em id="flag-from">Lowest bulk price</em><b id="flag-price">From USD 550</b><span id="flag-unit">/ pc · 20+ pcs</span></div>
+          <ul class="flag-models" id="flag-models">
+            <li><b>iPhone 18 Pro Max · A3717</b><span>256GB USD 1,450 · 512GB USD 1,500 · 1TB USD 1,600 at 1 pc — down to USD 900 / 950 / 1,050 at 20 pcs</span></li>
+            <li><b>iPhone 17 Pro Max · A3526</b><span>256GB USD 1,100 · 512GB USD 1,200 · 1TB USD 1,300 at 1 pc — down to USD 650 / 700 / 850 at 20 pcs</span></li>
+            <li><b>iPhone 16 Pro Max · A3296</b><span>256GB USD 900 · 512GB USD 950 · 1TB USD 1,050 at 1 pc — down to USD 550 / 600 / 700 at 20 pcs</span></li>
+            <li><b>Galaxy S26 Ultra · SM-S948B/DS</b><span>256GB USD 950 · 512GB USD 1,000 · 1TB USD 1,100 at 1 pc — down to USD 650 / 700 / 800 at 20 pcs</span></li>
+            <li><b>Galaxy S25 Ultra · SM-S938B/DS</b><span>256GB USD 850 · 512GB USD 900 · 1TB USD 1,000 at 1 pc — down to USD 550 / 600 / 700 at 20 pcs</span></li>
+          </ul>
+          <p class="flag-sub" id="flag-ver" style="margin-top:6px"><b>Global Version · Global Unlocked (non-US / non-JP / non-HK)</b> · Model no. A3717 / A3526 / A3296 / SM-S948B/DS / SM-S938B/DS · 256GB / 512GB / 1TB, factory sealed brand new</p>
+          <div class="flag-actions">
+            <a class="btn btn-gold btn-lg" href="?order=smartphones" data-buy-link>🧮 Order &amp; Pay · Smartphones</a>
+            <button class="btn btn-ghost btn-lg" type="button" data-share-link="smartphones">🔗 Copy Link</button>
+            <button class="btn btn-ghost btn-lg" type="button" id="flag-detail">📷 Photos, specs &amp; video</button>
+          </div>
+        </div>
+      </div>
+        <div class="flag-wrap" id="flag-wrap2" style="margin-top:20px">
+          <a class="flag-media" href="?item=airpods-pro-2" aria-label="Apple AirPods Pro 2 — see the photos, specs and video">
+            <span class="flag-pin">📌 Pinned · Apple audio</span>
+            <img src="assets/unified-airpods-pro-2.jpg?v=2" alt="Apple AirPods Pro (2nd generation) sealed retail box from our Korea stock" width="1080" height="1350" loading="lazy" decoding="async">
+          </a>
+          <div class="flag-body">
+            <span class="new-eyebrow">Pinned · right under the phones</span>
+            <h2>Apple AirPods Pro (2nd Generation) — Special Stock Offer</h2>
+            <p class="flag-sub">Apple H2 chip · Active Noise Cancellation · USB-C MagSafe case · brand new sealed · 300 pcs in stock</p>
+            <div class="flag-price"><em>Lowest bulk price</em><b>From USD 65</b><span>/ pc · 300 pcs</span></div>
+            <ul class="flag-models">
+              <li><b>50 pcs · MOQ</b><span>USD 80 / pc — 50 pcs = USD 4,000</span></li>
+              <li><b>100 pcs</b><span>USD 75 / pc — 100 pcs = USD 7,500</span></li>
+              <li><b>200 pcs</b><span>USD 70 / pc — 200 pcs = USD 14,000</span></li>
+              <li><b>300 pcs · all stock</b><span>USD 65 / pc — 300 pcs = USD 19,500</span></li>
+            </ul>
+            <p class="flag-sub" style="margin-top:6px"><b>Original Apple retail price USD 249 / pc</b> · CIF any seaport · Payment T/T</p>
+            <div class="flag-actions">
+              <a class="btn btn-gold btn-lg" href="?order=airpods-pro-2" data-buy-link>🧮 Order &amp; Pay · AirPods Pro 2</a>
+              <button class="btn btn-ghost btn-lg" type="button" data-share-link="airpods-pro-2">🔗 Copy Link</button>
+              <a class="btn btn-ghost btn-lg" href="?item=airpods-pro-2">📷 Photos, specs &amp; video</a>
+            </div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="section cm-sec" id="commission" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Broker · Introducer commission</span>
+        <h2>Introduce a buyer — earn up to USD 60,000, or 10% of any order</h2>
+        <p>We pay for buyers, not for clicks. Bring a buyer who orders and the commission is confirmed in writing before the order, then paid in USD when the buyer's T/T payment arrives. No sign-up and no cost to you.</p>
+      </div>
+      <div class="cm-row">
+        <article class="cm-opt cm-opt-a">
+          <span class="cm-tag">Option A · Up to USD 60,000</span>
+          <h3>6 × 40FT HC Department Store Clearance</h3>
+          <p class="cm-amount">USD 60,000</p>
+          <p class="cm-sub">USD 10,000 of buyer benefit per container × 6 containers on the full 600,000 pcs</p>
+          <ul class="cm-list">
+            <li><b>USD 4,500 cash</b> commission to you per 40FT HC — 10% of the USD 45,000 container value</li>
+            <li><b>Up to USD 5,500 gift package</b> for your buyer — 2 smartphones, or 10 brand bags, or 20 luxury apparel, or 50 Nike &amp; adidas tees</li>
+            <li>100,000 pcs per container at <b>USD 0.45/pc</b> · CIF any seaport · brand-new Seoul stock</li>
+            <li>All 6 containers: <b>USD 27,000 cash + USD 33,000 gifts</b></li>
+          </ul>
+          <a class="btn btn-gold btn-block btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20for%20the%206%20x%2040FT%20HC%20department%20store%20clearance%20%28600%2C000%20pcs%29%20and%20claim%20the%20broker%20commission%20%E2%80%94%20USD%204%2C500%20cash%20%2B%20USD%205%2C500%20gift%20per%20container%2C%20up%20to%20USD%2060%2C000%20for%20all%206%20containers.%0A%0AMy%20buyer%3A%20company%2C%20country%2C%20port%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">🤝 Claim Option A on WhatsApp</a>
+          <a class="cm-opt-link" href="order/dept-clearance/">See the 600,000 pcs offer and photos →</a>
+        </article>
+        <article class="cm-opt cm-opt-b">
+          <span class="cm-tag">Option B · Any product</span>
+          <h3>10% Introducer Commission</h3>
+          <p class="cm-amount">10%</p>
+          <p class="cm-sub">of the confirmed order value, on any of our 20 stocklot offers</p>
+          <ul class="cm-list">
+            <li>Nike socks, HOKA running shoes, Nike &amp; adidas football shoes, Korean sanitary pads, underwear, denim, sneakers, slippers, jerseys, T-shirts, polo, Moncler, Arc'teryx, The North Face, brand bags, brand watches, dress shoes, AirPods, Apple Watch, smartphones and mega apparel</li>
+            <li>5,000 pairs of sneakers at USD 10 = USD 50,000 → <b>USD 5,000 to you</b></li>
+            <li>150,000 pcs underwear at USD 0.20 = USD 30,000 → <b>USD 3,000 to you</b></li>
+            <li>20 smartphones at USD 700 = USD 14,000 → <b>USD 1,400 to you</b></li>
+          </ul>
+          <a class="btn btn-wa btn-block btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%2010%25%20introducer%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">💬 Introduce a buyer on WhatsApp</a>
+          <a class="cm-opt-link" href="#catalog">Browse the 20 offers below →</a>
+        </article>
+      </div>
+      <ol class="cm-steps">
+        <li><span class="n">1</span><h4>Share our catalog</h4><p>Send your buyer the full catalog at premiumkr.github.io, or the shareable agent page premiumkr.github.io/commission.</p></li>
+        <li><span class="n">2</span><h4>Put us in touch</h4><p>Message John on WhatsApp (+82 10-9469-7255) with your name, the buyer's company and country, and what they want to buy.</p></li>
+        <li><span class="n">3</span><h4>Get paid on their T/T</h4><p>We confirm the commission in writing before the order, and pay it in USD once the buyer's T/T payment is received.</p></li>
+      </ol>
+      <div class="cm-foot">
+        <div>
+          <b>One link for your buyer and agent groups</b>
+          <p>Send <a href="commission/">premiumkr.github.io/commission</a> — it explains both options and links every offer with photos and prices.</p>
+        </div>
+        <a class="btn btn-gold btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20found%20you%20through%20your%20broker%20commission%20page.%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">🤝 Start an introduction</a>
+      </div>
+      <p class="cm-note">Commission rates, the per-container split (USD 4,500 cash + up to USD 5,500 gift package) and the payment timing are confirmed in writing between us before the order. Gifts travel with the buyer's own container.</p>
+    </div>
+  </section>
+
+  <!-- 2026-12-15: the NEW ARRIVALS spotlight was removed — it repeated the whole catalog
+       right above it. 2026-12-18: phones / AirPods first, then the catalog; the 45-cent promo
+       banner lives inside the catalog grid in the middle of the apparel group. -->
+  <section class="section" id="catalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Current stock</span>
+        <h2>Tap a poster for photos, specs and the order button</h2>
+        <button class="btn btn-calc sec-calc" id="calc-open" type="button">🧮 Order &amp; Pay Calculator</button>
+      </div>
+      <div class="hot-strip" id="hot-strip" hidden>
+        <span class="tag">🔥 Today</span>
+        <p><b>Today's hot promotion</b> — brand-new non-brand apparel with <b>USD 13,000 in total buyer benefits</b>: <b>100,000 pcs at USD 0.45/pc (1 × 40FT HC · USD 45,000)</b> ships with <b>USD 4,500 cash commission (10% of the order value) + 100 pairs of Nike / Adidas sneakers + 1 flagship smartphone (Global Version)</b>. Real boxed photos are pinned at the top of this page. Also live: the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot and USD 250/pc for the 100 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter catalog by category"></div>
+      <div class="grid" id="grid"></div>
+
+  <!-- APPAREL GROUP PROMO (2026-12-18: moved down from the top into the middle of the apparel group):
+       the full 1 × 40FT HC bundle — 100,000 pcs apparel + USD 13,000 total buyer benefits
+       (USD 4,500 cash commission + 100 pairs Nike / Adidas sneakers + 1 flagship smartphone).
        Photos open in a lightbox right here; the calls to action are the order calculator and a WhatsApp
        inquiry (2026-12-12, Mr worldwide). -->
   <section class="section promo-sec" id="mega-promo" aria-labelledby="promo-title">
@@ -1876,129 +2054,6 @@
     </div>
   </section>
 
-  <section class="section cm-sec" id="commission" hidden>
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Broker · Introducer commission</span>
-        <h2>Introduce a buyer — earn up to USD 60,000, or 10% of any order</h2>
-        <p>We pay for buyers, not for clicks. Bring a buyer who orders and the commission is confirmed in writing before the order, then paid in USD when the buyer's T/T payment arrives. No sign-up and no cost to you.</p>
-      </div>
-      <div class="cm-row">
-        <article class="cm-opt cm-opt-a">
-          <span class="cm-tag">Option A · Up to USD 60,000</span>
-          <h3>6 × 40FT HC Department Store Clearance</h3>
-          <p class="cm-amount">USD 60,000</p>
-          <p class="cm-sub">USD 10,000 of buyer benefit per container × 6 containers on the full 600,000 pcs</p>
-          <ul class="cm-list">
-            <li><b>USD 4,500 cash</b> commission to you per 40FT HC — 10% of the USD 45,000 container value</li>
-            <li><b>Up to USD 5,500 gift package</b> for your buyer — 2 smartphones, or 10 brand bags, or 20 luxury apparel, or 50 Nike &amp; adidas tees</li>
-            <li>100,000 pcs per container at <b>USD 0.45/pc</b> · CIF any seaport · brand-new Seoul stock</li>
-            <li>All 6 containers: <b>USD 27,000 cash + USD 33,000 gifts</b></li>
-          </ul>
-          <a class="btn btn-gold btn-block btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20for%20the%206%20x%2040FT%20HC%20department%20store%20clearance%20%28600%2C000%20pcs%29%20and%20claim%20the%20broker%20commission%20%E2%80%94%20USD%204%2C500%20cash%20%2B%20USD%205%2C500%20gift%20per%20container%2C%20up%20to%20USD%2060%2C000%20for%20all%206%20containers.%0A%0AMy%20buyer%3A%20company%2C%20country%2C%20port%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">🤝 Claim Option A on WhatsApp</a>
-          <a class="cm-opt-link" href="order/dept-clearance/">See the 600,000 pcs offer and photos →</a>
-        </article>
-        <article class="cm-opt cm-opt-b">
-          <span class="cm-tag">Option B · Any product</span>
-          <h3>10% Introducer Commission</h3>
-          <p class="cm-amount">10%</p>
-          <p class="cm-sub">of the confirmed order value, on any of our 20 stocklot offers</p>
-          <ul class="cm-list">
-            <li>Nike socks, HOKA running shoes, Nike &amp; adidas football shoes, Korean sanitary pads, underwear, denim, sneakers, slippers, jerseys, T-shirts, polo, Moncler, Arc'teryx, The North Face, brand bags, brand watches, dress shoes, AirPods, Apple Watch, smartphones and mega apparel</li>
-            <li>5,000 pairs of sneakers at USD 10 = USD 50,000 → <b>USD 5,000 to you</b></li>
-            <li>150,000 pcs underwear at USD 0.20 = USD 30,000 → <b>USD 3,000 to you</b></li>
-            <li>20 smartphones at USD 700 = USD 14,000 → <b>USD 1,400 to you</b></li>
-          </ul>
-          <a class="btn btn-wa btn-block btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%2010%25%20introducer%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">💬 Introduce a buyer on WhatsApp</a>
-          <a class="cm-opt-link" href="#catalog">Browse the 20 offers below →</a>
-        </article>
-      </div>
-      <ol class="cm-steps">
-        <li><span class="n">1</span><h4>Share our catalog</h4><p>Send your buyer the full catalog at premiumkr.github.io, or the shareable agent page premiumkr.github.io/commission.</p></li>
-        <li><span class="n">2</span><h4>Put us in touch</h4><p>Message John on WhatsApp (+82 10-9469-7255) with your name, the buyer's company and country, and what they want to buy.</p></li>
-        <li><span class="n">3</span><h4>Get paid on their T/T</h4><p>We confirm the commission in writing before the order, and pay it in USD once the buyer's T/T payment is received.</p></li>
-      </ol>
-      <div class="cm-foot">
-        <div>
-          <b>One link for your buyer and agent groups</b>
-          <p>Send <a href="commission/">premiumkr.github.io/commission</a> — it explains both options and links every offer with photos and prices.</p>
-        </div>
-        <a class="btn btn-gold btn-lg" href="https://wa.me/821094697255?text=Hello%20John%2C%20I%20found%20you%20through%20your%20broker%20commission%20page.%20I%20want%20to%20introduce%20a%20buyer%20and%20claim%20the%20commission.%0A%0ABuyer%20company%20and%20country%3A%20%0AProduct%20and%20quantity%20they%20need%3A%20%0A%0APlease%20send%20me%20the%20written%20commission%20terms." target="_blank" rel="noopener">🤝 Start an introduction</a>
-      </div>
-      <p class="cm-note">Commission rates, the per-container split (USD 4,500 cash + up to USD 5,500 gift package) and the payment timing are confirmed in writing between us before the order. Gifts travel with the buyer's own container.</p>
-    </div>
-  </section>
-
-  <!-- PINNED #1 FLAGSHIP: Smartphones, then AirPods Pro 2 — the catalog follows immediately -->
-  <section class="section flag-sec" id="flagship" aria-labelledby="flag-title">
-    <div class="wrap">
-      <div class="flag-wrap" id="flag-wrap">
-        <a class="flag-media" id="flag-media" href="?item=smartphones" aria-label="Smartphones — see the photos, specs and video for iPhone 18 / 17 / 16 Pro Max and Galaxy S26 / S25 Ultra">
-          <span class="flag-pin">📌 Pinned · #1 offer</span>
-          <img id="flag-img" src="assets/og-smartphones.jpg" alt="iPhone 18 / 17 / 16 Pro Max and Samsung Galaxy S26 / S25 Ultra boxes laid out in our Korea stock room" width="1200" height="900" fetchpriority="high" decoding="async">
-        </a>
-        <div class="flag-body">
-          <span class="new-eyebrow">Flagship · always first on this page</span>
-          <h2 id="flag-title">iPhone 18 / 17 / 16 Pro Max &amp; Galaxy S26 / S25 Ultra — 256GB / 512GB / 1TB</h2>
-          <p class="flag-sub" id="flag-sub">256GB / 512GB / 1TB · brand new, factory sealed · MOQ 1 pc · tier 1–20+ pcs · Including air delivery</p>
-          <div class="flag-price"><em id="flag-from">Lowest bulk price</em><b id="flag-price">From USD 550</b><span id="flag-unit">/ pc · 20+ pcs</span></div>
-          <ul class="flag-models" id="flag-models">
-            <li><b>iPhone 18 Pro Max · A3717</b><span>256GB USD 1,450 · 512GB USD 1,500 · 1TB USD 1,600 at 1 pc — down to USD 900 / 950 / 1,050 at 20 pcs</span></li>
-            <li><b>iPhone 17 Pro Max · A3526</b><span>256GB USD 1,100 · 512GB USD 1,200 · 1TB USD 1,300 at 1 pc — down to USD 650 / 700 / 850 at 20 pcs</span></li>
-            <li><b>iPhone 16 Pro Max · A3296</b><span>256GB USD 900 · 512GB USD 950 · 1TB USD 1,050 at 1 pc — down to USD 550 / 600 / 700 at 20 pcs</span></li>
-            <li><b>Galaxy S26 Ultra · SM-S948B/DS</b><span>256GB USD 950 · 512GB USD 1,000 · 1TB USD 1,100 at 1 pc — down to USD 650 / 700 / 800 at 20 pcs</span></li>
-            <li><b>Galaxy S25 Ultra · SM-S938B/DS</b><span>256GB USD 850 · 512GB USD 900 · 1TB USD 1,000 at 1 pc — down to USD 550 / 600 / 700 at 20 pcs</span></li>
-          </ul>
-          <p class="flag-sub" id="flag-ver" style="margin-top:6px"><b>Global Version · Global Unlocked (non-US / non-JP / non-HK)</b> · Model no. A3717 / A3526 / A3296 / SM-S948B/DS / SM-S938B/DS · 256GB / 512GB / 1TB, factory sealed brand new</p>
-          <div class="flag-actions">
-            <a class="btn btn-gold btn-lg" href="?order=smartphones" data-buy-link>🧮 Order &amp; Pay · Smartphones</a>
-            <button class="btn btn-ghost btn-lg" type="button" data-share-link="smartphones">🔗 Copy Link</button>
-            <button class="btn btn-ghost btn-lg" type="button" id="flag-detail">📷 Photos, specs &amp; video</button>
-          </div>
-        </div>
-      </div>
-        <div class="flag-wrap" id="flag-wrap2" style="margin-top:20px">
-          <a class="flag-media" href="?item=airpods-pro-2" aria-label="Apple AirPods Pro 2 — see the photos, specs and video">
-            <span class="flag-pin">📌 Pinned · Apple audio</span>
-            <img src="assets/unified-airpods-pro-2.jpg?v=2" alt="Apple AirPods Pro (2nd generation) sealed retail box from our Korea stock" width="1080" height="1350" loading="lazy" decoding="async">
-          </a>
-          <div class="flag-body">
-            <span class="new-eyebrow">Pinned · right under the phones</span>
-            <h2>Apple AirPods Pro (2nd Generation) — Special Stock Offer</h2>
-            <p class="flag-sub">Apple H2 chip · Active Noise Cancellation · USB-C MagSafe case · brand new sealed · 300 pcs in stock</p>
-            <div class="flag-price"><em>Lowest bulk price</em><b>From USD 65</b><span>/ pc · 300 pcs</span></div>
-            <ul class="flag-models">
-              <li><b>50 pcs · MOQ</b><span>USD 80 / pc — 50 pcs = USD 4,000</span></li>
-              <li><b>100 pcs</b><span>USD 75 / pc — 100 pcs = USD 7,500</span></li>
-              <li><b>200 pcs</b><span>USD 70 / pc — 200 pcs = USD 14,000</span></li>
-              <li><b>300 pcs · all stock</b><span>USD 65 / pc — 300 pcs = USD 19,500</span></li>
-            </ul>
-            <p class="flag-sub" style="margin-top:6px"><b>Original Apple retail price USD 249 / pc</b> · CIF any seaport · Payment T/T</p>
-            <div class="flag-actions">
-              <a class="btn btn-gold btn-lg" href="?order=airpods-pro-2" data-buy-link>🧮 Order &amp; Pay · AirPods Pro 2</a>
-              <button class="btn btn-ghost btn-lg" type="button" data-share-link="airpods-pro-2">🔗 Copy Link</button>
-              <a class="btn btn-ghost btn-lg" href="?item=airpods-pro-2">📷 Photos, specs &amp; video</a>
-            </div>
-          </div>
-        </div>
-    </div>
-  </section>
-
-  <!-- 2026-12-15: the NEW ARRIVALS spotlight was removed — it repeated the whole catalog
-       right above it. The page now runs 45-cent promo → phones → AirPods / Apple Watch → catalog. -->
-  <section class="section" id="catalog">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Current stock</span>
-        <h2>Tap a poster for photos, specs and the order button</h2>
-        <button class="btn btn-calc sec-calc" id="calc-open" type="button">🧮 Order &amp; Pay Calculator</button>
-      </div>
-      <div class="hot-strip" id="hot-strip" hidden>
-        <span class="tag">🔥 Today</span>
-        <p><b>Today's hot promotion</b> — brand-new non-brand apparel with <b>USD 13,000 in total buyer benefits</b>: <b>100,000 pcs at USD 0.45/pc (1 × 40FT HC · USD 45,000)</b> ships with <b>USD 4,500 cash commission (10% of the order value) + 100 pairs of Nike / Adidas sneakers + 1 flagship smartphone (Global Version)</b>. Real boxed photos are pinned at the top of this page. Also live: the 600,000 pcs department store clearance with a buyer promotion, and the Apple Watch Ultra 3 at USD 320/pc for the 50 pcs lot and USD 250/pc for the 100 pcs lot (DHL included). Stock moves the same day, so ask for the current lot list on WhatsApp.</p>
-      </div>
-      <div class="filters" id="filters" role="group" aria-label="Filter catalog by category"></div>
-      <div class="grid" id="grid"></div>
       <p class="fineprint">Prices in USD, per piece unless stated, CIF any seaport unless stated otherwise. Quantities are stock subject to prior sale. Photos show the actual lots.</p>
     </div>
   </section>
@@ -2391,6 +2446,37 @@
       </div>
     </div>
   </section>
+
+  <section class="section" id="partner" style="padding-top:0" aria-labelledby="partner-title">
+    <div class="wrap">
+      <div class="partner-card">
+        <div class="partner-copy">
+          <span class="eyebrow">Partner / Agent</span>
+          <h2 id="partner-title">Partner Link Generator</h2>
+          <p class="partner-desc">Create your personal tracking link with your Name &amp; Contact below and share it with your buyers. Whenever your buyers order ANY product (Smartphones, Apparel, AirPods, Sneakers, Bags, etc.), 10% commission is automatically tracked to you — earn USD 4,500 to USD 15,000+ per order!</p>
+          <p class="partner-sub">Share your link — earn 10% commission on every order across all products, anytime your buyers order. Buyers who open your link are tagged with your partner code on every WhatsApp order, email inquiry and Proforma Invoice.</p>
+        </div>
+        <div class="partner-form">
+          <div class="partner-fields">
+            <div>
+              <label for="partner-name">Name</label>
+              <input id="partner-name" type="text" placeholder="e.g. Ahmed Khan" maxlength="40" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label for="partner-contact">Phone / WhatsApp</label>
+              <input id="partner-contact" type="text" placeholder="e.g. +971 50 123 4567" maxlength="40" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <label class="partner-out-label" for="partner-url">Your partner link</label>
+          <div class="partner-out">
+            <input id="partner-url" type="text" readonly placeholder="Enter your Name &amp; Phone/WhatsApp to get your personal tracking link" aria-label="Your partner link">
+            <button class="btn btn-pi" id="partner-copy" type="button" disabled>🔗 Copy Link</button>
+          </div>
+          <p class="partner-retail">Same code on the retail shop: <code id="partner-retail">https://premiumcurated.pages.dev/?ref=</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
@@ -2736,7 +2822,37 @@
 
   var WA_NUMBER = "821094697255";
   var CHANNEL = "https://whatsapp.com/channel/0029Vb8d6IXEawdnFjE8M02m";
-  function wa(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+  /* ---------- Partner / agent referral (?ref=CODE) ----------
+     A partner shares https://premiumkr.github.io/?ref=ahmed (or /order/<id>/?ref=ahmed).
+     The code is kept in localStorage (pk_agent_ref) so it follows the buyer from page to
+     page, and is attached as [Agent Ref: ahmed] to WhatsApp / Email messages and to the
+     Proforma Invoice. */
+  var REF_KEY = "pk_agent_ref";
+  function cleanRef(v){
+    v = String(v == null ? "" : v).replace(/\s+/g, "-").replace(/[^A-Za-z0-9._-]/g, "").replace(/-{2,}/g, "-").replace(/^[-.]+|[-.]+$/g, "").slice(0, 32);
+    return v;
+  }
+  var AGENT_REF = (function(){
+    var r = "";
+    try {
+      var qs = new URLSearchParams(window.location.search || "");
+      r = cleanRef(qs.get("ref") || "");
+      if(r){
+        try { window.localStorage.setItem(REF_KEY, r); } catch(e){}
+      } else {
+        try { r = cleanRef(window.localStorage.getItem(REF_KEY) || ""); } catch(e){}
+      }
+    } catch(e){ r = ""; }
+    return r;
+  })();
+  function refTag(){ return AGENT_REF ? "[Agent Ref: " + AGENT_REF + "]" : ""; }
+  function withRef(text){
+    text = String(text == null ? "" : text);
+    if(!AGENT_REF) return text;
+    if(/\[Agent Ref:/.test(text)) return text;
+    return text ? text + "\n\n" + refTag() : refTag();
+  }
+  function wa(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(withRef(text)); }
 
   var A = "assets/";
   /* Asset cache-bust: when a photo's bytes are replaced under the same file name, bump its
@@ -3888,6 +4004,21 @@
   }
   grid.innerHTML = ITEMS.map(cardFor).join("");
   document.getElementById("stat-offers").textContent = String(ITEMS.filter(function(it){ return !it.custom; }).length);
+  /* 2026-12-18: the 100,000 pcs USD 0.45/pc promo banner is no longer pinned at the top —
+     tuck it into the catalog grid right before the Mega Apparel card (middle of the apparel
+     group, after the brand apparel block). */
+  (function(){
+    var promoEl = document.getElementById("mega-promo");
+    if(!promoEl || !grid) return;
+    var cards = grid.querySelectorAll(".card");
+    var before = null;
+    for(var i = 0; i < cards.length; i++){
+      var it = ITEMS[Number(cards[i].getAttribute("data-i"))];
+      if(it && it.id === "mega-apparel"){ before = cards[i]; break; }
+    }
+    if(before && before.parentNode === grid){ grid.insertBefore(promoEl, before); }
+    else { grid.appendChild(promoEl); }
+  })();
 
   // ---- category filters ----
   var CATS = [
@@ -3914,6 +4045,11 @@
       if(show){ cards[c].removeAttribute("hidden"); } else { cards[c].setAttribute("hidden",""); }
     }
     if(hotStrip){ if(key === "hot"){ hotStrip.removeAttribute("hidden"); } else { hotStrip.setAttribute("hidden",""); } }
+    var promoBox = document.getElementById("mega-promo");
+    if(promoBox){
+      if(key === "all" || key === "hot" || key === "nonbrand"){ promoBox.removeAttribute("hidden"); }
+      else { promoBox.setAttribute("hidden",""); }
+    }
   }
   filters.addEventListener("click", function(e){
     var b = e.target.closest(".filter");
@@ -5369,12 +5505,12 @@
     return el ? String(el.value || "").replace(/\r\n/g, "\n").trim() : "";
   }
   function proposalMessage(){
-    return "Business Proposal\n\n"
+    return withRef("Business Proposal\n\n"
       + "Proposal Type: " + (proposalVal("type") || "-") + "\n"
       + "Name: " + proposalVal("name") + "\n"
       + "Company & Country: " + proposalVal("company") + "\n"
       + "WhatsApp / Email: " + proposalVal("contact") + "\n"
-      + "Message: " + proposalBlock("message");
+      + "Message: " + proposalBlock("message"));
   }
   function proposalCheck(){
     if(!proposalForm) return false;
@@ -6123,6 +6259,7 @@
       +   'Tel: +82-2-2648-0235'
       + '</p></div>'
       + '<div class="pis-sign">KY International</div>'
+      + (AGENT_REF ? '<div class="pis-ref">[Agent Ref: ' + esc(AGENT_REF) + ']</div>' : '')
       + '<div class="pi-actions no-print">'
       +   '<button class="btn btn-print" id="pi-print" type="button">🖨 Save PDF / Print</button>'
       +   '<a class="btn btn-wa" id="pi-wa" href="#" target="_blank" rel="noopener">💬 Send via WhatsApp</a>'
@@ -6171,6 +6308,7 @@
     L.push("Tel: +82-2-2648-0235");
     L.push("");
     L.push("KY International");
+    if(AGENT_REF){ L.push(""); L.push(refTag()); }
     return L.join("\n");
   }
   function piShowSheet(){
@@ -6272,6 +6410,97 @@
       total: st.qty * u
     }, "item");
   });
+
+  /* ---------- Partner ref: screen notice, static links, link generator ---------- */
+  if(AGENT_REF){
+    var refBar = document.getElementById("ref-bar");
+    var refBarCode = document.getElementById("ref-bar-code");
+    if(refBar && refBarCode){ refBarCode.textContent = AGENT_REF; refBar.hidden = false; }
+  }
+  /* Static WhatsApp / Email links written in the HTML (promo, commission, contact)
+     do not go through wa() — add the saved partner ref to them when clicked. */
+  document.addEventListener("click", function(e){
+    if(!AGENT_REF || !e.target || !e.target.closest) return;
+    var a = e.target.closest('a[href]');
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    if(/Agent(\+|%20)Ref/i.test(href)) return;
+    var tagEnc = encodeURIComponent("\n\n" + refTag());
+    if(/^https?:\/\/(?:www\.)?wa\.me\/\d+/i.test(href)){
+      a.setAttribute("href", href.indexOf("text=") > -1 ? href + tagEnc : href + (href.indexOf("?") > -1 ? "&" : "?") + "text=" + tagEnc);
+    } else if(/^mailto:/i.test(href)){
+      a.setAttribute("href", href + (href.indexOf("?") > -1 ? "&" : "?") + "body=" + encodeURIComponent(refTag()));
+    }
+  }, true);
+
+  /* ---------- Partner Link Generator (bottom of the page) ---------- */
+  (function(){
+    var nameIn = document.getElementById("partner-name");
+    var contactIn = document.getElementById("partner-contact");
+    var out = document.getElementById("partner-url");
+    var retail = document.getElementById("partner-retail");
+    var copyBtn = document.getElementById("partner-copy");
+    if(!nameIn || !contactIn || !out || !copyBtn) return;
+    var BASE = "https://premiumkr.github.io/?ref=";
+    var RETAIL_BASE = "https://premiumcurated.pages.dev/?ref=";
+    function partnerCode(){
+      var name = cleanRef(nameIn.value);
+      var raw = String(contactIn.value || "");
+      var phone = raw.replace(/\D/g, "");
+      var tail = "";
+      if(phone.length >= 4) tail = phone.slice(-4);
+      else {
+        var alnum = raw.replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+        if(alnum.length) tail = alnum.slice(-4);
+      }
+      if(!name && !tail) return "";
+      if(name && tail) return name + "-" + tail;
+      return name || ("partner-" + tail);
+    }
+    function render(){
+      var c = partnerCode();
+      out.value = c ? BASE + encodeURIComponent(c) : "";
+      out.placeholder = c ? "" : "Enter your Name & Phone/WhatsApp to get your personal tracking link";
+      if(retail) retail.textContent = c ? RETAIL_BASE + encodeURIComponent(c) : RETAIL_BASE;
+      copyBtn.disabled = !c;
+    }
+    function copyPartnerLink(){
+      var c = partnerCode();
+      if(!c) return;
+      var text = BASE + encodeURIComponent(c);
+      function done(ok){
+        shareToastShow(ok ? "✅ Copied!  " + text : "⚠️ Copy blocked — select the link and copy it", ok);
+        if(!copyBtn.getAttribute("data-label")) copyBtn.setAttribute("data-label", copyBtn.innerHTML);
+        copyBtn.classList.add(ok ? "is-copied" : "is-failed");
+        copyBtn.innerHTML = ok ? "✅ Copied!" : "⚠️ Copy failed";
+        clearTimeout(copyBtn._copyTimer);
+        copyBtn._copyTimer = setTimeout(function(){
+          copyBtn.innerHTML = copyBtn.getAttribute("data-label") || "🔗 Copy Link";
+          copyBtn.classList.remove("is-copied", "is-failed");
+        }, 2200);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(copyViaTextarea(text)); });
+      } else { done(copyViaTextarea(text)); }
+    }
+    nameIn.addEventListener("input", render);
+    contactIn.addEventListener("input", render);
+    out.addEventListener("focus", function(){ try { out.select(); } catch(err){} });
+    copyBtn.addEventListener("click", copyPartnerLink);
+    /* top blinking band → smooth-scroll to this generator and focus the Name field */
+    var pband = document.getElementById("partner-band");
+    if(pband){
+      pband.addEventListener("click", function(e){
+        var target = document.getElementById("partner");
+        if(!target) return;
+        e.preventDefault();
+        try { target.scrollIntoView({ behavior:"smooth", block:"start" }); } catch(err){ target.scrollIntoView(); }
+        try { history.replaceState(history.state, "", "#partner"); } catch(err){}
+        setTimeout(function(){ try { nameIn.focus({ preventScroll:true }); } catch(err){} }, 450);
+      });
+    }
+    render();
+  })();
 
   calcUpdate();
 })();

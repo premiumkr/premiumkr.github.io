@@ -479,6 +479,31 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var REF_KEY = "pk_agent_ref";
+  function clean(v){ return String(v == null ? "" : v).replace(/\s+/g, "-").replace(/[^A-Za-z0-9._-]/g, "").replace(/-{2,}/g, "-").replace(/^[-.]+|[-.]+$/g, "").slice(0, 32); }
+  var r = "";
+  try {
+    r = clean(new URLSearchParams(window.location.search || "").get("ref") || "");
+    if(r){ try { localStorage.setItem(REF_KEY, r); } catch(e){} }
+    else { try { r = clean(localStorage.getItem(REF_KEY) || ""); } catch(e){} }
+  } catch(e){}
+  if(!r) return;
+  var tag = encodeURIComponent("\n\n[Agent Ref: " + r + "]");
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    if(/Agent(\+|%20)Ref/i.test(href)) return;
+    if(/^https?:\/\/(?:www\.)?wa\.me\/\d+/i.test(href)){
+      a.setAttribute("href", href.indexOf("text=") > -1 ? href + tag : href + (href.indexOf("?") > -1 ? "&" : "?") + "text=" + tag);
+    } else if(/^mailto:/i.test(href)){
+      a.setAttribute("href", href + (href.indexOf("?") > -1 ? "&" : "?") + "body=" + encodeURIComponent("[Agent Ref: " + r + "]"));
+    }
+  }, true);
+})();
+</script>
 <script data-goatcounter="https://premiumkr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
