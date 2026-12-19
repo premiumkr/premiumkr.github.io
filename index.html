@@ -628,6 +628,16 @@
   .partner-out .btn.is-copied{background:#0d6b3f;border-color:#0d6b3f;color:#fff}
   .partner-retail{margin:9px 0 0;font-size:12px;color:var(--muted-2);line-height:1.55}
   .partner-retail code{font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#33475e;word-break:break-all}
+  .partner-sub b{color:#0d5c36}
+  .partner-fields .partner-field-full{grid-column:1 / -1}
+  .partner-fields .label-opt{font-weight:700;letter-spacing:.04em;text-transform:none;color:var(--muted-2)}
+  .partner-hint{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted-2)}
+  .partner-hint b{color:#0d5c36}
+  .partner-privacy{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted-2)}
+  .partner-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .partner-actions .btn{height:44px;padding:0 16px;font-size:13.5px}
+  .partner-summary{margin:10px 0 0;padding:10px 12px;border:1px solid #c7e3d1;border-radius:10px;background:#f1f8f3;font-size:12px;line-height:1.55;color:#0d5c36;word-break:break-word;white-space:pre-line}
+  .partner-summary b{font-weight:900}
   @media (max-width:820px){.partner-card{grid-template-columns:1fr;gap:18px}.ref-bar{text-align:left}}
   @media (max-width:480px){.partner-fields{grid-template-columns:1fr}.partner-out{flex-wrap:wrap}.partner-out .btn{flex:1 1 100%}}
 
@@ -2455,6 +2465,7 @@
           <h2 id="partner-title">Partner Link Generator</h2>
           <p class="partner-desc">Create your personal tracking link with your Name &amp; Contact below and share it with your buyers. Whenever your buyers order ANY product (Smartphones, Apparel, AirPods, Sneakers, Bags, etc.), 10% commission is automatically tracked to you — earn USD 4,500 to USD 15,000+ per order!</p>
           <p class="partner-sub">Share your link — earn 10% commission on every order across all products, anytime your buyers order. Buyers who open your link are tagged with your partner code on every WhatsApp order, email inquiry and Proforma Invoice.</p>
+          <p class="partner-sub"><b>Even 1 single linked order earns 10% commission</b> — no minimum order count and no minimum number of shares required. A payout account is optional: you can add it now or after your first order is confirmed.</p>
         </div>
         <div class="partner-form">
           <div class="partner-fields">
@@ -2466,6 +2477,11 @@
               <label for="partner-contact">Phone / WhatsApp</label>
               <input id="partner-contact" type="text" placeholder="e.g. +971 50 123 4567" maxlength="40" autocomplete="off" spellcheck="false">
             </div>
+            <div class="partner-field-full">
+              <label for="partner-payout">Payout Account <span class="label-opt">(Optional — Bank / IBAN / PayPal / USDT)</span></label>
+              <input id="partner-payout" type="text" placeholder="e.g. Bank name + account no. / IBAN / PayPal email / USDT (TRC20) address" maxlength="120" autocomplete="off" spellcheck="false">
+              <p class="partner-hint">Optional — leave it blank now if you prefer; you can add it after your first order is confirmed. <b>Even 1 single linked order earns 10% commission</b> — no minimum order count and no minimum number of shares required.</p>
+            </div>
           </div>
           <label class="partner-out-label" for="partner-url">Your partner link</label>
           <div class="partner-out">
@@ -2473,6 +2489,11 @@
             <button class="btn btn-pi" id="partner-copy" type="button" disabled>🔗 Copy Link</button>
           </div>
           <p class="partner-retail">Same code on the retail shop: <code id="partner-retail">https://premiumcurated.pages.dev/?ref=</code></p>
+          <p class="partner-privacy">🔒 Your payout account is never added to your buyer tracking link (?ref=). It is only included in the partner registration message you send us on WhatsApp, and in the confirmation summary below.</p>
+          <div class="partner-actions">
+            <a class="btn btn-wa" id="partner-wa" data-no-ref="1" href="https://wa.me/821094697255?text=Hello%20John%2C%20please%20register%20me%20as%20a%20Premium%20Korea%20Export%2010%25%20commission%20partner." target="_blank" rel="noopener">💬 Send my partner info to WhatsApp</a>
+          </div>
+          <div class="partner-summary" id="partner-summary" aria-live="polite" hidden></div>
         </div>
       </div>
     </div>
@@ -6423,6 +6444,7 @@
     if(!AGENT_REF || !e.target || !e.target.closest) return;
     var a = e.target.closest('a[href]');
     if(!a) return;
+    if(a.hasAttribute("data-no-ref")) return;
     var href = a.getAttribute("href") || "";
     if(/Agent(\+|%20)Ref/i.test(href)) return;
     var tagEnc = encodeURIComponent("\n\n" + refTag());
@@ -6437,12 +6459,39 @@
   (function(){
     var nameIn = document.getElementById("partner-name");
     var contactIn = document.getElementById("partner-contact");
+    var payoutIn = document.getElementById("partner-payout");
     var out = document.getElementById("partner-url");
     var retail = document.getElementById("partner-retail");
     var copyBtn = document.getElementById("partner-copy");
+    var waBtn = document.getElementById("partner-wa");
+    var summary = document.getElementById("partner-summary");
     if(!nameIn || !contactIn || !out || !copyBtn) return;
     var BASE = "https://premiumkr.github.io/?ref=";
     var RETAIL_BASE = "https://premiumcurated.pages.dev/?ref=";
+    var WA_BASE = "https://wa.me/821094697255?text=";
+    /* Payout account (optional): kept only for the agent's own summary and the partner
+       registration WhatsApp message. It is NEVER used for the partner code or the ?ref= link. */
+    function payoutValue(){
+      return payoutIn ? String(payoutIn.value || "").replace(/\s+/g, " ").trim().slice(0, 120) : "";
+    }
+    function partnerMessage(c){
+      var name = String(nameIn.value || "").replace(/\s+/g, " ").trim().slice(0, 60);
+      var contact = String(contactIn.value || "").replace(/\s+/g, " ").trim().slice(0, 60);
+      var payout = payoutValue();
+      var lines = ["Hello John, please register me as a Premium Korea Export 10% commission partner."];
+      if(name) lines.push("Name: " + name);
+      if(contact) lines.push("Phone / WhatsApp: " + contact);
+      if(c){
+        lines.push("Partner code: " + c);
+        lines.push("Partner link: " + BASE + encodeURIComponent(c));
+        lines.push("Retail link: " + RETAIL_BASE + encodeURIComponent(c));
+      } else {
+        lines.push("Partner code: (I will create it on the Partner Link Generator page)");
+      }
+      lines.push(payout ? "Payout account (optional): " + payout : "Payout account (optional): will provide after my first order");
+      lines.push("Terms: 10% commission on every order linked to my code — even 1 single linked order qualifies (no minimum order count and no minimum number of shares).");
+      return lines.join("\n");
+    }
     function partnerCode(){
       var name = cleanRef(nameIn.value);
       var raw = String(contactIn.value || "");
@@ -6459,10 +6508,24 @@
     }
     function render(){
       var c = partnerCode();
-      out.value = c ? BASE + encodeURIComponent(c) : "";
+      var link = c ? BASE + encodeURIComponent(c) : "";
+      var payout = payoutValue();
+      out.value = link;
       out.placeholder = c ? "" : "Enter your Name & Phone/WhatsApp to get your personal tracking link";
       if(retail) retail.textContent = c ? RETAIL_BASE + encodeURIComponent(c) : RETAIL_BASE;
       copyBtn.disabled = !c;
+      if(waBtn) waBtn.href = WA_BASE + encodeURIComponent(partnerMessage(c));
+      if(summary){
+        if(!c && !payout){ summary.hidden = true; summary.textContent = ""; }
+        else {
+          var lines = [];
+          if(c) lines.push("✅ Your partner code: " + c + " · Link: " + link + " (only your code is in the link — never your payout account)");
+          else lines.push("Enter your Name & Phone/WhatsApp above to create your partner link.");
+          lines.push(payout ? "Payout account on this form: " + payout + " — sent only in your WhatsApp partner registration message." : "Payout account: not entered (optional — you can add it after your first order; 1 linked order already earns 10%).");
+          summary.textContent = lines.join("\n");
+          summary.hidden = false;
+        }
+      }
     }
     function copyPartnerLink(){
       var c = partnerCode();
@@ -6485,6 +6548,7 @@
     }
     nameIn.addEventListener("input", render);
     contactIn.addEventListener("input", render);
+    if(payoutIn) payoutIn.addEventListener("input", render);
     out.addEventListener("focus", function(){ try { out.select(); } catch(err){} });
     copyBtn.addEventListener("click", copyPartnerLink);
     /* top blinking band → smooth-scroll to this generator and focus the Name field */
