@@ -3008,7 +3008,7 @@
   /* Asset cache-bust: when a photo's bytes are replaced under the same file name, bump its
      number here so phones load the new file straight away instead of the cached copy
      (2026-12-12 — Arc'teryx photo 5 label re-shot). */
-  var ASSET_V = {"d-arcteryx-05":2, "unified-glassware":2, "unified-general-merchandise":2, "unified-airpods":2, "unified-airpods-pro-2":2};
+  var ASSET_V = {"d-arcteryx-05":2, "unified-glassware":2, "unified-general-merchandise":2, "unified-airpods":2, "unified-airpods-pro-2":2, "unified-kids-slippers":2};
   function assetURL(p, sfx){ var v = ASSET_V[p]; return v ? A + p + sfx + "?v=" + v : A + p + sfx; }
   /* Deep-link quantity: ?order=mega-apparel&q=100000 (or ?item=<id>&q=...) opens that
      item's calculator already set to the promised quantity, so the pinned promo's
@@ -3328,29 +3328,30 @@
 
     {
       id:"kids-slippers",
-      cat:"Kids Footwear · Indoor Slippers", cats:["shoes"], isNew:true,
-      title:"Kids Indoor Slippers (Clogs) — 70,000 pairs",
+      cat:"Kids Footwear · Crocs &amp; Fur Clogs", cats:["shoes"], isNew:true,
+      title:"Kids Crocs &amp; Fur Clogs — 70,000 Pairs Stocklot",
       badge:"70,000 pairs · Take All (No Split)",
       price:"USD 0.50", unit:"/ pair",
       fromLabel:"Unit price",
-      meta:"70,000 pairs · Take All (no split) · kids indoor slippers / clogs · mint &amp; sky blue · white strap · brand new · USD 0.50 / pair · CIF any seaport",
-      calc:true, calcModel:34, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Kids Slippers",
+      meta:"70,000 pairs · Take All (no split) · kids Crocs &amp; fur clogs · character clogs · winter fur-lined clogs &amp; EVA clogs · brand new · USD 0.50 / pair · CIF any seaport",
+      calc:true, calcModel:34, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Kids Crocs",
       buyLink:"?order=kids-slippers",
       poster:A+"unified-kids-slippers.jpg",
-      photos:["kids-slippers-70k","kids-slippers-70k-a","kids-slippers-70k-b"],
+      photos:["kids-slippers-real-01","kids-slippers-real-02","kids-slippers-real-03","kids-slippers-real-04","kids-slippers-real-05","kids-slippers-real-06","kids-slippers-real-07","kids-slippers-real-08","kids-slippers-real-09","kids-slippers-real-10","kids-slippers-real-11","kids-slippers-real-12","kids-slippers-real-13","kids-slippers-real-14","kids-slippers-real-15","kids-slippers-real-16"],
       specs:[
         ["Quantity","70,000 pairs in stock"],
         ["Terms","Take All — 70,000 pairs, no split"],
         ["Unit price","USD 0.50 / pair — single price, CIF any seaport"],
         ["Order value","USD 35,000 for all 70,000 pairs"],
-        ["Style","Kids indoor slippers / clogs — mint &amp; sky blue, white strap, yellow bunny charm with pink bow &amp; flower"],
+        ["Style","Kids Crocs &amp; fur clogs — character clogs, winter fur-lined clogs &amp; EVA clogs"],
+        ["Characters","Pancoat · Peko · Minions · KIA Tigers · Le Sucre · Tobot V · Same-Z and more"],
         ["Condition","Brand new stock"],
-        ["Packing","Packed in export cartons"],
+        ["Packing","Packed in export cartons &amp; bags"],
         ["Shipping","CIF any seaport"],
         ["Origin","Ready to ship from Korea"]
       ],
-      msg:"Hello, I am interested in your kids indoor slippers (clogs) — take all 70,000 pairs (no split) at USD 0.50/pair, USD 35,000 total, CIF any seaport. Please send the size and colour breakdown and photos of the current stock.",
-      note:"70,000 pairs in stock · Take All (no split) · USD 0.50 / pair · USD 35,000 total · CIF any seaport. Kids indoor slippers / clogs — mint &amp; sky blue with white strap and bunny charm. Mixed kids' sizes — the current size and colour breakdown is confirmed from the stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
+      msg:"Hello, I am interested in your kids Crocs (fur-lined clogs & EVA clogs) — take all 70,000 pairs (no split) at USD 0.50/pair, USD 35,000 total, CIF any seaport. Please send the size and colour breakdown and photos of the current stock.",
+      note:"70,000 pairs in stock · Take All (no split) · USD 0.50 / pair · USD 35,000 total · CIF any seaport. Kids Crocs &amp; fur clogs — character clogs (Pancoat, Peko, Minions, KIA Tigers, Le Sucre, Tobot V, Same-Z), winter fur-lined clogs and EVA clogs. Mixed kids' sizes — the current size and colour breakdown is confirmed from the stock photos on WhatsApp. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
@@ -5167,7 +5168,7 @@
   var TEES_IDX = PRODS.length - 1;
   var KIDSSLIP = {
     kind:"kidsslippers", pay:"sea",
-    name:"Kids Indoor Slippers (Clogs)",
+    name:"Kids Crocs & Fur Clogs",
     sub:"70,000 pairs · Take All (no split) · brand new · USD 0.50 / pair · CIF any seaport",
     moq:70000, max:70000, step:70000,
     unit:"pair", unitShort:"pairs",
@@ -5175,8 +5176,8 @@
     quickLabels:["70,000 pairs · Take All · USD 35,000"],
     tiers:[{min:70000,p:0.5}],
     ladder:"70,000 pairs (full lot) · USD 0.50 / pair · USD 35,000 total · Take All (no split) · CIF any seaport",
-    ship:"CIF any seaport", shipMode:"cif", cifLabel:"kids slippers",
-    piSpec:"Kids indoor slippers / clogs · mint & sky blue · white strap · yellow bunny charm · 70,000 pairs · Take All (no split) · brand new"
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"kids Crocs",
+    piSpec:"Kids Crocs & fur clogs · character clogs, winter fur-lined clogs & EVA clogs · 70,000 pairs · Take All (no split) · brand new"
   };
   PRODS.push(KIDSSLIP);
   var KIDSSLIP_IDX = PRODS.length - 1;
@@ -5909,6 +5910,7 @@
     slipperorder:SLIPPERS_IDX, slidesorder:SLIPPERS_IDX,
     kidsslippers:KIDSSLIP_IDX, kidsslipper:KIDSSLIP_IDX, kidsslides:KIDSSLIP_IDX,
     kidsclogs:KIDSSLIP_IDX, kidsclog:KIDSSLIP_IDX, kidshouse:KIDSSLIP_IDX,
+    kidscrocs:KIDSSLIP_IDX, kidscrocsorder:KIDSSLIP_IDX, crocsclogs:KIDSSLIP_IDX,
     kidsslippersorder:KIDSSLIP_IDX, kidsslidesorder:KIDSSLIP_IDX,
     mega:MEGA_IDX, megaapparel:MEGA_IDX, apparel:MEGA_IDX, stocklot:MEGA_IDX,
     megaapparelorder:MEGA_IDX,
