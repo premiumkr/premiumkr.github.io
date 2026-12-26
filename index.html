@@ -3009,7 +3009,7 @@
   /* Asset cache-bust: when a photo's bytes are replaced under the same file name, bump its
      number here so phones load the new file straight away instead of the cached copy
      (2026-12-12 — Arc'teryx photo 5 label re-shot). */
-  var ASSET_V = {"d-arcteryx-05":2, "unified-glassware":2, "unified-general-merchandise":2, "unified-airpods":2, "unified-airpods-pro-2":2, "unified-kids-slippers":2, "unified-sneakers":3};
+  var ASSET_V = {"d-arcteryx-05":2, "unified-glassware":2, "unified-general-merchandise":2, "unified-airpods":2, "unified-airpods-pro-2":2, "unified-kids-slippers":2, "unified-sneakers":4};
   function assetURL(p, sfx){ var v = ASSET_V[p]; return v ? A + p + sfx + "?v=" + v : A + p + sfx; }
   /* Deep-link quantity: ?order=mega-apparel&q=100000 (or ?item=<id>&q=...) opens that
      item's calculator already set to the promised quantity, so the pinned promo's
