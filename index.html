@@ -1646,6 +1646,18 @@
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
     .new-flag{animation:none}
   }
+  /* 2026-12-27: new warehouse / container-loading photo gallery (39 real photos) */
+  .wh-new-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin:24px 0 10px}
+  .wh-new-head b{font-size:15.5px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+  .wh-new-head span{font-size:12px;color:var(--muted)}
+  .wh-new-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .wh-tile-g{aspect-ratio:4/3;height:auto}
+  .wh-tile-g .wh-zoom{width:26px;height:26px;top:8px;right:8px}
+  .wh-tile-g .wh-zoom svg{width:12px;height:12px}
+  .wh-tile-g .wh-cap{padding:10px 12px 11px}
+  .wh-tile-g .wh-cap b{font-size:12.5px;line-height:1.25}
+  .wh-tile-g .wh-cap span{display:none}
+  @media (max-width:900px){.wh-new-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wh-tile-g .wh-cap b{font-size:11.5px}.wh-tile-g .wh-zoom{width:22px;height:22px;top:6px;right:6px}}
 
   /* ---------- site family switch (2026-12-27): premiumkr.com · mobile.premiumkr.com · retail.premiumkr.com ---------- */
   .site-switch{background:#0c1f31;border-bottom:1px solid rgba(255,255,255,.10);color:#cfe0f0;font-size:12.5px;font-weight:700}
@@ -2152,6 +2164,248 @@
           <span class="shade"></span>
           <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
           <span class="wh-cap"><b>OOCL 40FT container truck</b><span>Haulage from the warehouse to the port</span></span>
+        </button>
+      </div>
+
+      <!-- 2026-12-27 (Mr worldwide): 39 new real photos — store display, warehouse bales/cartons & 40FT container loading -->
+      <div class="wh-new-head">
+        <b>New — store display, warehouse stock &amp; 40FT container loading</b>
+        <span>39 real photos · 27 December 2026 · tap any photo to enlarge</span>
+      </div>
+      <div class="wh-new-grid">
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-01.jpg" aria-label="View larger photo — Store display — apparel racks">
+          <img src="assets/d-mega-new-01-card.jpg" alt="Store display — apparel racks — Brand-new clothing &amp; bags on the shop floor · Seoul" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Store display — apparel racks</b><span>Brand-new clothing &amp; bags on the shop floor · Seoul</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-02.jpg" aria-label="View larger photo — Shop shelves — bags &amp; folded stock">
+          <img src="assets/d-mega-new-02-card.jpg" alt="Shop shelves — bags &amp; folded stock — Store display: handbags, backpacks &amp; folded apparel" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Shop shelves — bags &amp; folded stock</b><span>Store display: handbags, backpacks &amp; folded apparel</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-03.jpg" aria-label="View larger photo — Shop floor — racks &amp; shelves">
+          <img src="assets/d-mega-new-03-card.jpg" alt="Shop floor — racks &amp; shelves — Clothing racks, bags and shoes on display" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Shop floor — racks &amp; shelves</b><span>Clothing racks, bags and shoes on display</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-04.jpg" aria-label="View larger photo — 40FT container on the truck">
+          <img src="assets/d-mega-new-04-card.jpg" alt="40FT container on the truck — Sealed export container leaving the yard for the port" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>40FT container on the truck</b><span>Sealed export container leaving the yard for the port</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-05.jpg" aria-label="View larger photo — Container truck on the road">
+          <img src="assets/d-mega-new-05-card.jpg" alt="Container truck on the road — Export container heading out from the warehouse" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container truck on the road</b><span>Export container heading out from the warehouse</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-06.jpg" aria-label="View larger photo — Cartons stacked in the yard">
+          <img src="assets/d-mega-new-06-card.jpg" alt="Cartons stacked in the yard — Export cartons on pallets ready for loading" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Cartons stacked in the yard</b><span>Export cartons on pallets ready for loading</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-07.jpg" aria-label="View larger photo — Loading by hand at the container door">
+          <img src="assets/d-mega-new-07-card.jpg" alt="Loading by hand at the container door — Workers stacking export cartons inside the container" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Loading by hand at the container door</b><span>Workers stacking export cartons inside the container</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-08.jpg" aria-label="View larger photo — Container departure">
+          <img src="assets/d-mega-new-08-card.jpg" alt="Container departure — Export container truck outside the warehouse" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container departure</b><span>Export container truck outside the warehouse</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-09.jpg" aria-label="View larger photo — Loading cartons into the container">
+          <img src="assets/d-mega-new-09-card.jpg" alt="Loading cartons into the container — Workers handing cartons in at the container door" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Loading cartons into the container</b><span>Workers handing cartons in at the container door</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-10.jpg" aria-label="View larger photo — Stacking cartons inside the container">
+          <img src="assets/d-mega-new-10-card.jpg" alt="Stacking cartons inside the container — Worker building the wall of cartons, floor to roof" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Stacking cartons inside the container</b><span>Worker building the wall of cartons, floor to roof</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-11.jpg" aria-label="View larger photo — Filling the container interior">
+          <img src="assets/d-mega-new-11-card.jpg" alt="Filling the container interior — Two workers stacking cartons along the container wall" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Filling the container interior</b><span>Two workers stacking cartons along the container wall</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-12.jpg" aria-label="View larger photo — Container doors sealed">
+          <img src="assets/d-mega-new-12-card.jpg" alt="Container doors sealed — Export container closed and locked before departure" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container doors sealed</b><span>Export container closed and locked before departure</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-13.jpg" aria-label="View larger photo — Container loading — hand stacking">
+          <img src="assets/d-mega-new-13-card.jpg" alt="Container loading — hand stacking — Cartons passed from the truck to the container" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container loading — hand stacking</b><span>Cartons passed from the truck to the container</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-14.jpg" aria-label="View larger photo — Container wall in progress">
+          <img src="assets/d-mega-new-14-card.jpg" alt="Container wall in progress — Worker stacking export cartons inside the container" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container wall in progress</b><span>Worker stacking export cartons inside the container</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-15.jpg" aria-label="View larger photo — Loading the last rows">
+          <img src="assets/d-mega-new-15-card.jpg" alt="Loading the last rows — Cartons lifted and stacked to the roof" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Loading the last rows</b><span>Cartons lifted and stacked to the roof</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-16.jpg" aria-label="View larger photo — Container loading team">
+          <img src="assets/d-mega-new-16-card.jpg" alt="Container loading team — Worker inside the container stacking cartons" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container loading team</b><span>Worker inside the container stacking cartons</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-17.jpg" aria-label="View larger photo — Containers on the road">
+          <img src="assets/d-mega-new-17-card.jpg" alt="Containers on the road — Trucks leaving the warehouse with export containers" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Containers on the road</b><span>Trucks leaving the warehouse with export containers</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-18.jpg" aria-label="View larger photo — Container interior packed to the roof">
+          <img src="assets/d-mega-new-18-card.jpg" alt="Container interior packed to the roof — Brown export cartons stacked wall to wall" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container interior packed to the roof</b><span>Brown export cartons stacked wall to wall</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-19.jpg" aria-label="View larger photo — Container almost full">
+          <img src="assets/d-mega-new-19-card.jpg" alt="Container almost full — White &amp; brown export cartons stacked to the ceiling" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container almost full</b><span>White &amp; brown export cartons stacked to the ceiling</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-20.jpg" aria-label="View larger photo — Loaded container — rear view">
+          <img src="assets/d-mega-new-20-card.jpg" alt="Loaded container — rear view — Cartons strapped to the ceiling at the container door" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Loaded container — rear view</b><span>Cartons strapped to the ceiling at the container door</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-21.jpg" aria-label="View larger photo — Bulk bales — wrapped stock">
+          <img src="assets/d-mega-new-21-card.jpg" alt="Bulk bales — wrapped stock — Warehouse floor: poly-wrapped garment bales ready to ship" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Bulk bales — wrapped stock</b><span>Warehouse floor: poly-wrapped garment bales ready to ship</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-22.jpg" aria-label="View larger photo — Bales &amp; cartons in the container">
+          <img src="assets/d-mega-new-22-card.jpg" alt="Bales &amp; cartons in the container — Container loaded with bales and export cartons" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Bales &amp; cartons in the container</b><span>Container loaded with bales and export cartons</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-23.jpg" aria-label="View larger photo — Cartons &amp; bales on pallets">
+          <img src="assets/d-mega-new-23-card.jpg" alt="Cartons &amp; bales on pallets — Warehouse stock staged for export packing" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Cartons &amp; bales on pallets</b><span>Warehouse stock staged for export packing</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-24.jpg" aria-label="View larger photo — Cartons on pallets — warehouse rows">
+          <img src="assets/d-mega-new-24-card.jpg" alt="Cartons on pallets — warehouse rows — Export cartons lined up for container loading" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Cartons on pallets — warehouse rows</b><span>Export cartons lined up for container loading</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-25.jpg" aria-label="View larger photo — Cartons on pallet — stock floor">
+          <img src="assets/d-mega-new-25-card.jpg" alt="Cartons on pallet — stock floor — Packed export cartons inside the warehouse" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Cartons on pallet — stock floor</b><span>Packed export cartons inside the warehouse</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-26.jpg" aria-label="View larger photo — Cartons stacked along the wall">
+          <img src="assets/d-mega-new-26-card.jpg" alt="Cartons stacked along the wall — Warehouse stock — export cartons on pallets" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Cartons stacked along the wall</b><span>Warehouse stock — export cartons on pallets</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-27.jpg" aria-label="View larger photo — Three workers loading">
+          <img src="assets/d-mega-new-27-card.jpg" alt="Three workers loading — Cartons stacked into the container at the door" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Three workers loading</b><span>Cartons stacked into the container at the door</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-28.jpg" aria-label="View larger photo — Shop display — hanging shirts">
+          <img src="assets/d-mega-new-28-card.jpg" alt="Shop display — hanging shirts — Rows of brand-new shirts on the shop rails" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Shop display — hanging shirts</b><span>Rows of brand-new shirts on the shop rails</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-29.jpg" aria-label="View larger photo — Loading cartons at the dock">
+          <img src="assets/d-mega-new-29-card.jpg" alt="Loading cartons at the dock — Workers stacking export cartons at the container" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Loading cartons at the dock</b><span>Workers stacking export cartons at the container</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-30.jpg" aria-label="View larger photo — Store display — clothing racks">
+          <img src="assets/d-mega-new-30-card.jpg" alt="Store display — clothing racks — Colourful brand-new apparel on hangers" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Store display — clothing racks</b><span>Colourful brand-new apparel on hangers</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-31.jpg" aria-label="View larger photo — Container interior — cartons to the ceiling">
+          <img src="assets/d-mega-new-31-card.jpg" alt="Container interior — cartons to the ceiling — Export cartons stacked wall to wall" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container interior — cartons to the ceiling</b><span>Export cartons stacked wall to wall</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-32.jpg" aria-label="View larger photo — Loading at the container door">
+          <img src="assets/d-mega-new-32-card.jpg" alt="Loading at the container door — Carton passed into the container in the yard" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Loading at the container door</b><span>Carton passed into the container in the yard</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-33.jpg" aria-label="View larger photo — Stacking inside the container">
+          <img src="assets/d-mega-new-33-card.jpg" alt="Stacking inside the container — Worker arranging export cartons inside" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Stacking inside the container</b><span>Worker arranging export cartons inside</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-34.jpg" aria-label="View larger photo — Container loading — interior">
+          <img src="assets/d-mega-new-34-card.jpg" alt="Container loading — interior — Cartons stacked at the container wall" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container loading — interior</b><span>Cartons stacked at the container wall</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-35.jpg" aria-label="View larger photo — Warehouse panorama — cartons to the roof">
+          <img src="assets/d-mega-new-35-card.jpg" alt="Warehouse panorama — cartons to the roof — Export cartons stacked on pallets in the warehouse" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Warehouse panorama — cartons to the roof</b><span>Export cartons stacked on pallets in the warehouse</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-36.jpg" aria-label="View larger photo — Loading team at the door">
+          <img src="assets/d-mega-new-36-card.jpg" alt="Loading team at the door — Workers lifting cartons into the container" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Loading team at the door</b><span>Workers lifting cartons into the container</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-37.jpg" aria-label="View larger photo — Passing cartons into the container">
+          <img src="assets/d-mega-new-37-card.jpg" alt="Passing cartons into the container — Loading from the truck to the container" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Passing cartons into the container</b><span>Loading from the truck to the container</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-38.jpg" aria-label="View larger photo — Container interior — high stack">
+          <img src="assets/d-mega-new-38-card.jpg" alt="Container interior — high stack — Cartons stacked tall inside the container" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Container interior — high stack</b><span>Cartons stacked tall inside the container</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-39.jpg" aria-label="View larger photo — Poly-bale stock pile">
+          <img src="assets/d-mega-new-39-card.jpg" alt="Poly-bale stock pile — Wrapped garment bales stacked in the warehouse" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Poly-bale stock pile</b><span>Wrapped garment bales stacked in the warehouse</span></span>
         </button>
       </div>
 
@@ -3034,6 +3288,8 @@
       buyLink:"?order=mega-apparel&q=100000",
       poster:A+"poster-mega-apparel.jpg",
       photos:[
+        "d-mega-new-01","d-mega-new-02","d-mega-new-03","d-mega-new-04","d-mega-new-05","d-mega-new-06","d-mega-new-07","d-mega-new-08","d-mega-new-09","d-mega-new-10","d-mega-new-11","d-mega-new-12","d-mega-new-13","d-mega-new-14","d-mega-new-15","d-mega-new-16","d-mega-new-17","d-mega-new-18","d-mega-new-19","d-mega-new-20","d-mega-new-21","d-mega-new-22","d-mega-new-23","d-mega-new-24","d-mega-new-25","d-mega-new-26","d-mega-new-27","d-mega-new-28","d-mega-new-29","d-mega-new-30","d-mega-new-31","d-mega-new-32","d-mega-new-33","d-mega-new-34","d-mega-new-35","d-mega-new-36","d-mega-new-37","d-mega-new-38","d-mega-new-39",
+        
         "promo-sneakers/sneakers-01","promo-sneakers/sneakers-02","promo-sneakers/sneakers-03",
         "promo-sneakers/sneakers-04","promo-sneakers/sneakers-05",
         "man-shirts-01","man-shirts-02","man-shirts-03",
@@ -3824,7 +4080,7 @@
       calc:true, calcModel:27, pay:"sea", calcLabel:"🧮 Order &amp; Pay · General Merchandise",
       buyLink:"?order=general-merchandise",
       poster:assetURL("unified-general-merchandise",".jpg"),
-      photos:["d-sundries-01","d-sundries-02","d-sundries-03","d-sundries-04","d-sundries-05","d-sundries-06","d-sundries-07","d-sundries-08","d-sundries-09","d-sundries-10","d-sundries-11","d-sundries-12","d-sundries-13","d-sundries-14","d-sundries-15","d-sundries-16"],
+      photos:["d-sundries-01","d-sundries-02","d-sundries-03","d-sundries-04","d-sundries-05","d-sundries-06","d-sundries-07","d-sundries-08","d-sundries-09","d-sundries-10","d-sundries-11","d-sundries-12","d-sundries-13","d-sundries-14","d-sundries-15","d-sundries-16","d-mega-new-23","d-mega-new-24","d-mega-new-26","d-mega-new-06","d-mega-new-35","d-mega-new-25","d-mega-new-22","d-mega-new-19","d-mega-new-18","d-mega-new-31","d-mega-new-38","d-mega-new-34"],
       videos:[
         {src:A+"videos/vid-household-01.mp4", poster:A+"videos/vid-household-01-poster.jpg", cap:"Household stock wrapped and labelled in bales — packed for export loading"},
         {src:A+"videos/vid-household-02.mp4", poster:A+"videos/vid-household-02-poster.jpg", cap:"Cartons opened on our stock floor — kids' bags, flip-flops and household goods"},
