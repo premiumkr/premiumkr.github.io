@@ -3009,7 +3009,7 @@
   /* Asset cache-bust: when a photo's bytes are replaced under the same file name, bump its
      number here so phones load the new file straight away instead of the cached copy
      (2026-12-12 — Arc'teryx photo 5 label re-shot). */
-  var ASSET_V = {"d-arcteryx-05":2, "unified-glassware":2, "unified-general-merchandise":2, "unified-airpods":2, "unified-airpods-pro-2":2, "unified-kids-slippers":2, "unified-sneakers":4};
+  var ASSET_V = {"d-arcteryx-05":2, "unified-arcteryx":2, "unified-luxury-bags":2, "unified-brand-watches":2, "unified-glassware":2, "unified-general-merchandise":2, "unified-airpods":2, "unified-airpods-pro-2":2, "unified-kids-slippers":2, "unified-sneakers":4};
   function assetURL(p, sfx){ var v = ASSET_V[p]; return v ? A + p + sfx + "?v=" + v : A + p + sfx; }
   /* Deep-link quantity: ?order=mega-apparel&q=100000 (or ?item=<id>&q=...) opens that
      item's calculator already set to the promised quantity, so the pinned promo's
@@ -3597,26 +3597,26 @@
       cat:"Winter Down · Arc'teryx", cats:["brand"], isNew:true,
       title:"Arc'teryx Men's Macai Down Jacket — 100 pcs",
       badge:"MOQ 10 pcs",
-      price:"From USD 200", unit:"/ pc",
-      meta:"Men's Macai down jacket · black · GORE-TEX shell + down insulation · sizes L / XL · 100 pcs ready now (up to 500 pcs supply) · MOQ 10 pcs · 10+ USD 300 · 50+ USD 280 · 100+ USD 250 · 500+ USD 200 /pc · CIF any seaport",
+      price:"From USD 150", unit:"/ pc",
+      meta:"Men's Macai down jacket · black · GORE-TEX shell + down insulation · sizes L / XL · 100 pcs ready now (up to 500 pcs supply) · MOQ 10 pcs · 10+ USD 200 · 50+ USD 180 · 100+ USD 160 · 500+ USD 150 /pc · CIF any seaport",
       calc:true, calcModel:32, pay:"sea", calcLabel:"🧮 Order &amp; Pay · Arc'teryx",
       buyLink:"?order=arcteryx",
       poster:A+"unified-arcteryx.jpg",
       photos:["d-arcteryx-01","d-arcteryx-02","d-arcteryx-03","d-arcteryx-04","d-arcteryx-05","d-arcteryx-06","d-arcteryx-07","d-arcteryx-08","d-arcteryx-09","d-arcteryx-10","d-arcteryx-11","d-arcteryx-12"],
-      tierChart:[["10 pcs · MOQ","300","USD 3,000",0],["50 pcs","280","USD 14,000",0],["100 pcs","250","USD 25,000",0],["500 pcs · up to supply","200","USD 100,000",1]],
+      tierChart:[["10 pcs · MOQ","200","USD 2,000",0],["50 pcs","180","USD 9,000",0],["100 pcs","160","USD 16,000",0],["500 pcs · up to supply","150","USD 75,000",1]],
       specs:[
-        ["MOQ · unit price","10 pcs — USD 300 / pc · 10 pcs = USD 3,000"],
-        ["50 pcs","USD 280 / pc — 50 pcs = USD 14,000"],
-        ["100 pcs","USD 250 / pc — 100 pcs = USD 25,000"],
-        ["500 pcs","USD 200 / pc — 500 pcs = USD 100,000"],
-        ["Price tiers","10+ USD 300 · 50+ USD 280 · 100+ USD 250 · 500+ USD 200 /pc"],
+        ["MOQ · unit price","10 pcs — USD 200 / pc · 10 pcs = USD 2,000"],
+        ["50 pcs","USD 180 / pc — 50 pcs = USD 9,000"],
+        ["100 pcs","USD 160 / pc — 100 pcs = USD 16,000"],
+        ["500 pcs","USD 150 / pc — 500 pcs = USD 75,000"],
+        ["Price tiers","10+ USD 200 · 50+ USD 180 · 100+ USD 160 · 500+ USD 150 /pc"],
         ["Model","Arc'teryx Men's Macai Down Jacket · GORE-TEX shell + down insulation"],
         ["Colour","Black"],
         ["Sizes","L · XL (verified on the hangtags)"],
         ["Available stock","100 pcs ready now · up to 500 pcs supply"],
         ["Shipping","CIF any seaport"]
       ],
-      msg:"Hello, I am interested in the Arc'teryx Men's Macai down jacket (black, GORE-TEX shell + down insulation, sizes L / XL). Your price tiers: MOQ 10 pcs at USD 300/pc (10 pcs = USD 3,000), 50 pcs at USD 280/pc (50 pcs = USD 14,000), 100 pcs at USD 250/pc (100 pcs = USD 25,000), 500 pcs at USD 200/pc (500 pcs = USD 100,000), CIF any seaport. My quantity is: . Please confirm the size run and the shipment schedule to my port.",
+      msg:"Hello, I am interested in the Arc'teryx Men's Macai down jacket (black, GORE-TEX shell + down insulation, sizes L / XL). Your price tiers: MOQ 10 pcs at USD 200/pc (10 pcs = USD 2,000), 50 pcs at USD 180/pc (50 pcs = USD 9,000), 100 pcs at USD 160/pc (100 pcs = USD 16,000), 500 pcs at USD 150/pc (500 pcs = USD 75,000), CIF any seaport. My quantity is: . Please confirm the size run and the shipment schedule to my port.",
       note:"MOQ 10 pcs · 100 pcs ready now (up to 500 pcs supply) · sizes L / XL · CIF any seaport. Use the 🧮 Order &amp; Pay calculator for a live total, or issue a Proforma Invoice.",
       ask:"size run L / XL · quantity and tiers · loading photos · CIF shipping to your port"
     },
@@ -3625,37 +3625,36 @@
       id:"luxury-bags",
       cat:"Brand · Bags", cats:["brand"],
       title:"Brand Bags &amp; Wallets — Wholesale Stock",
-      badge:"MOQ 1 pc",
+      badge:"MOQ 5 pcs",
       price:"From USD 80", unit:"/ pc · 500 pcs",
-      meta:"MOQ 1 pc · 1 pc USD 350 · 5 pcs USD 200 · 10 pcs USD 180 · 50 pcs USD 130 · 100+ pcs USD 80 /pc · CIF any seaport",
+      meta:"MOQ 5 pcs · 5 pcs USD 180 · 10 pcs USD 150 · 50 pcs USD 110 · 100+ pcs USD 80 /pc · CIF any seaport",
       calc:true, calcModel:17, calcLabel:"🧮 Order &amp; Pay · Brand Bags",
       buyLink:"?order=luxury-bags",
       poster:A+"poster-luxury-bags.jpg",
       photos:["d-bag-01","d-bag-02","d-bag-03","d-bag-04","d-bag-05","d-bag-06","d-bag-07","d-bag-08","d-bag-09","d-bag-10","d-bag-11","d-bag-12","d-bag-13","d-bag-14","d-bag-15","d-bag-16","d-bag-17","d-bag-18","d-bag-19","d-bag-20","d-bag-21","d-bag-22","d-bag-23","d-bag-24","d-bag-25","d-bag-26","d-bag-27","d-bag-28","d-bag-29","d-bag-30","d-bag-31","d-bag-32","d-bag-33","d-bag-34","d-bag-35","d-bag-36","d-bag-37","d-bag-38","d-bag-39","d-bag-40","d-bag-41","d-bag-42","d-bag-43","d-bag-44","d-bag-45","d-bag-46","d-bag-47","d-bag-48","d-bag-49","d-bag-50","d-bag-51","d-bag-52","d-bag-53","d-bag-54","d-bag-55","d-bag-56","d-bag-57","d-bag-58","d-bag-59"],
       videos:[{src:A+"videos/vid-luxury-bags.mp4", poster:A+"videos/vid-luxury-bags-poster.jpg", cap:"Bag from the current stock — monogram canvas and leather trim"}],
       specs:[
-        ["MOQ · unit price","1 pc — USD 350 / pc"],
-        ["5 pcs","USD 200 / pc — 5 pcs = USD 1,000"],
-        ["10 pcs","USD 180 / pc — 10 pcs = USD 1,800"],
-        ["50 pcs","USD 130 / pc — 50 pcs = USD 6,500"],
+        ["MOQ · unit price","5 pcs — USD 180 / pc · 5 pcs = USD 900"],
+        ["10 pcs","USD 150 / pc — 10 pcs = USD 1,500"],
+        ["50 pcs","USD 110 / pc — 50 pcs = USD 5,500"],
         ["100+ pcs","USD 80 / pc — 100 pcs = USD 8,000"],
-        ["Price tiers","1 pc USD 350 · 5 pcs USD 200 · 10 pcs USD 180 · 50 pcs USD 130 · 100+ pcs USD 80 /pc"],
+        ["Price tiers","5 pcs USD 180 · 10 pcs USD 150 · 50 pcs USD 110 · 100+ pcs USD 80 /pc"],
         ["Available stock","500 pcs"],
         ["Range","Bags &amp; wallets — current stock, 59 studio photos"],
         ["Shipping","CIF any seaport — ocean freight to your nearest port"],
         ["Condition","Brand new"]
       ],
-      msg:"Hello, I am interested in your brand bag and wallet wholesale stock (500 pcs available, CIF any seaport). Your price tiers: 1 pc at USD 350/pc, 5 pcs at USD 200/pc (5 pcs = USD 1,000), 10 pcs at USD 180/pc (10 pcs = USD 1,800), 50 pcs at USD 130/pc (50 pcs = USD 6,500), 100+ pcs at USD 80/pc (100 pcs = USD 8,000). My quantity is: . Please confirm the available models and the delivery time to my country.",
-      note:"MOQ 1 pc · 500 pcs available · CIF any seaport. 1 pc USD 350 · 5 pcs USD 200 · 10 pcs USD 180 · 50 pcs USD 130 · 100+ pcs USD 80 /pc. Use the 🧮 Order &amp; Pay calculator for a live total."
+      msg:"Hello, I am interested in your brand bag and wallet wholesale stock (MOQ 5 pcs, 500 pcs available, CIF any seaport). Your price tiers: 5 pcs at USD 180/pc (5 pcs = USD 900), 10 pcs at USD 150/pc (10 pcs = USD 1,500), 50 pcs at USD 110/pc (50 pcs = USD 5,500), 100+ pcs at USD 80/pc (100 pcs = USD 8,000). My quantity is: . Please confirm the available models and the delivery time to my country.",
+      note:"MOQ 5 pcs · 500 pcs available · CIF any seaport. 5 pcs USD 180 · 10 pcs USD 150 · 50 pcs USD 110 · 100+ pcs USD 80 /pc. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
       id:"brand-watches",
       cat:"Brand · Watches", cats:["brand"],
       title:"Brand Watches — Automatic, Boxed with Papers",
-      badge:"MOQ 1 pc",
+      badge:"MOQ 3 pcs",
       price:"From USD 130", unit:"/ pc · 100+ pcs",
-      meta:"MOQ 1 pc · 1 pc USD 280 · 3 pcs USD 240 · 5 pcs USD 220 · 10+ pcs USD 170 · 50 pcs USD 150 · 100+ pcs USD 130 /pc · International shipping included",
+      meta:"MOQ 3 pcs · 3 pcs USD 240 · 5 pcs USD 220 · 10+ pcs USD 170 · 50 pcs USD 150 · 100+ pcs USD 130 /pc · International shipping included",
       calc:true, calcModel:18, calcLabel:"🧮 Order &amp; Pay · Brand Watches",
       buyLink:"?order=brand-watches",
       poster:A+"d-watch-br-01.jpg",
@@ -3672,9 +3671,7 @@
         {src:A+"videos/vid-watches-09.mp4", poster:A+"videos/vid-watches-09-poster.jpg", cap:"Travel case opened on the watch tray — one model lifted out of the set"}
       ],
       specs:[
-        ["MOQ · unit price","1 pc — USD 280 / pc"],
-        ["2 pcs","USD 250 / pc — 2 pcs = USD 500"],
-        ["3 pcs","USD 240 / pc — 3 pcs = USD 720"],
+        ["MOQ · unit price","3 pcs — USD 240 / pc · 3 pcs = USD 720"],
         ["4 pcs","USD 230 / pc — 4 pcs = USD 920"],
         ["5 pcs","USD 220 / pc — 5 pcs = USD 1,100"],
         ["6 pcs","USD 210 / pc — 6 pcs = USD 1,260"],
@@ -3684,13 +3681,13 @@
         ["10+ pcs","USD 170 / pc — 10 pcs = USD 1,700"],
         ["50 pcs","USD 150 / pc — 50 pcs = USD 7,500"],
         ["100+ pcs","USD 130 / pc — 100 pcs = USD 13,000"],
-        ["Price tiers","1 pc USD 280 · 2 pcs USD 250 · 3 pcs USD 240 · 4 pcs USD 230 · 5 pcs USD 220 · 6 pcs USD 210 · 7 pcs USD 200 · 8 pcs USD 190 · 9 pcs USD 180 · 10+ pcs USD 170 · 50 pcs USD 150 · 100+ pcs USD 130 /pc"],
+        ["Price tiers","3 pcs USD 240 · 4 pcs USD 230 · 5 pcs USD 220 · 6 pcs USD 210 · 7 pcs USD 200 · 8 pcs USD 190 · 9 pcs USD 180 · 10+ pcs USD 170 · 50 pcs USD 150 · 100+ pcs USD 130 /pc"],
         ["Range","Automatic sport &amp; dress watches · boxed with papers"],
         ["Shipping","International shipping included"],
         ["Condition","Brand new · ready stock"]
       ],
-      msg:"Hello, I am interested in the brand watches (automatic, boxed with papers, ready stock). Your price tiers: 1 pc at USD 280/pc, 2 pcs at USD 250/pc (2 pcs = USD 500), 3 pcs at USD 240/pc (3 pcs = USD 720), 5 pcs at USD 220/pc (5 pcs = USD 1,100), 10+ pcs at USD 170/pc (10 pcs = USD 1,700), 50 pcs at USD 150/pc (50 pcs = USD 7,500) and 100+ pcs at USD 130/pc (100 pcs = USD 13,000) — international shipping included. My quantity is: . Please send the current model list, photos and the delivery time to my country.",
-      note:"MOQ 1 pc · International shipping included. The unit price drops with every piece: 1 pc USD 280 → 10+ pcs USD 170 → 50 pcs USD 150 → 100+ pcs USD 130. Use the 🧮 Order &amp; Pay calculator for a live total."
+      msg:"Hello, I am interested in the brand watches (automatic, boxed with papers, ready stock). Your price tiers: 3 pcs at USD 240/pc (3 pcs = USD 720), 5 pcs at USD 220/pc (5 pcs = USD 1,100), 10+ pcs at USD 170/pc (10 pcs = USD 1,700), 50 pcs at USD 150/pc (50 pcs = USD 7,500) and 100+ pcs at USD 130/pc (100 pcs = USD 13,000) — international shipping included. My quantity is: . Please send the current model list, photos and the delivery time to my country.",
+      note:"MOQ 3 pcs · International shipping included. The unit price drops with every piece: 3 pcs USD 240 → 10+ pcs USD 170 → 50 pcs USD 150 → 100+ pcs USD 130. Use the 🧮 Order &amp; Pay calculator for a live total."
     },
 
     {
@@ -4928,12 +4925,12 @@
   var BAGS = {
     kind:"bags",
     name:"Brand Bags & Wallets",
-    sub:"Brand new · bags & wallets · MOQ 1 pc · 500 pcs available · CIF any seaport",
-    moq:1, max:500, step:1,
+    sub:"Brand new · bags & wallets · MOQ 5 pcs · 500 pcs available · CIF any seaport",
+    moq:5, max:500, step:1,
     unit:"pc", unitShort:"pcs",
-    quick:[1,5,10,50,100],
-    tiers:[{min:1,p:350},{min:5,p:200},{min:10,p:180},{min:50,p:130},{min:100,p:80}],
-    ladder:"1 pc USD 350 · 5 pcs USD 200 · 10 pcs USD 180 · 50 pcs USD 130 · 100+ USD 80 /pc",
+    quick:[5,10,50,100],
+    tiers:[{min:5,p:180},{min:10,p:150},{min:50,p:110},{min:100,p:80}],
+    ladder:"5 pcs USD 180 · 10 pcs USD 150 · 50 pcs USD 110 · 100+ USD 80 /pc",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"brand bags"
   };
   PRODS.push(BAGS);
@@ -4941,12 +4938,12 @@
   var WATCHES = {
     kind:"watches",
     name:"Brand Watches",
-    sub:"Automatic · boxed with papers · brand new · MOQ 1 pc · international shipping included",
-    moq:1, max:500, step:1,
+    sub:"Automatic · boxed with papers · brand new · MOQ 3 pcs · international shipping included",
+    moq:3, max:500, step:1,
     unit:"pc", unitShort:"pcs",
-    quick:[1,3,5,10,50,100],
-    tiers:[{min:1,p:280},{min:2,p:250},{min:3,p:240},{min:4,p:230},{min:5,p:220},{min:6,p:210},{min:7,p:200},{min:8,p:190},{min:9,p:180},{min:10,p:170},{min:50,p:150},{min:100,p:130}],
-    ladder:"1 pc USD 280 · 2 pcs USD 250 · 3 pcs USD 240 · 4 pcs USD 230 · 5 pcs USD 220 · 6 pcs USD 210 · 7 pcs USD 200 · 8 pcs USD 190 · 9 pcs USD 180 · 10+ pcs USD 170 · 50 pcs USD 150 · 100+ pcs USD 130 /pc",
+    quick:[3,5,10,50,100],
+    tiers:[{min:3,p:240},{min:4,p:230},{min:5,p:220},{min:6,p:210},{min:7,p:200},{min:8,p:190},{min:9,p:180},{min:10,p:170},{min:50,p:150},{min:100,p:130}],
+    ladder:"3 pcs USD 240 · 4 pcs USD 230 · 5 pcs USD 220 · 6 pcs USD 210 · 7 pcs USD 200 · 8 pcs USD 190 · 9 pcs USD 180 · 10+ pcs USD 170 · 50 pcs USD 150 · 100+ pcs USD 130 /pc",
     ship:"International shipping included", shipMode:"intl", cifLabel:"watches"
   };
   PRODS.push(WATCHES);
@@ -5151,9 +5148,9 @@
     moq:10, max:500, step:10,
     unit:"pc", unitShort:"pcs",
     quick:[10,50,100,500],
-    quickLabels:["10 pcs (MOQ) · $300/pc","50 pcs · $280/pc","100 pcs · $250/pc","500 pcs · $200/pc"],
-    tiers:[{min:10,p:300},{min:50,p:280},{min:100,p:250},{min:500,p:200}],
-    ladder:"10 pcs (MOQ) USD 300 · 50 pcs USD 280 · 100 pcs USD 250 · 500 pcs USD 200 /pc · CIF any seaport",
+    quickLabels:["10 pcs (MOQ) · $200/pc","50 pcs · $180/pc","100 pcs · $160/pc","500 pcs · $150/pc"],
+    tiers:[{min:10,p:200},{min:50,p:180},{min:100,p:160},{min:500,p:150}],
+    ladder:"10 pcs (MOQ) USD 200 · 50 pcs USD 180 · 100 pcs USD 160 · 500 pcs USD 150 /pc · CIF any seaport",
     ship:"CIF any seaport", shipMode:"cif", cifLabel:"Arc'teryx",
     piSpec:"Arc'teryx Men's Macai Down Jacket · black · GORE-TEX shell + down insulation · men's L / XL · 100 pcs ready (up to 500 pcs supply) · CIF any seaport"
   };
