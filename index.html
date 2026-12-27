@@ -1658,6 +1658,13 @@
   .wh-tile-g .wh-cap b{font-size:12.5px;line-height:1.25}
   .wh-tile-g .wh-cap span{display:none}
   @media (max-width:900px){.wh-new-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wh-tile-g .wh-cap b{font-size:11.5px}.wh-tile-g .wh-zoom{width:22px;height:22px;top:6px;right:6px}}
+  /* 2026-12-27: shareable /warehouse/ gallery page link (photos + videos) */
+  .wh-sharebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+  .wh-share-open,.wh-share-copy{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.01em;text-decoration:none;cursor:pointer;border:1px solid #cbd7e4;background:#fff;color:#123049;box-shadow:0 6px 14px rgba(10,24,38,.06);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .wh-share-open:hover,.wh-share-copy:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(10,24,38,.12)}
+  .wh-share-open{background:linear-gradient(180deg,#123049,#0a1826);border-color:#0a1826;color:#f6d79b}
+  .wh-share-copy.is-copied{background:#0d6b3f;border-color:#0d6b3f;color:#fff}
+  .wh-share-copy.is-failed{background:#fdecec;border-color:#e7b3b3;color:#8a1f1f}
 
   /* ---------- site family switch (2026-12-27): premiumkr.com · mobile.premiumkr.com · retail.premiumkr.com ---------- */
   .site-switch{background:#0c1f31;border-bottom:1px solid rgba(255,255,255,.10);color:#cfe0f0;font-size:12.5px;font-weight:700}
@@ -1981,7 +1988,7 @@
 
         <div class="promo-vids">
           <div class="pv-head">
-            <b>Real Warehouse, Packing &amp; Container Loading Videos (9)</b>
+            <b>Real Warehouse, Packing &amp; Container Loading Videos (12)</b>
             <span>Filmed at our Korea warehouse — tap any clip to play</span>
           </div>
           <div class="pv-grid">
@@ -2039,8 +2046,27 @@
               </video>
               <figcaption>Carton stacks at the dock — packed and waiting for the container</figcaption>
             </figure>
+            <!-- 2026-12-27 (Mr worldwide): 3 more real stock-room clips -->
+            <figure class="vid">
+              <video controls playsinline preload="metadata" width="960" height="540" poster="assets/videos/vid-warehouse-rackroom-poster.jpg" aria-label="Stock room — apparel racks in plastic covers and export cartons">
+                <source src="assets/videos/vid-warehouse-rackroom.mp4" type="video/mp4">
+              </video>
+              <figcaption>Stock room — apparel racks in plastic covers &amp; export cartons</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline preload="metadata" width="960" height="540" poster="assets/videos/vid-warehouse-stockroom-poster.jpg" aria-label="Stock room walkthrough — shelves of folded apparel and hanging racks">
+                <source src="assets/videos/vid-warehouse-stockroom.mp4" type="video/mp4">
+              </video>
+              <figcaption>Stock room walkthrough — shelves of folded apparel &amp; hanging racks</figcaption>
+            </figure>
+            <figure class="vid">
+              <video controls playsinline preload="metadata" width="960" height="540" poster="assets/videos/vid-warehouse-shelves-poster.jpg" aria-label="Folded shirts on the stock shelves — colour-sorted tees and baskets">
+                <source src="assets/videos/vid-warehouse-shelves.mp4" type="video/mp4">
+              </video>
+              <figcaption>Folded shirts on the stock shelves — colour-sorted tees &amp; baskets</figcaption>
+            </figure>
           </div>
-          <p class="pv-note">Nine silent clips from the same stock the 40FT HC is loaded from — sorting, packing and container loading. No music, no captions: what the warehouse looked like on the day.</p>
+          <p class="pv-note">Twelve real clips from the same stock the 40FT HC is loaded from — stock rooms, sorting, packing and container loading. No music, no captions: what the warehouse looked like on the day.</p>
         </div>
 
         <!-- new-stock & clearance alert signup (2026-12-13): a buyer who watches the clips but is not ready for a container leaves an email -->
@@ -2117,6 +2143,11 @@
 
   <section class="section wh-sec" id="warehouse">
     <div class="wrap">
+      <!-- 2026-12-27: shareable /warehouse/ gallery page link (photos + videos) -->
+      <div class="wh-sharebar">
+        <a class="wh-share-open" id="wh-share-open" href="https://premiumkr.com/warehouse/" target="_blank" rel="noopener">🏭 Open Shareable Gallery Page →</a>
+        <button class="wh-share-copy" id="wh-share-copy" type="button" data-url="https://premiumkr.com/warehouse/">🔗 Copy Warehouse Gallery Link</button>
+      </div>
       <div class="wh-head">
         <div class="sec-head">
           <span class="eyebrow">Warehouse &amp; global shipping</span>
@@ -2170,7 +2201,7 @@
       <!-- 2026-12-27 (Mr worldwide): 39 new real photos — store display, warehouse bales/cartons & 40FT container loading -->
       <div class="wh-new-head">
         <b>New — store display, warehouse stock &amp; 40FT container loading</b>
-        <span>39 real photos · 27 December 2026 · tap any photo to enlarge</span>
+        <span>44 real photos · 27 December 2026 · tap any photo to enlarge</span>
       </div>
       <div class="wh-new-grid">
         <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-01.jpg" aria-label="View larger photo — Store display — apparel racks">
@@ -2407,10 +2438,41 @@
           <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
           <span class="wh-cap"><b>Poly-bale stock pile</b><span>Wrapped garment bales stacked in the warehouse</span></span>
         </button>
+        <!-- 2026-12-27 (Mr worldwide): 5 more real stock-room / warehouse photos (d-mega-new-40..44; duplicate excluded) -->
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-40.jpg" aria-label="View larger photo — Stock room — apparel rails &amp; cartons">
+          <img src="assets/d-mega-new-40-card.jpg" alt="Stock room — apparel rails &amp; cartons — Brand-new shirts and knitwear on rails, export cartons stacked behind" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Stock room — apparel rails &amp; cartons</b><span>Brand-new shirts and knitwear on rails, export cartons stacked behind</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-41.jpg" aria-label="View larger photo — Warehouse aisle — stacked shipping cartons">
+          <img src="assets/d-mega-new-41-card.jpg" alt="Warehouse aisle — stacked shipping cartons — Export cartons and boxed stock stacked along the warehouse aisle" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Warehouse aisle — stacked shipping cartons</b><span>Export cartons and boxed stock stacked along the warehouse aisle</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-42.jpg" aria-label="View larger photo — Palletized stock — warehouse aisle">
+          <img src="assets/d-mega-new-42-card.jpg" alt="Palletized stock — warehouse aisle — Pallets of wrapped export cartons down the warehouse aisle" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Palletized stock — warehouse aisle</b><span>Pallets of wrapped export cartons down the warehouse aisle</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-43.jpg" aria-label="View larger photo — Palletized cartons — warehouse floor">
+          <img src="assets/d-mega-new-43-card.jpg" alt="Palletized cartons — warehouse floor — Stretch-wrapped cartons on pallets ready for container loading" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Palletized cartons — warehouse floor</b><span>Stretch-wrapped cartons on pallets ready for container loading</span></span>
+        </button>
+        <button class="wh-tile wh-tile-g" type="button" data-full="assets/d-mega-new-44.jpg" aria-label="View larger photo — Stock racks — coats &amp; jackets">
+          <img src="assets/d-mega-new-44-card.jpg" alt="Stock racks — coats &amp; jackets — Brand-new coats and jackets in protective covers on stock rails" width="900" height="675" loading="lazy" decoding="async">
+          <span class="shade"></span>
+          <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+          <span class="wh-cap"><b>Stock racks — coats &amp; jackets</b><span>Brand-new coats and jackets in protective covers on stock rails</span></span>
+        </button>
       </div>
 
       <div class="wh-vids">
-        <div class="vids-head"><b>Warehouse &amp; loading video</b><span>Filmed at our Korea warehouse</span></div>
+        <div class="vids-head"><b>Warehouse &amp; loading videos (5)</b><span>Filmed at our Korea warehouse</span></div>
         <div class="vids-grid two">
           <figure class="vid">
             <video controls playsinline preload="metadata" poster="assets/videos/vid-warehouse-loading-poster.jpg" aria-label="40FT container loading at our Korea warehouse">
@@ -2425,6 +2487,28 @@
               Your browser does not support the video tag.
             </video>
             <figcaption>Apparel stock racks — colour-sorted stock on the warehouse floor</figcaption>
+          </figure>
+          <!-- 2026-12-27 (Mr worldwide): 3 more real stock-room clips -->
+          <figure class="vid">
+            <video controls playsinline preload="metadata" poster="assets/videos/vid-warehouse-rackroom-poster.jpg" aria-label="Stock room — apparel racks in plastic covers and export cartons">
+              <source src="assets/videos/vid-warehouse-rackroom.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Stock room — apparel racks in plastic covers &amp; export cartons</figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" poster="assets/videos/vid-warehouse-stockroom-poster.jpg" aria-label="Stock room walkthrough — shelves of folded apparel and hanging racks">
+              <source src="assets/videos/vid-warehouse-stockroom.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Stock room walkthrough — shelves of folded apparel &amp; hanging racks</figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" poster="assets/videos/vid-warehouse-shelves-poster.jpg" aria-label="Folded shirts on the stock shelves — colour-sorted tees and baskets">
+              <source src="assets/videos/vid-warehouse-shelves.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Folded shirts on the stock shelves — colour-sorted tees &amp; baskets</figcaption>
           </figure>
         </div>
       </div>
@@ -3289,6 +3373,7 @@
       poster:A+"poster-mega-apparel.jpg",
       photos:[
         "d-mega-new-01","d-mega-new-02","d-mega-new-03","d-mega-new-04","d-mega-new-05","d-mega-new-06","d-mega-new-07","d-mega-new-08","d-mega-new-09","d-mega-new-10","d-mega-new-11","d-mega-new-12","d-mega-new-13","d-mega-new-14","d-mega-new-15","d-mega-new-16","d-mega-new-17","d-mega-new-18","d-mega-new-19","d-mega-new-20","d-mega-new-21","d-mega-new-22","d-mega-new-23","d-mega-new-24","d-mega-new-25","d-mega-new-26","d-mega-new-27","d-mega-new-28","d-mega-new-29","d-mega-new-30","d-mega-new-31","d-mega-new-32","d-mega-new-33","d-mega-new-34","d-mega-new-35","d-mega-new-36","d-mega-new-37","d-mega-new-38","d-mega-new-39",
+        "d-mega-new-40","d-mega-new-41","d-mega-new-42","d-mega-new-43","d-mega-new-44",
         
         "promo-sneakers/sneakers-01","promo-sneakers/sneakers-02","promo-sneakers/sneakers-03",
         "promo-sneakers/sneakers-04","promo-sneakers/sneakers-05",
@@ -3318,7 +3403,11 @@
         {src:A+"videos/promo-video-06.mp4", poster:A+"videos/promo-video-06-poster.jpg", muted:true, cap:"40FT HC fully loaded and sealed — cartons floor to ceiling"},
         {src:A+"videos/promo-video-07.mp4", poster:A+"videos/promo-video-07-poster.jpg", muted:true, cap:"Stock room — folded and wrapped apparel on the racks"},
         {src:A+"videos/promo-video-08.mp4", poster:A+"videos/promo-video-08-poster.jpg", muted:true, cap:"Sales floor — brand-new men's and women's apparel on the racks"},
-        {src:A+"videos/promo-video-09.mp4", poster:A+"videos/promo-video-09-poster.jpg", muted:true, cap:"Carton stacks at the dock — packed and waiting for the container"}
+        {src:A+"videos/promo-video-09.mp4", poster:A+"videos/promo-video-09-poster.jpg", muted:true, cap:"Carton stacks at the dock — packed and waiting for the container"},
+        // 2026-12-27 (Mr worldwide): 3 more real stock-room clips
+        {src:A+"videos/vid-warehouse-rackroom.mp4", poster:A+"videos/vid-warehouse-rackroom-poster.jpg", cap:"Stock room — apparel racks in plastic covers &amp; export cartons"},
+        {src:A+"videos/vid-warehouse-stockroom.mp4", poster:A+"videos/vid-warehouse-stockroom-poster.jpg", cap:"Stock room walkthrough — shelves of folded apparel &amp; hanging racks"},
+        {src:A+"videos/vid-warehouse-shelves.mp4", poster:A+"videos/vid-warehouse-shelves-poster.jpg", cap:"Folded shirts on the stock shelves — colour-sorted tees &amp; baskets"}
       ],
       specs:[
         ["1,000 pcs (MOQ)","USD 1.50 / pc — USD 1,500 total"],
@@ -4613,6 +4702,27 @@
     if(el) el.href = wa(generic);
   });
   document.getElementById("m-ch").href = CHANNEL;
+
+  /* 2026-12-27: shareable /warehouse/ gallery page link */
+  (function(){
+    var wc = document.getElementById("wh-share-copy");
+    if(!wc) return;
+    var wurl = wc.getAttribute("data-url") || "https://premiumkr.com/warehouse/";
+    wc.addEventListener("click", function(){
+      if(!wc.getAttribute("data-label")) wc.setAttribute("data-label", wc.innerHTML);
+      var label = wc.getAttribute("data-label");
+      function done(ok){
+        wc.classList.toggle("is-copied", ok);
+        wc.classList.toggle("is-failed", !ok);
+        wc.innerHTML = ok ? "✅ Copied! premiumkr.com/warehouse/" : "⚠️ Copy blocked — " + wurl;
+        clearTimeout(wc._t);
+        wc._t = setTimeout(function(){ wc.innerHTML = label; wc.classList.remove("is-copied", "is-failed"); }, 2600);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(wurl).then(function(){ done(true); }, function(){ done(copyViaTextarea(wurl)); });
+      } else { done(copyViaTextarea(wurl)); }
+    });
+  })();
 
   /* ---------- warehouse & shipping photo lightbox ---------- */
   var whTiles = [].slice.call(document.querySelectorAll(".wh-tile"));
