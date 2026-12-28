@@ -3960,6 +3960,35 @@
     },
 
     {
+      id:"casio-watches",
+      cat:"Casio-Style · Assorted Watches", cats:["brand"], isNew:true,
+      title:"Casio-Style Assorted Watches — 1,000 pcs",
+      badge:"MOQ 100 pcs",
+      price:"From USD 12", unit:"/ pc · 1,000 pcs",
+      meta:"Mixed Casio-style watches · assorted random mix (no cherry-picking) · 1,000 pcs in stock · MOQ 100 pcs · 100 pcs USD 18 · 500 pcs USD 15 · 1,000 pcs USD 12 /pc · CIF any seaport",
+      calc:true, calcModel:35, calcLabel:"🧮 Order &amp; Pay · Casio-Style Watches",
+      buyLink:"?order=casio-watches",
+      poster:A+"unified-casio-watches.jpg",
+      photos:["casio-watches-01","casio-watches-02","casio-watches-03","casio-watches-04","casio-watches-05","casio-watches-06","casio-watches-07","casio-watches-08","casio-watches-09","casio-watches-10","casio-watches-11","casio-watches-12","casio-watches-13","casio-watches-14","casio-watches-15","casio-watches-16","casio-watches-17","casio-watches-18","casio-watches-19","casio-watches-20","casio-watches-21","casio-watches-22","casio-watches-23","casio-watches-24","casio-watches-25","casio-watches-26","casio-watches-27","casio-watches-28","casio-watches-29","casio-watches-30"],
+      tierChart:[["100 pcs · MOQ","18","USD 1,800",0],["500 pcs","15","USD 7,500",0],["1,000 pcs · Buy All","12","USD 12,000",1]],
+      specs:[
+        ["MOQ · unit price","100 pcs — USD 18 / pc · 100 pcs = USD 1,800"],
+        ["500 pcs","USD 15 / pc — 500 pcs = USD 7,500"],
+        ["1,000 pcs (buy all)","USD 12 / pc — 1,000 pcs = USD 12,000"],
+        ["Price tiers","100 pcs USD 18 · 500 pcs USD 15 · 1,000 pcs USD 12 /pc"],
+        ["Available stock","1,000 pcs"],
+        ["Range","Mixed Casio-style watches — digital &amp; analog, men's &amp; women's"],
+        ["Mix","Assorted random mix of brands and models — no cherry-picking"],
+        ["Condition","Brand new"],
+        ["Shipping","CIF any seaport"],
+        ["Payment","T/T"]
+      ],
+      msg:"Hello, I am interested in the Casio-Style Assorted Watches (mixed Casio-style watches, assorted random mix, no cherry-picking, 1,000 pcs in stock, brand new, CIF any seaport). Your price tiers: MOQ 100 pcs at USD 18/pc (100 pcs = USD 1,800), 500 pcs at USD 15/pc (500 pcs = USD 7,500) and 1,000 pcs (buy all) at USD 12/pc (1,000 pcs = USD 12,000). My quantity is: . Please send the current stock photos and confirm the delivery time to my port.",
+      note:"MOQ 100 pcs · 1,000 pcs in stock · CIF any seaport · T/T. 100 pcs USD 18 · 500 pcs USD 15 · 1,000 pcs USD 12 /pc. Assorted random mix — no cherry-picking. Use the 🧮 Order &amp; Pay calculator for a live total.",
+      ask:"mix breakdown · quantity and tiers · stock photos · CIF shipping to your port"
+    },
+
+    {
       id:"denim",
       cat:"Jean · Stocklot", cats:["nonbrand"],
       title:"Denim Jeans Stocklot — Brand New",
@@ -5399,6 +5428,21 @@
   };
   PRODS.push(KIDSSLIP);
   var KIDSSLIP_IDX = PRODS.length - 1;
+  var CASIOWATCH = {
+    kind:"casiowatches",
+    name:"Casio-Style Assorted Watches",
+    sub:"Mixed Casio-style watches · assorted random mix (no cherry-picking) · 1,000 pcs in stock · MOQ 100 pcs · CIF any seaport",
+    moq:100, max:1000, step:100,
+    unit:"pc", unitShort:"pcs",
+    quick:[100, 500, 1000],
+    quickLabels:["100 pcs (MOQ) · $18/pc · USD 1,800", "500 pcs · $15/pc · USD 7,500", "1,000 pcs (Buy All) · $12/pc · USD 12,000"],
+    tiers:[{min:100,p:18}, {min:500,p:15}, {min:1000,p:12}],
+    ladder:"100 pcs (MOQ) USD 18 · 500 pcs USD 15 · 1,000 pcs (Buy All) USD 12 /pc · CIF any seaport",
+    ship:"CIF any seaport", shipMode:"cif", cifLabel:"Casio-style watches",
+    piSpec:"Casio-Style Assorted Watches · mixed Casio-style watches · assorted random mix (no cherry-picking) · 1,000 pcs · brand new · CIF any seaport"
+  };
+  PRODS.push(CASIOWATCH);
+  var CASIOWATCH_IDX = PRODS.length - 1;
   var BANK_TEXT = "HANA BANK — Mokdong Nam Branch\nAccount Name: KY INTERNATIONAL\nAccount Number: 245-910002-44138\nSWIFT Code: KOEXKRSE\nBank Address: 381 Mokdongsero, Yangcheon-gu, Seoul, Republic of Korea\nBank Tel: +82 2 2648 0235";
   var QTY = {};
   var lastOrder = {total:0, lines:[], count:0};
@@ -5502,7 +5546,7 @@
       + '</div>';
   }
 
-  var SITE_PRODS = [5,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34];   /* 2026-12-27 split: electronics are on mobile.premiumkr.com */
+  var SITE_PRODS = [5,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35];   /* 2026-12-27 split: electronics are on mobile.premiumkr.com */
   rowsEl.innerHTML = PRODS.map(function(p, i){ return rowHtml(p, i); }).join("");
 
   var rowEls = [].slice.call(rowsEl.querySelectorAll(".prow"));
