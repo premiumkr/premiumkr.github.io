@@ -1084,7 +1084,7 @@
   }
 
   /* ---------- unified search ---------- */
-  var DIV_BADGE = { mobile:'Mobile', watch:'Watches', jumper:'Jumpers', shoes:'Shoes', luxury:'Luxury', apparel:'Apparel', general:'General' };
+  var DIV_BADGE = { mobile:'Mobile', watch:'Watches', jumper:'Jumpers', shoes:'Shoes', luxury:'Luxury', apparel:'Apparel', general:'General', cosmetic:'Cosmetics' };
   var DIV_TERMS = {
     mobile: 'mobile electronics phone phones smartphone smartphones devices gadgets',
     watch: 'watches watch timepiece timepieces wristwatch wristwatches',
@@ -1092,7 +1092,8 @@
     shoes: 'shoes shoe sneakers sneaker footwear trainers kicks',
     luxury: 'luxury bags bag handbag handbags designer accessories',
     apparel: 'apparel clothing clothes garments outfits jersey jerseys hoodie hoodies',
-    general: 'general trading stocklot stocklots container containers bulk wholesale liquidated'
+    general: 'general trading stocklot stocklots container containers bulk wholesale liquidated',
+    cosmetic: 'cosmetic cosmetics skincare kbeauty beauty serum ampoule ampoules cream toner pad sunscreen cleansing mask sheetmask cushion makeup lip hair body'
   };
   var ITEMS = [], LOADED = false;
   var RESULTS_LIMIT = 48, CURRENT = [], CUR_Q = '';
@@ -1125,7 +1126,7 @@
       hintEl.textContent = 'Loading live stock index…';
       return;
     }
-    hintEl.innerHTML = 'Unified search across 7 specialist divisions &middot; <b>' + ITEMS.length.toLocaleString('en-US') + '</b> live offers';
+    hintEl.innerHTML = 'Unified search across 8 specialist divisions &middot; <b>' + ITEMS.length.toLocaleString('en-US') + '</b> live offers';
   }
 
   function loadIndex(){
