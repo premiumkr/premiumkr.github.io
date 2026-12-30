@@ -251,6 +251,52 @@
     .lb-next{right:6px}
   }
 
+  /* ---------- recent live-trackable shipments (Dec 2026) ---------- */
+  .live-ship{margin-top:22px;padding:clamp(18px,2.4vw,28px);background:radial-gradient(720px 340px at 92% 0%,rgba(216,191,125,.15),transparent 62%),radial-gradient(520px 320px at 0% 100%,rgba(216,191,125,.06),transparent 60%),#141414;color:#F4F1EA;border:1px solid rgba(216,191,125,.42);border-radius:18px;box-shadow:0 22px 50px rgba(10,24,38,.22)}
+  .live-ship-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 22px;align-items:end;margin-bottom:15px}
+  .live-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#D8BF7D}
+  .live-eyebrow::before{content:"";width:24px;height:2px;background:#D8BF7D}
+  .live-ship h3{margin:8px 0 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:600;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.012em;line-height:1.16;color:#F4F1EA}
+  .live-ship h3 em{font-style:italic;font-weight:500;color:#D8BF7D}
+  .live-ship-head p{margin:7px 0 0;font-size:13px;line-height:1.55;color:#a9a398;max-width:64ch}
+  .live-stamp{display:grid;justify-items:center;gap:2px;padding:7px 14px 8px;border:1px solid rgba(216,191,125,.5);border-radius:4px;white-space:nowrap}
+  .live-stamp b{font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:600;color:#E7D3A0;line-height:1.1}
+  .live-stamp span{font-size:8.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#a9a398}
+  .live-ship-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.72fr);gap:14px;align-items:stretch}
+  .live-list{display:grid;gap:9px;align-content:start}
+  .live-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:linear-gradient(95deg,#1c1c1c,#181818);border:1px solid rgba(255,255,255,.1);border-left:3px solid #D8BF7D;border-radius:4px;padding:11px 14px}
+  .live-badge-dhl,.live-badge-fedex{display:inline-flex;align-items:center;justify-content:center;height:28px;border-radius:4px;line-height:1;flex:0 0 auto}
+  .live-badge-dhl{padding:0 9px 1px;background:#FFCC00;color:#D40511;font-weight:900;font-style:italic;font-size:18px;letter-spacing:-.03em}
+  .live-badge-fedex{padding:0 9px;background:#F4F1EA;font-weight:900;font-size:16px;letter-spacing:-.03em}
+  .live-badge-fedex .fed{color:#4D148C}
+  .live-badge-fedex .ex{color:#FF6600}
+  .live-info{min-width:0;display:grid;gap:3px}
+  .live-top{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+  .live-num{font-size:20px;font-weight:800;letter-spacing:.045em;color:#F4F1EA;text-decoration:none;font-variant-numeric:tabular-nums;line-height:1.15}
+  .live-num:hover,.live-num:focus-visible{color:#D8BF7D;text-decoration:underline;text-underline-offset:3px}
+  .live-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.25;white-space:nowrap}
+  .live-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .live-pill-delivered{color:#6EE7A0;background:rgba(110,231,160,.11);border:1px solid rgba(110,231,160,.36)}
+  .live-pill-transit{color:#F2B84B;background:rgba(242,184,75,.1);border:1px solid rgba(242,184,75,.4)}
+  .live-route{font-size:14px;font-weight:700;letter-spacing:-.005em;color:#F4F1EA;line-height:1.3}
+  .live-route span{color:#D8BF7D;font-weight:500;margin:0 2px}
+  .live-dates{font-size:11.5px;line-height:1.4;color:#a9a398;font-variant-numeric:tabular-nums}
+  .live-track{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(216,191,125,.55);background:rgba(216,191,125,.08);color:#E7D3A0;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease}
+  .live-track:hover{background:#D8BF7D;color:#141414}
+  .live-poster-tile{position:relative;height:auto;aspect-ratio:4 / 5;margin:0;padding:0;border:1px solid rgba(216,191,125,.32);background:#101010;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .live-poster-tile img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+  @media (max-width:860px){
+    .live-ship-body{grid-template-columns:1fr}
+    .live-poster-tile{max-width:420px;width:100%;justify-self:start}
+  }
+  @media (max-width:560px){
+    .live-ship-head{grid-template-columns:1fr}
+    .live-stamp{justify-self:start}
+    .live-row{grid-template-columns:auto minmax(0,1fr);padding:10px 12px}
+    .live-track{grid-column:1 / -1;justify-self:start;height:32px;margin-top:2px}
+    .live-num{font-size:18px}
+  }
+
   /* ---------- footer ---------- */
   .foot{background:#081522;color:#93a6b9;padding:28px 0 34px;font-size:13px}
   .foot-in{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;align-items:center}
@@ -272,6 +318,7 @@
     <nav class="top-links" aria-label="Quick links">
       <a class="hide-s" href="#photos">Photos</a>
       <a class="hide-s" href="#videos">Videos</a>
+      <a class="hide-s" href="#shipments">Shipments</a>
       <a class="wa" href="https://wa.me/821094697255?text=Hello%2C%20I%20saw%20your%20Korea%20warehouse%20and%2040FT%20container%20loading%20photos.%20Please%20send%20me%20your%20current%20stock%20list%20and%20CIF%20prices." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
@@ -727,6 +774,93 @@
     </div>
   </section>
 
+  <section class="section wh-sec" id="shipments" aria-labelledby="live-ship-title">
+    <div class="wrap">
+      <div class="wh-head">
+        <div class="sec-head">
+          <span class="eyebrow">Shipment proof · tracked &amp; delivered</span>
+          <h2>Every parcel is tracked — check the latest four live</h2>
+          <p>Containers go CIF, and phones, watches and small lots go DHL Express Worldwide or FedEx with a live tracking number. These are the four most recent parcels — tap Track Live to open the courier&rsquo;s own tracking page.</p>
+        </div>
+        <ul class="wh-points">
+          <li>3 × DHL Express Worldwide and 1 × FedEx International Priority — real carrier-verified tracking numbers</li>
+          <li>3 delivered (Mexico, UK, Malaysia) and 1 in transit to Austria, ETA 4 Jan 2027</li>
+          <li>Tracking numbers open directly on dhl.com / fedex.com in a new tab</li>
+          <li>Same card saved as a shareable image — tap the poster to enlarge</li>
+        </ul>
+      </div>
+
+      <div class="live-ship" aria-labelledby="live-ship-title">
+        <div class="live-ship-head">
+          <div>
+            <span class="live-eyebrow">Recent live-trackable shipments · Dec 2026</span>
+            <h3 id="live-ship-title">DHL Express &amp; FedEx — <em>verified this week</em></h3>
+            <p>Four real parcels. Every tracking number below opens the courier&rsquo;s own tracking page — check them live.</p>
+          </div>
+          <div class="live-stamp"><b>30.12.2026</b><span>Verified</span></div>
+        </div>
+        <div class="live-ship-body">
+          <div class="live-list">
+            <div class="live-row">
+              <span class="live-badge-dhl" aria-label="DHL Express">DHL</span>
+              <div class="live-info">
+                <div class="live-top">
+                  <a class="live-num" href="https://www.dhl.com/en/express/tracking.html?AWB=1712829311&amp;brand=DHL" target="_blank" rel="noopener">1712829311</a>
+                  <span class="live-pill live-pill-transit">In Transit</span>
+                </div>
+                <div class="live-route"><span>→</span> Vienna, Austria</div>
+                <div class="live-dates">Pickup Dec 29, 2026 · ETA Jan 4, 2027</div>
+              </div>
+              <a class="live-track" href="https://www.dhl.com/en/express/tracking.html?AWB=1712829311&amp;brand=DHL" target="_blank" rel="noopener" aria-label="Track DHL 1712829311 live on dhl.com">Track Live →</a>
+            </div>
+            <div class="live-row">
+              <span class="live-badge-fedex" aria-label="FedEx International Priority"><span class="fed">Fed</span><span class="ex">Ex</span></span>
+              <div class="live-info">
+                <div class="live-top">
+                  <a class="live-num" href="https://www.fedex.com/fedextrack/?trknbr=387412356999" target="_blank" rel="noopener">387412356999</a>
+                  <span class="live-pill live-pill-delivered">Delivered</span>
+                </div>
+                <div class="live-route"><span>→</span> Puchong, Malaysia</div>
+                <div class="live-dates">Pickup Dec 29, 2026 · Delivered Dec 30, 10:58 MYT</div>
+              </div>
+              <a class="live-track" href="https://www.fedex.com/fedextrack/?trknbr=387412356999" target="_blank" rel="noopener" aria-label="Track FedEx 387412356999 live on fedex.com">Track Live →</a>
+            </div>
+            <div class="live-row">
+              <span class="live-badge-dhl" aria-label="DHL Express">DHL</span>
+              <div class="live-info">
+                <div class="live-top">
+                  <a class="live-num" href="https://www.dhl.com/en/express/tracking.html?AWB=8569919503&amp;brand=DHL" target="_blank" rel="noopener">8569919503</a>
+                  <span class="live-pill live-pill-delivered">Delivered</span>
+                </div>
+                <div class="live-route"><span>→</span> Monterrey, Mexico</div>
+                <div class="live-dates">Departed Dec 27, 2026 · Delivered Dec 28, 15:32 (UTC-6)</div>
+              </div>
+              <a class="live-track" href="https://www.dhl.com/en/express/tracking.html?AWB=8569919503&amp;brand=DHL" target="_blank" rel="noopener" aria-label="Track DHL 8569919503 live on dhl.com">Track Live →</a>
+            </div>
+            <div class="live-row">
+              <span class="live-badge-dhl" aria-label="DHL Express">DHL</span>
+              <div class="live-info">
+                <div class="live-top">
+                  <a class="live-num" href="https://www.dhl.com/en/express/tracking.html?AWB=4445608915&amp;brand=DHL" target="_blank" rel="noopener">4445608915</a>
+                  <span class="live-pill live-pill-delivered">Delivered</span>
+                </div>
+                <div class="live-route"><span>→</span> Maidstone, UK</div>
+                <div class="live-dates">Departed Dec 28, 2026 · Delivered Dec 29, 09:51 UTC</div>
+              </div>
+              <a class="live-track" href="https://www.dhl.com/en/express/tracking.html?AWB=4445608915&amp;brand=DHL" target="_blank" rel="noopener" aria-label="Track DHL 4445608915 live on dhl.com">Track Live →</a>
+            </div>
+          </div>
+          <button class="wh-tile live-poster-tile" type="button" data-full="../assets/recent-4-tracking-2026-12-30.jpg" aria-label="View larger — Recent live-trackable shipments card, DHL Express and FedEx, Dec 2026">
+            <img src="../assets/recent-4-tracking-2026-12-30.jpg" alt="Recent live-trackable shipments — DHL Express and FedEx, 4 verified shipments, Dec 2026" loading="lazy" decoding="async">
+            <span class="shade"></span>
+            <span class="wh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg></span>
+            <span class="wh-cap"><b>Shareable shipment card — Dec 2026</b><span>DHL Express &amp; FedEx · 4 live tracking numbers · tap to enlarge</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="contact-sec" id="contact">
     <div class="wrap contact-grid">
       <div>
@@ -755,6 +889,7 @@
     <nav aria-label="Footer">
       <a href="#photos">Photos</a>
       <a href="#videos">Videos</a>
+      <a href="#shipments">Shipments</a>
       <a href="https://premiumkr.com/">Wholesale Catalog</a>
       <a href="https://whatsapp.com/channel/0029Vb8d6IXEawdnFjE8M02m" target="_blank" rel="noopener">WhatsApp Channel</a>
       <a href="https://t.me/premiumkoreaexport" target="_blank" rel="noopener">Telegram</a>
