@@ -405,17 +405,23 @@
   .cs-form{position:relative;z-index:1;display:grid;gap:16px}
   .cs-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .cs-field{display:grid;gap:7px}
-  .cs-field label{font-size:10px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:#b3ada1}
+  .cs-field label{font-size:10px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:#EAE4D7}
   .cs-field label .req{color:var(--gold);font-weight:700;letter-spacing:0}
-  .cs-field label .opt{color:#7f7a70;font-weight:500;letter-spacing:.04em;text-transform:none}
+  .cs-field label .opt{color:#B8B0A0;font-weight:500;letter-spacing:.04em;text-transform:none}
   .cs-field input{
-    width:100%;height:48px;padding:0 14px;border-radius:2px;border:1px solid rgba(255,255,255,.15);
-    background:#121212;color:var(--ink);font-size:14.5px;outline:none;transition:border-color .15s ease,box-shadow .15s ease;
+    width:100%;height:48px;padding:0 14px;border-radius:2px;border:1px solid #C9B37E;
+    background:#F4F1EA;color:#141414;font-size:14.5px;outline:none;caret-color:#141414;
+    transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
     -webkit-appearance:none;appearance:none;
   }
-  .cs-field input::placeholder{color:#6f6a61}
-  .cs-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,191,125,.14)}
-  .cs-field input.is-missing{border-color:#d98b7c;box-shadow:0 0 0 3px rgba(217,139,124,.14)}
+  .cs-field input::placeholder{color:#6B665D;opacity:1}
+  .cs-field input:hover{border-color:var(--gold)}
+  .cs-field input:focus{border-color:var(--gold);background:#FFFFFF;color:#141414;box-shadow:0 0 0 3px rgba(216,191,125,.55)}
+  .cs-field input.is-missing{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.28)}
+  .cs-field input:-webkit-autofill,.cs-field input:-webkit-autofill:hover,.cs-field input:-webkit-autofill:focus{
+    -webkit-text-fill-color:#141414;box-shadow:0 0 0 1000px #F4F1EA inset;caret-color:#141414;
+  }
+  .cs-field input:-webkit-autofill:focus{box-shadow:0 0 0 1000px #FFFFFF inset,0 0 0 3px rgba(216,191,125,.55)}
   .cs-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
   .cs-actions .btn{height:50px}
   .cs-note{margin:0;font-size:12.5px;line-height:1.6;color:#a7a195}
@@ -484,9 +490,11 @@
   .partner-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .partner-out{display:flex;gap:8px}
   .partner-out input{
-    flex:1 1 auto;min-width:0;height:46px;padding:0 12px;border:1px dashed rgba(216,191,125,.45);border-radius:2px;
-    background:#121212;color:var(--gold-2);font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
+    flex:1 1 auto;min-width:0;height:46px;padding:0 12px;border:1px dashed #C9B37E;border-radius:2px;
+    background:#F4F1EA;color:#141414;font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
   }
+  .partner-out input::placeholder{color:#6B665D;opacity:1}
+  .partner-out input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,191,125,.55)}
   .partner-out .btn{flex:0 0 auto;height:46px;padding:0 16px;font-size:11px}
   .partner-out .btn[disabled]{opacity:.4;cursor:not-allowed}
   .partner-out .btn.is-copied{background:#2f7d55;border-color:#2f7d55;color:#fff}
@@ -913,7 +921,7 @@
             </div>
           </div>
           <div>
-            <label class="cs-field" for="partnerUrl" style="display:block;font-size:10px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:#b3ada1;margin-bottom:7px">Your partner link</label>
+            <label class="cs-field" for="partnerUrl" style="display:block;font-size:10px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:#EAE4D7;margin-bottom:7px">Your partner link</label>
             <div class="partner-out">
               <input id="partnerUrl" type="text" readonly placeholder="Enter your Name &amp; Phone to get your personal tracking link" aria-label="Your partner link">
               <button class="btn btn-gold" id="partnerCopy" type="button" disabled>Copy Link</button>
